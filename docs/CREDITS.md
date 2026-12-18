@@ -1,0 +1,255 @@
+# Item art
+
+Path of Exile 2 item icons © Grinding Gear Games. Unofficial fan tool. Sources via PoE2DB and PoE CDN. Some levels share artwork.
+
+- Blacksmith's Whetstone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyWeaponQuality.webp
+- Orb of Alchemy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRare.webp
+- Orb of Augmentation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToMagic.webp
+- Orb of Transmutation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp
+- Scroll of Wisdom — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyIdentification.webp
+- Chaos Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp
+- Exalted Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp
+- Artificer's Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddEquipmentSocket.webp
+- Orb of Chance — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToUnique.webp
+- Armourer's Scrap — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyArmourQuality.webp
+- Orb of Annulment — https://cdn.poe2db.tw/image/Art/2DItems/Currency/AnnullOrb.webp
+- Mirror of Kalandra — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyDuplicate.webp
+- Gemcutter's Prism — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyGemQuality.webp
+- Glassblower's Bauble — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyFlaskQuality.webp
+- Arcanist's Etcher — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyWeaponMagicQuality.webp
+- Alchemy Shard — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToRareShard.webp
+- Chance Shard — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToUniqueShard.webp
+- Regal Shard — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRareShard.webp
+- Adaptive Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ChippedVerisium.webp
+- Adaptive Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystAttribute.webp
+- Albino Rhoa Feather — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRhoaFeather.webp
+- Altered Collarbone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachDesecration.webp
+- Ancient Collarbone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/AncientClavicle.webp
+- Ancient Concentrated Liquid Fear — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostConcentratedDistilledFear.webp
+- Ancient Concentrated Liquid Isolation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostConcentratedDistilledIsolation.webp
+- Ancient Concentrated Liquid Suffering — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostConcentratedDistilledSuffering.webp
+- Ancient Diluted Liquid Greed — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostDilutedDistilledGreed.webp
+- Ancient Diluted Liquid Guilt — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostDilutedDistilledGuilt.webp
+- Ancient Diluted Liquid Ire — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostDilutedDistilledIre.webp
+- Ancient Infuser — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionAncientInfusion.webp
+- Ancient Jawbone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/AncientJawbone.webp
+- Ancient Liquid Despair — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostDistilledDespair.webp
+- Ancient Liquid Disgust — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostDistilledDisgust.webp
+- Ancient Liquid Envy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostDistilledEnvy.webp
+- Ancient Liquid Paranoia — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelostDistilledParanoia.webp
+- Ancient Potent Liquid Contempt — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelessUniqueBeastEmotion.webp
+- Ancient Potent Liquid Ferocity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimlessUniqueConstructsEmotion.webp
+- Ancient Potent Liquid Melancholy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/TimelessUniqueHumansEmotion.webp
+- Ancient Rib — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/AncientRibs.webp
+- Architect's Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionGreaterVaalOrb.webp
+- Artificer's Shard — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddEquipmentSocketShard.webp
+- Blazing Flux — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ArcaneFluxFire.webp
+- Breach Splinter — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachstoneSplinter.webp
+- Carapace Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystDefences.webp
+- Celestial Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/Alloy4.webp
+- Chayula's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystChaos.webp
+- Chilling Flux — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ArcaneFluxCold.webp
+- Concentrated Liquid Fear — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/ConcentratedDistilledFear.webp
+- Concentrated Liquid Isolation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/ConcentratedDistilledIsolation.webp
+- Concentrated Liquid Suffering — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/ConcentratedDistilledSuffering.webp
+- Core Destabiliser — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionCoreDestabliser.webp
+- Crackling Flux — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ArcaneFluxLightning.webp
+- Cryptic Key — https://cdn.poe2db.tw/image/Art/2DItems/Currency/StrongboxSkeletonKey.webp
+- Crystallised Corruption — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionCrystallisedCorruption.webp
+- Cyclonic Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ImbuedVerisium.webp
+- Diluted Liquid Greed — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/DilutedDistilledGreed.webp
+- Diluted Liquid Guilt — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/DilutedDistilledGuilt.webp
+- Diluted Liquid Ire — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/DilutedDistilledIre.webp
+- Esh's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystLightning.webp
+- Essence of Abrasion — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/PhysicalEssence.webp
+- Essence of Alacrity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedCasterEssence.webp
+- Essence of Battle — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttackEssence.webp
+- Essence of Command — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AllyEssence.webp
+- Essence of Delirium — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CorruptedEssenceDelirium.webp
+- Essence of Electricity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LightningEssence.webp
+- Essence of Enhancement — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/DefencesEssence.webp
+- Essence of Flames — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/FireEssence.webp
+- Essence of Grounding — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LightningResistanceEssence.webp
+- Essence of Haste — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedEssence.webp
+- Essence of Horror — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CorruptedEssenceHorror.webp
+- Essence of Hysteria — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CorruptedEssenceHysteria.webp
+- Essence of Ice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ColdEssence.webp
+- Essence of Insanity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CorruptedEssenceInsanity.webp
+- Essence of Insulation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/FireResistanceEssence.webp
+- Essence of Opulence — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/RarityResistanceEssence.webp
+- Essence of Ruin — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ChaosEssence.webp
+- Essence of Seeking — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CriticalEssence.webp
+- Essence of Sorcery — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CasterEssence.webp
+- Essence of Thawing — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ColdResistanceEssence.webp
+- Essence of the Abyss — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AbyssalEssence.webp
+- Essence of the Body — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LifeEssence.webp
+- Essence of the Breach — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/BreachEssence.webp
+- Essence of the Infinite — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttributeEssence.webp
+- Essence of the Mind — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ManaEssence.webp
+- Exceptional Verisium — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/PerfectVerisium.webp
+- Expansive Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/StandardVerisium.webp
+- Flesh Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystLife.webp
+- Fracturing Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/FracturingOrb.webp
+- Gnawed Collarbone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/GnawedClavicle.webp
+- Gnawed Jawbone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/GnawedJawbone.webp
+- Gnawed Rib — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/GnawedRibs.webp
+- Greater Chaos Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp
+- Greater Essence of Abrasion — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterPhysicalEssence.webp
+- Greater Essence of Alacrity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterSpeedCasterEssence.webp
+- Greater Essence of Battle — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterAttackEssence.webp
+- Greater Essence of Command — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterAllyEssence.webp
+- Greater Essence of Electricity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterLightningEssence.webp
+- Greater Essence of Enhancement — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterDefencesEssence.webp
+- Greater Essence of Flames — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterFireEssence.webp
+- Greater Essence of Grounding — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterLightningResistanceEssence.webp
+- Greater Essence of Haste — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterSpeedEssence.webp
+- Greater Essence of Ice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterColdEssence.webp
+- Greater Essence of Insulation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterFireResistanceEssence.webp
+- Greater Essence of Opulence — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterRarityResistanceEssence.webp
+- Greater Essence of Ruin — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterChaosEssence.webp
+- Greater Essence of Seeking — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterCriticalEssence.webp
+- Greater Essence of Sorcery — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterCasterEssence.webp
+- Greater Essence of Thawing — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterColdResistanceEssence.webp
+- Greater Essence of the Body — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterLifeEssence.webp
+- Greater Essence of the Infinite — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterAttributeEssence.webp
+- Greater Essence of the Mind — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/GreaterManaEssence.webp
+- Greater Exalted Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp
+- Greater Jeweller's Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollSocketNumbers02.webp
+- Greater Orb of Augmentation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToMagic.webp
+- Greater Orb of Transmutation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp
+- Greater Regal Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp
+- Hinekora's Lock — https://cdn.poe2db.tw/image/Art/2DItems/Currency/HinekorasLock.webp
+- Kamasa's Orb of Sacrifice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionCorruptionOrb3.webp
+- Kopec's Orb of Sacrifice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionCorruptionOrb2.webp
+- Lesser Essence of Abrasion — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/PhysicalEssenceLesser.webp
+- Lesser Essence of Alacrity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedCasterEssenceLesser.webp
+- Lesser Essence of Battle — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttackEssenceLesser.webp
+- Lesser Essence of Command — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AllyEssenceLesser.webp
+- Lesser Essence of Electricity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LightningEssenceLesser.webp
+- Lesser Essence of Enhancement — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/DefencesEssenceLesser.webp
+- Lesser Essence of Flames — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/FireEssenceLesser.webp
+- Lesser Essence of Grounding — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LightningResistanceEssenceLesser.webp
+- Lesser Essence of Haste — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedEssenceLesser.webp
+- Lesser Essence of Ice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ColdEssenceLesser.webp
+- Lesser Essence of Insulation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/FireResistanceEssenceLesser.webp
+- Lesser Essence of Opulence — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/RarityResistanceEssenceLesser.webp
+- Lesser Essence of Ruin — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ChaosEssenceLesser.webp
+- Lesser Essence of Seeking — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CriticalEssenceLesser.webp
+- Lesser Essence of Sorcery — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CasterEssenceLesser.webp
+- Lesser Essence of Thawing — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ColdResistanceEssenceLesser.webp
+- Lesser Essence of the Body — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LifeEssenceLesser.webp
+- Lesser Essence of the Infinite — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttributeEssenceLesser.webp
+- Lesser Essence of the Mind — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ManaEssenceLesser.webp
+- Lesser Jeweller's Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollSocketNumbers01.webp
+- Liquid Despair — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/DistilledDespair.webp
+- Liquid Disgust — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/DistilledDisgust.webp
+- Liquid Envy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/DistilledEnvy.webp
+- Liquid Paranoia — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/DistilledParanoia.webp
+- Liquid Verisium — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/LiquidMetalVerisium.webp
+- Medved's Crest of the Circle — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/UhtredCrest.webp
+- Mystic Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/CelestialVerisium.webp
+- Necrotic Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystNecrotic.webp
+- Neural Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystMana.webp
+- Olroth's Crest of the Sun — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/OlrothCrest.webp
+- Orb of Extraction — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionSocketableExtractorCurrency.webp
+- Perfect Chaos Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollRare.webp
+- Perfect Essence of Abrasion — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/PhysicalEssencePerfect.webp
+- Perfect Essence of Alacrity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedCasterEssencePerfect.webp
+- Perfect Essence of Battle — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttackEssencePerfect.webp
+- Perfect Essence of Command — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AllyEssencePerfect.webp
+- Perfect Essence of Electricity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LightningEssencePerfect.webp
+- Perfect Essence of Enhancement — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/DefencesEssencePerfect.webp
+- Perfect Essence of Flames — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/FireEssencePerfect.webp
+- Perfect Essence of Grounding — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LightningResistanceEssencePerfect.webp
+- Perfect Essence of Haste — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/SpeedEssencePerfect.webp
+- Perfect Essence of Ice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ColdEssencePerfect.webp
+- Perfect Essence of Insulation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/FireResistanceEssencePerfect.webp
+- Perfect Essence of Opulence — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/RarityResistanceEssencePerfect.webp
+- Perfect Essence of Ruin — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ChaosEssencePerfect.webp
+- Perfect Essence of Seeking — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CriticalEssencePerfect.webp
+- Perfect Essence of Sorcery — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/CasterEssencePerfect.webp
+- Perfect Essence of Thawing — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ColdResistanceEssencePerfect.webp
+- Perfect Essence of the Body — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/LifeEssencePerfect.webp
+- Perfect Essence of the Infinite — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/AttributeEssencePerfect.webp
+- Perfect Essence of the Mind — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Essence/ManaEssencePerfect.webp
+- Perfect Exalted Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToRare.webp
+- Perfect Flux — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrencyPowerful.webp
+- Perfect Jeweller's Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyRerollSocketNumbers03.webp
+- Perfect Orb of Augmentation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyAddModToMagic.webp
+- Perfect Orb of Transmutation — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeToMagic.webp
+- Perfect Regal Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp
+- Potent Liquid Contempt — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/UniqueBeastEmotion.webp
+- Potent Liquid Ferocity — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/UniqueConstructsEmotion.webp
+- Potent Liquid Melancholy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/DistilledEmotions/UniqueHumansEmotion.webp
+- Preserved Collarbone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/PreservedCalvicle.webp
+- Preserved Cranium — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/PreservedCranium.webp
+- Preserved Jawbone — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/PreservedJawbone.webp
+- Preserved Rib — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Abyss/PreservedRibs.webp
+- Prismatic Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/SovereignVerisium.webp
+- Protective Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ImpureVerisium.webp
+- Reaver Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystAttack.webp
+- Refined Adaptive Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystAttribute.webp
+- Refined Carapace Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystDefences.webp
+- Refined Chayula's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystChaos.webp
+- Refined Esh's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystLightning.webp
+- Refined Flesh Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystLife.webp
+- Refined Necrotic Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystNecrotic.webp
+- Refined Neural Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystMana.webp
+- Refined Reaver Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystAttack.webp
+- Refined Sibilant Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystCaster.webp
+- Refined Skittering Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystSpeed.webp
+- Refined Tul's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystCold.webp
+- Refined Uul-Netol's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystPhysical.webp
+- Refined Xoph's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/JewelCatalystFire.webp
+- Revered Starlit Ore — https://cdn.poe2db.tw/image/Art/2DItems/Crafting/Verisium/VerisiumOre_Starlit_2x4_Armour.webp
+- Runic Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ScrapVerisium.webp
+- Shattered Triskelion — https://cdn.poe2db.tw/image/Art/2DItems/QuestItems/DamagedKalguuranTriskellion.webp
+- Sibilant Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystCaster.webp
+- Simulacrum Splinter — https://cdn.poe2db.tw/image/Art/2DItems/Maps/DeliriumSplinter.webp
+- Skittering Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystSpeed.webp
+- Sovereign Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/Alloy1.webp
+- Starlit Ore — https://cdn.poe2db.tw/image/Art/2DItems/Crafting/Verisium/VerisiumOre_Starlit_2x2.webp
+- Swift Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/PureVerisium.webp
+- Thaumaturgic Flux (Level 1) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 10) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 11) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 12) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 13) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 14) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 15) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 16) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 17) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 18) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 19) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 2) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 20) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 3) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 4) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 5) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 6) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 7) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 8) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- Thaumaturgic Flux (Level 9) — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ExpeditionGemCurrency.webp
+- The Runebinder's Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/Alloy2.webp
+- The Runefather's Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/Alloy3.webp
+- Transcendent Alloy — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/Alloy5.webp
+- Tul's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystCold.webp
+- Uhtred's Crest of the Chalice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/MedvedCrest.webp
+- Uul-Netol's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystPhysical.webp
+- Vaal Arcanist's Infuser — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/VaalArcanistsEtcher.webp
+- Vaal Armourer's Infuser — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/VaakArmourersScrap.webp
+- Vaal Blacksmith's Infuser — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/VaalBlacksmithsWhetstone.webp
+- Vaal Catalysing Infuser — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/VaalCatalyst.webp
+- Vaal Cultivation Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionHistoricVaalOrb.webp
+- Vaal Siphoner — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionVaalSiphoner.webp
+- Venerable Starlit Ore — https://cdn.poe2db.tw/image/Art/2DItems/Crafting/Verisium/VerisiumOre_Starlit_2x3.webp
+- Veridical Starlit Ore — https://cdn.poe2db.tw/image/Art/2DItems/Crafting/Verisium/VerisiumOre_Starlit_1x1.webp
+- Void Flux — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/ArcaneFlux.webp
+- Vorana's Crest of the Scythe — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Expedition2/VoranaCrest.webp
+- Warding Starlit Ore — https://cdn.poe2db.tw/image/Art/2DItems/Crafting/Verisium/VerisiumOre_Starlit_2x4_Weapon.webp
+- Xoph's Catalyst — https://cdn.poe2db.tw/image/Art/2DItems/Currency/Breach/BreachCatalystFire.webp
+- Yaomac's Orb of Sacrifice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionCorruptionOrb1.webp
+- Yugul's Orb of Sacrifice — https://cdn.poe2db.tw/image/Art/2DItems/Currency/IncursionCraftingOrbs/IncursionCorruptionOrb4.webp
+- Divine Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyModValues.webp
+- Vaal Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyVaal.webp
+- Regal Orb — https://cdn.poe2db.tw/image/Art/2DItems/Currency/CurrencyUpgradeMagicToRare.webp

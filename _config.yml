@@ -1,0 +1,9 @@
+# GitHub Pages · keep documentation and database migrations out of the published site.
+plugins:
+  - jekyll-github-metadata
+exclude:
+  - README.md
+  - docs
+  - supabase
+  - .gitignore
+  - tools

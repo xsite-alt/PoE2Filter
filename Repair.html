@@ -1,0 +1,40 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>HELLBOUND · Патч 1.0.0c</title>
+<style>body{color-scheme:dark;background:#111114;color:#eee;font:16px/1.65 system-ui;margin:10vh auto;padding:24px;max-width:620px}main{background:#1d1d20;padding:28px;border:1px solid #39393b;border-radius:16px}b,a{color:#ecc489}h1{font:28px Georgia}input{width:100%}input::file-selector-button,a{display:inline-block;border:1px solid #876843;padding:10px;border-radius:8px;margin:6px;background:#282420;color:#ffe5be;text-decoration:none}p{color:#bbb}section{overflow-wrap:anywhere}</style><main>
+<b>HELLBOUND　/　18.1</b><h1>Исправление старых фильтров</h1>
+<p>Выбери распакованные файлы .filter в кодировке UTF-8. Исправление заменит три устаревших названия в BaseType. Файлы останутся на устройстве.</p>
+<input type=file id=pick accept=".filter" multiple>
+<section id=out aria-live=polite></section>
+<p>Сохрани исправленную копию рядом с прежней папкой звуков. Для правил Import отдельно обработай подключаемые фильтры. В игре выбери новую копию.</p>
+</main><script>
+function repair181(text){
+ const names={'Crimson Copper':'Sanguar Resin','Crimson Leather':'Sanguar Thread','Crimson Silver':'Sanguar Oil'}
+ let count=0
+ const result=text.replace(/^[ \t]*BaseType\b[^#\r\n]*/gm,line=>line.replace(/"([^"\r\n]*)"/g,(token,n)=>{
+ if(!Object.hasOwn(names,n))return token
+ count++
+ return '"'+names[n]+'"'
+ }))
+ return {result,count}
+}
+const out=document.getElementById('out')
+let urls=[]
+document.getElementById('pick').onchange=async function(){
+ for(const url of urls)URL.revokeObjectURL(url)
+ urls=[];out.replaceChildren()
+ for(const f of this.files){
+ const row=document.createElement('div');out.append(row)
+ row.textContent=f.name+' · '
+ try{
+ if(!/\.filter$/i.test(f.name)||f.size>12000000)throw Error()
+ const src=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer())
+ if(src.includes('\0'))throw Error()
+ const {count,result}=repair181(src)
+ if(!count){row.append('Замены не нужны');continue}
+ const a=document.createElement('a')
+ a.download=f.name.replace(/\.filter$/i,'-1.0.0c.filter')
+ a.href=URL.createObjectURL(new Blob([result],{type:'application/octet-stream'}));urls.push(a.href)
+ a.textContent='Скачать копию · замен '+count;row.append(a)
+ }catch{row.append('Нужен .filter UTF-8 до 12 МБ.')}
+ }
+}
+</script></html>
