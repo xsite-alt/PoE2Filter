@@ -1,0 +1,33 @@
+name: HELLBOUND market
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: write
+concurrency: hb-market
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Update exchange prices
+        env:
+          HB_LEAGUE: ${{ vars.HB_LEAGUE }}
+        run: python3 tools/market.py
+      - name: Update only prices.json on hb-market
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          api="repos/$GITHUB_REPOSITORY"
+          if ! gh api "$api/git/ref/heads/hb-market" >/dev/null 2>&1; then
+            gh api "$api/git/refs" -f ref=refs/heads/hb-market -f sha="$GITHUB_SHA"
+          fi
+          old=$(gh api "$api/contents/prices.json?ref=hb-market" --jq .sha 2>/dev/null || true)
+          args=()
+          if [ -n "$old" ]; then args+=(-f "sha=$old"); fi
+          gh api --method PUT "$api/contents/prices.json" -f branch=hb-market -f message="Update market snapshot" -f content="$(base64 -w0 assets/market/prices.json)" "${args[@]}" >/dev/null
