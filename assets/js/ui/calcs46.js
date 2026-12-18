@@ -1,4 +1,4 @@
-function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
+function setup46({changeLeague,snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  const box=$('page46'),units=['ex','chaos','div'],fmt=x=>!Number.isFinite(x)?'—':x!==0&&Math.abs(x)<.00001?x.toExponential(3):x.toLocaleString('ru',{maximumFractionDigits:Math.abs(x)<1?5:2})
  const money=x=>fmt(x)+' '+unit,pc=x=>fmt(x)+'%',sum=a=>a.reduce((x,y)=>x+y,0)
  const count=(name,n)=>[name,n,1,1e9,true],pct=(name,n)=>[name,n,0,100],integer=(name,n)=>[name,n,0,1e9,true]
@@ -11,10 +11,11 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  const n=Math.log1p(-target/100)/Math.log1p(-p/100)
  return Math.max(1,Math.ceil(n-Number.EPSILON*n*2))
  }
+ let manual=false,lastCheck=0,checking=false,lastStatus=''
  const tools=[
- ['Обмен валюты','Курсы указаны в ex за одну сферу. Можно ввести свои значения.',[['Количество',1],['1 Chaos в ex','',1e-12],['1 Divine в ex','',1e-12]],([qty,c,d])=>{
+ ['Обмен валюты','Введи сумму и выбери её валюту. Изменение курса вручную отключит автоподстановку.',[['Количество',1],['1 Chaos в ex','',1e-12],['1 Divine в ex','',1e-12]],([qty,c,d])=>{
  const rates=[1,c,d],value=qty*rates[units.indexOf(unit)]
- return units.map((u,i)=>[u===unit?'Исходная сумма':'В '+u,fmt(value/rates[i])+' '+u]).sort((a,b)=>Number(a[0]==='Исходная сумма')-Number(b[0]==='Исходная сумма'))
+ return units.map((u,i)=>[u===unit?'Исходная сумма':'В '+u,Number.isFinite(value/rates[i])?fmt(value/rates[i])+' '+u:'Нет курса']).sort((a,b)=>Number(a[0]==='Исходная сумма')-Number(b[0]==='Исходная сумма'))
  }],
  ['DPS оружия','Укажи диапазоны из верхней части предмета. Для нескольких стихий сложи их минимумы и максимумы.',[['Атак в секунду',1.2,.00001],['Физический мин.',160],['Физический макс.',240],['Стихии мин.',30],['Стихии макс.',70],['Хаос мин.',0],['Хаос макс.',0]],([speed,...a])=>{
  const values=['Физический','Стихийный','Хаос'].map((name,i)=>{const [lo,hi]=a.slice(i*2,i*2+2);if(hi<lo)throw Error(name+' урон. Максимум меньше минимума.');return (lo+hi)*speed/2})
@@ -54,10 +55,12 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  const s=states[index],v=s.values.map(x=>/^[+-]?(?:\d+[.,]?\d*|[.,]\d+)(?:e[+-]?\d+)?$/i.test(x.trim())?Number(x.replace(',','.')):NaN),result=$('result46')
  result.replaceChildren();$('copy46').textContent='Копировать расчёт';$('copy46').disabled=true
  const fields=tools[index][2],lines=[]
+ if(index===0)lines.push(manual?'Ручные курсы':snapshot()?.league+' · '+date(snapshot()?.updated||Date.now()))
  let invalid=''
  fields.forEach(([label,,min=0,max=1e12,whole],i)=>{
  const field=$('f46_'+i),hidden=index===4&&i>=2&&i>=2+v[1];field.parentNode.hidden=hidden
  if(hidden)return
+ if(index===0&&i>0&&!s.values[i].trim()){field.removeAttribute('aria-invalid');lines.push(label+' — нет курса');return}
  const ok=Number.isFinite(v[i])&&v[i]>=min&&v[i]<=max&&(!whole||Number.isInteger(v[i]))
  field.setAttribute('aria-invalid',String(!ok))
  if(!ok&&!invalid)invalid=label+' · '+(whole?'целое число, ':'')+'от '+min+' до '+fmt(max)
@@ -70,7 +73,12 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  if($('targets50').querySelector('[aria-invalid=true]'))$('targets50').open=true
  }
  if(invalid)throw Error(invalid)
+ if(index===0&&(!Number.isFinite([1,v[1],v[2]][units.indexOf(unit)])||!v.slice(1).some(Number.isFinite)))throw Error('Нет курса. Обнови цены или введи стоимость сферы в ex.')
  const out=tools[index][3](v)
+ if(index===0&&v[2]>0&&v[1]>0){
+ const ex=v[0]*[1,v[1],v[2]][units.indexOf(unit)],whole=Math.floor(ex/v[2]+1e-10),left=Math.max(0,ex-whole*v[2])
+ if(whole>0&&left>1e-7)out.push(['Для сделки',whole+' div + '+fmt(+left.toFixed(3))+' ex'])
+ }
  for(const [label,value] of out){const row=el('div','');row.append(el('small',label),el('strong',value));if(index===2&&result.children.length){
  const j=result.children.length-1,a=v[2*j],g=v[2*j+1]
  row.className='meter50 element'+j
@@ -86,12 +94,68 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  function populate(values,note,u=unit){
  const s=states[index];s.values=values.map(x=>String(x??''));s.note=note;s.unit=u;draw()
  }
+ const shelf=el('div','');shelf.id='rates61';shelf.className='box45'
+ shelf.innerHTML='<div class="line45"><select id="league61" aria-label="Лига"></select><span id="age61" class="grow"></span><button id="refresh61">Обновить цены</button></div><small id="status61" role="status"></small>'
+ $('page46').querySelector('.layout46').before(shelf)
+ const shortcuts=el('div','');shortcuts.id='short61';shortcuts.className='line45'
+ $('fields46').before(shortcuts)
+ const unitButtons=units.map(u=>{
+ const b=el('button',u);b.onclick=()=>{$('unit46').value=u;$('unit46').onchange()};shortcuts.append(b);return b
+ })
+ for(const q of [1,10,100,1000]){
+ const b=el('button',String(q));b.onclick=()=>{const f=$('f46_0');f.value=q;f.oninput()};shortcuts.append(b)
+ }
+ function flag(){
+ unitButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(units[i]===unit)))
+ if(index===0){
+ $('notice46').textContent=manual?'Ручные курсы · рынок их не заменит':snapshot()?'Курсы рынка · за одну сферу в ex':'Укажи курсы вручную или дождись загрузки'
+ $('auto61').hidden=!manual
+ }
+ }
+ function sync(){
+ const snap=snapshot(),state=states[0]
+ if(manual)return
+ state.values[1]=String(rate(snap,'chaos')??'');state.values[2]=String(rate(snap,'div')??'')
+ if(index===0&&$('auto61')&&$('f46_1')){
+ for(const i of [1,2])$('f46_'+i).value=state.values[i]
+ recalc();flag()
+ }
+ }
+ function status(){
+ const s=snapshot(),sel=$('league61'),age=(Date.now()-Date.parse(s?.updated))/60000
+ sel.replaceChildren(...Array.from(exchange42.markets.keys(),k=>new Option(k,k,false,k===s?.league)))
+ sel.hidden=!sel.options.length
+ $('age61').textContent=s?date(s.updated)+' · '+(age< -5?'Проверь дату':age<1?'только что':age>=60?Math.floor(age/60)+' ч назад':Math.floor(age)+' мин назад'):'Цены ещё не загружены'
+ $('age61').classList.toggle('old61',!s||age>=30||age< -5)
+ $('refresh61').disabled=checking
+ $('status61').textContent=checking?'Проверяю цены…':(lastStatus||'Автопроверка каждые 5 минут')+(age>=30?' · Снимок устарел. Проверь курс перед обменом.':'')
+ }
+ function visible(){return !$('tools45').hidden&&(!$('page42').hidden||!box.hidden)&&!document.hidden}
+ async function check(force=false){
+ if(!visible())return
+ status()
+ if(checking||$('refresh16').disabled||(!force&&Date.now()-lastCheck<300000))return
+ checking=true;lastCheck=Date.now();status()
+ const prev=snapshot()?.updated
+ try{
+ const ok=await exchange42.refresh()
+ lastStatus=!ok?'Источник недоступен. Сохранённые курсы не изменились':prev===snapshot()?.updated?'Более свежих цен для этой лиги пока нет':'Получен новый снимок'
+ }catch{lastStatus='Не удалось обновить цены'}
+ finally{checking=false;status()}
+ }
+ window.checkPrices61=check
+ $('refresh61').onclick=()=>check(true)
+ $('league61').onchange=()=>{changeLeague($('league61').value);lastStatus='';manual=false;sync();status();draw()}
+ document.addEventListener('rates41',()=>{sync();status()})
+ document.addEventListener('visibilitychange',()=>check())
+ setInterval(()=>check(),30000)
  function sources(){
  const src=$('source46'),s=snapshot();src.replaceChildren()
  const action=(label,fn)=>{const b=el('button',label);b.onclick=fn;src.append(b)}
  const warn=t=>$('notice46').textContent=t
  if(index===0){
- if(s)action('Взять курсы',()=>populate([states[0].values[0],rate(s,'chaos'),rate(s,'div')],s.league+' · '+date(s.updated)+(exchange42.aged(s)?' · Снимок устарел':'')))
+ action('Вернуть курсы рынка',()=>{manual=false;sync();flag();check()})
+ src.lastChild.id='auto61'
  action('Открыть рынок ↗',()=>go45(42))
  }
  if(index===1){
@@ -113,9 +177,9 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  if(t<60000)return warn('Нужна минимум минута активного фарма.')
  if(index===3)return populate([total(r),r.cost,t/60000,r.maps],'Из журнала · '+r.title,'ex')
  if(net(r)<=0)return warn('Выбери прибыльную сессию.')
- const conversion=unit==='div'?r.div:unit==='ex'?1:s?.league===r.league?rate(s,unit):null
+ const live=snapshot(),conversion=unit==='ex'?1:live?.league===r.league?rate(live,unit):null
  if(!conversion)return warn('Нет курса для этой лиги. Выбери ex.')
- populate([v[0],v[1],net(r)*36e5/t/conversion,v[3]],'Доход из журнала · '+r.title+(unit==='div'?' · курс на старте':unit==='chaos'?' · курс рынка':''))
+ populate([v[0],v[1],net(r)*36e5/t/conversion,v[3]],'Доход из журнала · '+r.title+(unit==='ex'?'':' · курс рынка на '+date(live.updated)))
  })}
  action('Журнал фарма ↗',()=>go45(43))
  }
@@ -123,6 +187,10 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  function draw(){
  const [title,desc,fields]=tools[index],s=states[index]
  $('calc50').value=index
+ shortcuts.hidden=index!==0
+ shelf.hidden=[1,2,6].includes(index)
+ box.classList.toggle('exchange61',index===0)
+ $('mode61').hidden=index===0
  box.classList.toggle('res50',index===2)
  unit=s.unit;$('title46').textContent=title;$('info46').textContent=desc
  $('sample51').open=false
@@ -144,7 +212,8 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  sources();$('fields46').replaceChildren();$('targets50').replaceChildren($('goals50'));$('targets50').hidden=index!==2
  fields.forEach(([label],i)=>{
  const l=el('label',label),input=el('input','');input.id='f46_'+i;input.type='text';input.inputMode='decimal';input.autocomplete='off';input.maxLength=24;input.value=s.values[i]
- input.oninput=()=>{s.values[i]=input.value;$('notice46').textContent=s.note='';recalc()}
+ input.onfocus=()=>input.select()
+ input.oninput=()=>{s.values[i]=input.value;$('notice46').textContent=s.note='';if(index===0){if(i>0)manual=true;flag()}recalc()}
  l.append(input)
  if(index===2){
  const k=i>>1
@@ -157,21 +226,35 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  }
  $('fields46').append(l)
  })
- recalc()
+ flag();recalc()
  }
  $('fields46').insertAdjacentHTML('afterend','<details id="targets50"><summary id="goals50"></summary></details>')
  $('title46').before(el('select',''))
  const select=$('title46').previousElementSibling
  select.id='calc50';select.setAttribute('aria-label','Выбери калькулятор')
- select.onchange=()=>{index=+select.value;draw()}
+ select.onchange=()=>{index=+select.value;draw();check()}
  tools.forEach(([name],i)=>{select.add(new Option(name,i));const b=el('button','');b.append(el('span',String(i+1).padStart(2,'0')),el('b',name));b.onclick=()=>{index=i;draw()};$('menu46').append(b)})
- $('unit46').onchange=()=>{unit=states[index].unit=$('unit46').value;if(index!==0)$('notice46').textContent=states[index].note='Единица изменена без пересчёта чисел.';recalc()}
- $('reset46').onclick=()=>populate(tools[index][2].map(x=>x[1]),'Пример расчёта. Введи свои значения.',[4,8].includes(index)?'div':'ex')
- $('copy46').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('copy46').textContent='Скопировано'}catch{const ta=el('textarea',report);ta.readOnly=true;$('result46').append(ta);ta.select()}}
- return ()=>{
- const s=snapshot()
- if(index===0&&s&&(states[0].note&& !states[0].note.startsWith('Пример')||!states[0].values[1]&&!states[0].values[2]))return populate([states[0].values[0],rate(s,'chaos'),rate(s,'div')],s.league+' · '+date(s.updated)+(exchange42.aged(s)?' · Снимок устарел':''))
- if(index===0&&!s&&states[0].note.startsWith('Пример'))states[0].note='Загрузи снимок рынка или введи оба курса вручную.'
- draw()
+ const cashFields={3:[0,1],4:[0,2,3,4,5,6,7],5:[0,1,3],7:[1,2,3,4],8:[0,1,2],9:[1,3]}
+ const mode=el('label',''),convert=el('input','');mode.id='mode61';convert.type='checkbox';convert.checked=true
+ mode.append(convert,el('span','Пересчитывать суммы при смене валюты'));shelf.append(mode)
+ $('unit46').onchange=()=>{
+ const target=$('unit46').value,st=states[index],snap=snapshot()
+ if(index===0){unit=st.unit=target;flag();recalc();return}
+ if(convert.checked&&cashFields[index]){
+ const ratio=rate(snap,unit)/rate(snap,target)
+ if(!Number.isFinite(ratio)||ratio<=0){
+ $('unit46').value=unit;$('notice46').textContent='Нет курса для пересчёта. Обнови цены или отключи пересчёт сумм.';return
  }
+ for(const i of cashFields[index]){
+ const n=Number(st.values[i].replace(',','.'))
+ if(!st.values[i].trim()||!Number.isFinite(n))continue
+ st.values[i]=String(+(n*ratio).toPrecision(12));$('f46_'+i).value=st.values[i]
+ }
+ st.note='Пересчитано из '+unit+' в '+target+' · '+date(snap.updated)
+ }else st.note='Единица изменена без пересчёта чисел.'
+ unit=st.unit=target;$('notice46').textContent=st.note;recalc()
+ }
+ $('reset46').onclick=()=>index===0?(manual=false,states[0].values[0]='1',sync(),draw()):populate(tools[index][2].map(x=>x[1]),'Пример расчёта. Введи свои значения.',[4,8].includes(index)?'div':'ex')
+ $('copy46').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('copy46').textContent='Скопировано'}catch{const ta=el('textarea',report);ta.readOnly=true;$('result46').append(ta);ta.select()}}
+ return ()=>{sync();draw();check()}
 }

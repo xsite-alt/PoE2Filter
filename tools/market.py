@@ -1,4 +1,4 @@
-"""Build an hourly, static PoE 2 exchange snapshot using Python 3.10+."""
+"""Build a static PoE 2 exchange snapshot using Python 3.10+."""
 from pathlib import Path
 import json, urllib.request,urllib.parse,time,datetime,math,os
 root=Path(__file__).resolve().parents[1]

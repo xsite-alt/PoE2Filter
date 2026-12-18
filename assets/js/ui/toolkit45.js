@@ -28,7 +28,7 @@ $('file45').onchange=async e=>{
  if(confirm('Заменить локальные данные инструментов содержимым копии?')){db=d;save();go45(current)}
  }catch{$('error45').textContent='Нужна корректная копия HELLBOUND Tools 45 до 5 МБ.'}
 }
-const snapshot=()=>ex.markets.get(db.league)||ex.latest()||[...ex.markets.values()][0]
+const snapshot=()=>ex.markets.get(db.league)||ex.markets.get(ex.latest()?.league)||ex.latest()||[...ex.markets.values()][0]
 const rate=(s,u)=>u==='ex'?1:s?.rows[u==='div'?'divine':'item5']
 const currency='<option>ex</option><option>chaos</option><option>div</option>'
 $('page42').innerHTML=`<div class="line45"><h2 class=grow>Рынок</h2><select id=league42></select><button id=refresh42>Обновить</button><button id=json42>Импорт JSON</button><input id=file42 type=file accept=".json" hidden><button id=filter42>Тиры фильтра ↗</button></div>
@@ -134,7 +134,7 @@ $('track42').onclick=()=>{
 }
 $('refresh42').onclick=async()=>{const b=$('refresh42');b.disabled=true;b.textContent='Загрузка…';try{await ex.refresh();market();$('error45').textContent=$('network16').textContent;history42()}finally{b.disabled=false;b.textContent='Обновить'}}
 $('json42').onclick=()=>$('file42').click()
-$('file42').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>3000000)throw Error('До 3 МБ');const d=JSON.parse(await f.text());ex.receive(d);db.league=String(d.league);save();market()}catch(err){$('error45').textContent=err.message}}
+$('file42').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{if(f.size>3000000)throw Error('До 3 МБ');const d=JSON.parse(await f.text());ex.receive(d);db.league=String(d.league);save();market();document.dispatchEvent(new Event('rates41'))}catch(err){$('error45').textContent=err.message}}
 const elapsed=r=>r.ms+(r.start?Math.max(0,Date.now()-r.start):0)
 const total=r=>r.items.reduce((n,x)=>n+x.qty*x.value,0),net=r=>total(r)-r.cost,hour=r=>elapsed(r)?net(r)*36e5/elapsed(r):NaN
 const matchItem=text=>ex.ids.find(k=>[ex.name(k),label10(k)].some(n=>n.toLowerCase()===text.trim().toLowerCase()))
@@ -221,11 +221,59 @@ $('page44').innerHTML=`<div class=line45><h2 class=grow>Анализатор п�
 <div class=split45>${['A','B'].map((x,i)=>'<div class=box45><h3>'+x+' · '+(i?'Новый предмет':'Текущий предмет')+'</h3><textarea id=text44'+i+' maxlength=18000 spellcheck=false placeholder="Ctrl + V"></textarea><div id=result44'+i+'></div></div>').join('')}</div>
 <div id=compare44 class=box45></div><p>Урон в секунду считается по верхним строкам оружия. Свойства ниже не прибавляются повторно. Это не урон персонажа. Цены доступны только при точном совпадении с обменным каталогом.</p>`
 const categories44=['','физическ|physical|attack speed|скорост.*атак','стихи|огн|холод|молни|elemental|fire|lightning|cold|attack speed','сопротив|resist|life|shield|armour|evasion|здоров|щит|брон|уклон','чар|заклинан|spell|cast speed|интеллект|intelligence|mana|ман[аыеу]']
+const tags61=[
+ ['Чары',/\bspells?\b|чар|заклинан/],['Атаки',/\battacks?\b|атак/],
+ ['Молния',/lightning|молни/],['Огонь',/\bfire\b|огн/],['Холод',/\bcold\b|холод/],
+ ['Хаос',/chaos|хаос/],['Физический',/physical|физич/],['Снаряды',/projectile|снаряд/],
+ ['Ближний бой',/melee|ближн/],['Приспешники',/minion|приспешник/],['Лук',/\bbow\b|\b(?:bows)\b|лук[аоу]?/],
+ ['Арбалет',/crossbow|арбалет/],['Тотемы',/totem|тотем/],['Проклятия',/curse|проклят/],
+ ['Ауры',/\baura|аур/],['Гранаты',/grenade|гранат/],['Дух',/\bspirit\b|духа/],
+ ['Боевой клич',/warcr|клич/],['Область',/area|област/],['Длительность',/duration|длительност/],['Метательные',/throwing|метательн/],['Поддержка',/support|поддержк/]
+]
+function gem61(line){
+ const m=line.toLowerCase().replace(/\s+/g,' ').trim().match(/^([+\-−]\s*\d+)\s+(?:to (?:the )?levels? of |к уровн(?:ю|ям) )(.+)$/u)
+ if(!m||!/(?:\bskills?\b|\bgems?\b|умен|камн|чар|заклинан)/.test(m[2]))return
+ const text=m[2].replace(/\s*\((?:implicit|enchant|crafted|rune|corrupted|augmented|неявное|свойство руны)\)/g,'').trim()
+ const tags=tags61.filter(([,re])=>re.test(text)).map(([name])=>name)
+ const conditional=/\b(?:if|while|when|socketed|granted|per|during|with|from|in this|on kill|for each)\b|если|пока|при |вставлен|размещ|да[её]т|даруем|за кажд|в этом|в этом предмете|во время|за сч[её]т/.test(text)
+ let rest=text
+ for(const [,re] of tags61)rest=rest.replace(new RegExp('(?:'+re.source+')[а-яёa-z]*','gu'),' ')
+ rest=rest.replace(/\b(?:of|all|active|skills?|gems?)\b|всех|всем|камн[а-яё]*|умени[а-яё]*|активн[а-яё]*|боя|бою|[,\s]/gu,'')
+ const known=!conditional&&!rest&&(tags.length||/all|все[хм]?|камн|gems/.test(text))
+ return {n:Number(m[1].replace('−','-').replace(/\s/g,'')),tags,line,known:!!known}
+}
+const gemPanel=el('div','')
+gemPanel.className='box45';gemPanel.id='gem61'
+gemPanel.innerHTML='<div class="line45"><h3 class="grow">Уровень умения</h3><label>Базовый уровень <input id="base61" type="number" min="1" max="100" value="18"></label></div><p>Отметь теги одного умения с его камня. Бонусы ко всем умениям учитываются сразу. Уровень вводится без бонусов сравниваемых вещей.</p><div id="tags61" class="line45"></div><div id="sum61" aria-live="polite"></div><small id="skip61"></small>'
+$('compare44').before(gemPanel)
+const chosen61=new Set()
+$('base61').oninput=analyze
+function gems61(pair){
+ const mods=pair.flatMap(x=>x?.gems||[])
+ gemPanel.hidden=!mods.length
+ if(!mods.length)return
+ const opts=$('tags61')
+ opts.replaceChildren()
+ for(const [tag] of tags61){
+  if(!mods.some(m=>m.known&&m.tags.includes(tag)))continue
+  const button=butt(tag,()=>{if(chosen61.has(tag))chosen61.delete(tag);else chosen61.add(tag);analyze()})
+  button.setAttribute('aria-pressed',String(chosen61.has(tag)));opts.append(button)
+ }
+ const base=$('base61').valueAsNumber,valid=Number.isInteger(base)&&base>0&&base<=100
+ const pending=opts.children.length>0&&![...opts.children].some(b=>b.getAttribute('aria-pressed')==='true')
+ const sum=pair.map(d=>d?.gems.filter(g=>g.known&&g.tags.every(t=>chosen61.has(t))).reduce((acc,g)=>acc+g.n,0))
+ const signed=n=>(n>0?'+':'')+n
+ const values=sum.map((n,i)=>[i?'B · Новый':'A · Текущий',n==null?'—':valid?base+n+' ('+signed(n)+')':signed(n)])
+ values.push(['Разница B − A',sum.every(Number.isFinite)?signed(sum[1]-sum[0]):'—'])
+ stats('sum61',values)
+ $('skip61').textContent=(pending?'Выбери теги выше, чтобы применить подходящие бонусы. ':'')+(!valid?'Укажи целый уровень от 1 до 100. ':'')+(mods.some(x=>!x.known)?'Условные и нераспознанные бонусы показаны отдельно и не входят в сумму. ':'')+'Итог учитывает только выбранные теги и эти предметы. Изменение урона зависит от самого умения.'
+}
+
 function parse44(input){
  const lines=input.split(/\r?\n/).map(l=>l.trim()).filter(Boolean),split=lines.findIndex(x=>/^-{3,}/.test(x)),names=lines.slice(0,split<0?3:split).filter(x=>!x.includes(':'))
  const metrics={},ranges=s=>[...s.matchAll(/(\d+(?:[.,]\d+)?)\s*[-–—]\s*(\d+(?:[.,]\d+)?)/g)].map(m=>(num(m[1])+num(m[2]))/2)
  const bounds=[[0,0],[0,0],[0,0]];let speed,phys,elem,chaos,all=0,res=[0,0,0,0],hasRes=false
- const mods=[]
+ const mods=[],gems=[]
  for(const l of lines){
  const [label,body]=l.split(/[:：]/).map(v=>v.trim().toLowerCase())
  if(body){
@@ -243,6 +291,7 @@ function parse44(input){
  }
  if(/^-{3,}|^\{/.test(l)||!/[0-9]/.test(l))continue
  mods.push(l)
+ const gem=gem61(l);if(gem)gems.push(gem)
  const value=l.match(/^([+-]?\d+)%\s+(?:to |к )?(.*)/i)
  if(value&&/resist|сопротив/i.test(l)&&!/maximum|максим|penetrat|пробива|enemy|враг|while|если|при наличии/i.test(l)){
  const n=+value[1]
@@ -258,7 +307,7 @@ function parse44(input){
  if([phys,elem,chaos].some(Number.isFinite)){
  metrics['Физ. DPS']=(phys||0)*speed;metrics['Стих. DPS']=(elem||0)*speed;metrics['Хаос DPS']=(chaos||0)*speed;metrics['Всего DPS']=metrics['Физ. DPS']+metrics['Стих. DPS']+metrics['Хаос DPS']
  }}
- return {names,metrics,mods,weapon:{phys,elem,chaos,speed,bounds},missing:!speed&&[phys,elem,chaos].some(Number.isFinite)}
+ return {names,metrics,mods,gems,weapon:{phys,elem,chaos,speed,bounds},missing:!speed&&[phys,elem,chaos].some(Number.isFinite)}
 }
 function analyze(){
  const pair=[0,1].map(i=>{
@@ -268,27 +317,35 @@ function analyze(){
  if(d.names.length)box.append(el('h3',d.names.join(' · ').slice(0,125)))
  if(d.missing)box.append(el('p','Для DPS нужна строка «Атак в секунду».'))
  if(k){box.append(butt('Рынок · '+(s?.rows[k]?fmt(s.rows[k])+' ex':'нет цены'),()=>go45(42,k)))}
- if(!Object.keys(d.metrics).length&&!k)box.append(el('p','Не удалось распознать основные параметры. Вставь полный текст предмета.'))
+ for(const g of d.gems){
+ const line=el('p',g.known?(g.n>0?'+':'')+g.n+' ур. · '+(g.tags.join(' + ')||'Все умения'):'Проверь вручную · '+g.line)
+ line.className='bonus61';line.title=g.line;box.append(line)
+ const key='Уровни · '+(g.tags.join(' + ')||'Все умения')
+ if(g.known)d.metrics[key]=(d.metrics[key]||0)+g.n
+ }
+ if(!Object.keys(d.metrics).length&&!k&&!d.gems.length)box.append(el('p','Не удалось распознать основные параметры. Вставь полный текст предмета.'))
  const focus=categories44[$('focus44').selectedIndex]
- if(focus)for(const mod of d.mods.filter(l=>new RegExp(focus,'i').test(l)).slice(0,12)){const p=el('p',mod);p.className='up45';box.append(p)}
- return d.metrics
+ if(focus)for(const mod of d.mods.filter(l=>!gem61(l)&&new RegExp(focus,'i').test(l)).slice(0,12)){const p=el('p',mod);p.className='up45';box.append(p)}
+ return d
  })
+ gems61(pair)
  const box=$('compare44');box.replaceChildren()
- const fields=[...new Set(pair.flatMap(m=>Object.keys(m||{})))];box.hidden=!fields.length
+ const fields=[...new Set(pair.flatMap(m=>Object.keys(m?.metrics||{})))];box.hidden=!fields.length
  for(const key of ['',...fields]){
  const row=el('div','');row.className='diff44'
- const [a,b]=pair.map(m=>m?.[key]),delta=b-a,change=el('strong',!key?'B − A':Number.isFinite(delta)?(delta>0?'+':'')+fmt(delta)+(a>0?' ('+fmt(+(100*delta/a).toFixed(1))+'%)':''):'—')
+ const level=key.startsWith('Уровни · '),[a,b]=pair.map(m=>m?.metrics[key]??(level&&m?0:undefined)),delta=b-a,change=el('strong',!key?'B − A':Number.isFinite(delta)?(delta>0?'+':'')+fmt(delta)+(!level&&a>0?' ('+fmt(+(100*delta/a).toFixed(1))+'%)':''):'—')
  if(delta)change.className=delta>0?'up45':'down45'
  row.append(el('span',key||'Характеристика'),el('b',key?fmt(a):'A'),el('b',key?fmt(b):'B'),change);box.append(row)
  }
 }
 $('demo44').onclick=()=>{
  if(($('text440').value||$('text441').value)&&!confirm('Заменить оба поля примером?'))return
- $('text440').value='Rarity: Rare\nIron Hammer\n--------\nPhysical Damage: 160-240\nElemental Damage: 10-30, 20-40\nAttacks per Second: 1.2\n--------\n+25% to Fire Resistance'
- $('text441').value='Редкость: Редкий\nСтальной молот\n--------\nФизический урон: 200-300\nУрон от стихий: 20-40\nАтак в секунду: 1,5\n--------\n+30% к сопротивлению огню'
+ chosen61.clear();chosen61.add('Атаки');chosen61.add('Ближний бой')
+ $('text440').value='Rarity: Rare\nIron Hammer\n--------\nPhysical Damage: 160-240\nElemental Damage: 10-30, 20-40\nAttacks per Second: 1.2\n--------\n+25% to Fire Resistance\n+1 to Level of all Melee Skills'
+ $('text441').value='Редкость: Редкий\nСтальной молот\n--------\nФизический урон: 200-300\nУрон от стихий: 20-40\nАтак в секунду: 1,5\n--------\n+30% к сопротивлению огню\n+2 к уровню всех камней умений ближнего боя'
  analyze()
 }
-$('clear44').onclick=()=>{$('text440').value=$('text441').value='';analyze()}
+$('clear44').onclick=()=>{chosen61.clear();$('text440').value=$('text441').value='';analyze()}
 $('text440').oninput=$('text441').oninput=$('focus44').onchange=analyze
 const steps=`1|0|Clearfell Encampment|Доберись до лагеря через берег и открой путевую точку.
 1|1|Clearfell|Найди Бейру и используй её награду.|+10% к холоду
@@ -394,7 +451,7 @@ function home(){
  badge.hidden=!badge.children.length
 }
 $('beta40').insertAdjacentHTML('afterend','<div class=line45 id=status45 hidden></div>')
-const calc46=setup46({snapshot,rate,go45,date,parse44,runs:()=>[db.live,...db.runs].filter(Boolean),elapsed,total,net})
+const calc46=setup46({changeLeague:league=>{db.league=league;save()},snapshot,rate,go45,date,parse44,runs:()=>[db.live,...db.runs].filter(Boolean),elapsed,total,net})
 const extra49=setup49({go45,db:()=>db,steps,net,total,dur,fmt,date,save})
 function go45(n,k){
  if(window.help51)window.help51(n)
@@ -402,7 +459,7 @@ function go45(n,k){
  current=n;write10('hb60.last',String(n));page41('tools45')
  for(const b of $('tabs45').children)b.classList.toggle('on45',+b.dataset.go45===n)
  for(let i=42;i<=48;i++)$('page'+i).hidden=i!==n
- if(n===42){if(k){selected=k;$('find42').value='';$('sort42').selectedIndex=0}market();history42()}
+ if(n===42){window.checkPrices61?.();if(k){selected=k;$('find42').value='';$('sort42').selectedIndex=0}market();history42()}
  if(n===43)farm()
  if(n===44)analyze()
  if(n===45)campaign()

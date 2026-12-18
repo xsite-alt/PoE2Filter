@@ -1,0 +1,35 @@
+#tools45 #rates61{margin:0 0 16px;padding:14px 18px}
+#rates61 small{display:block;margin-top:7px}
+#age61{color:var(--dim);font-variant-numeric:tabular-nums}
+#age61.old61{color:#ed956d}
+#tools45 #league61{max-width:min(100%,310px)}
+#page46.exchange61 :is(#unit46,#info46){display:none}
+#short61{margin-top:14px}
+#short61 button,#tags61 button{flex:1 0 auto}
+#short61 button[aria-pressed=true],#tags61 button[aria-pressed=true]{color:var(--gold);border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--panel))}
+.exchange61 #fields46 label:first-child{grid-column:1/-1}
+#page46.exchange61 #f46_0{font:600 24px var(--digits51);height:54px}
+#tools45 #page46 .layout46{align-items:start}
+#page44 .bonus61{color:var(--gold);font-weight:600;overflow-wrap:anywhere}
+#tools45 #gem61{margin-block:16px}
+#gem61 h3{margin:0}
+#gem61 #base61{width:74px}
+#sum61{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0}
+#sum61>div{padding:12px;border-radius:10px;background:var(--bg)}
+#sum61 strong{display:block;font:600 21px var(--digits51);color:var(--gold);margin-top:6px}
+@media(max-width:670px){
+ #tools45 #page46 .layout46{grid-template-columns:minmax(0,1fr)}
+ #rates61 .line45>*{flex:1 1 100%}
+ #tools45 #short61{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #short61 button:first-child{grid-column:span 2}
+ #sum61{grid-template-columns:1fr;gap:5px}
+ #sum61>div{display:flex;justify-content:space-between;align-items:center}
+ #sum61 strong{margin:0;font-size:17px}
+}
+#mode61:not([hidden]){display:flex;gap:8px;margin-top:10px;align-items:center}
+#mode61 input{accent-color:var(--gold);min-height:0}
+#page46.exchange61 #short61 button:nth-child(4){margin-left:8px}
+#tools45 #short61 button{font-variant-numeric:tabular-nums}
+#page46 #fields46 input{min-width:0}
+#page46 #short61[hidden],#page46 #rates61[hidden],#page46 #mode61[hidden]{display:none!important}
+@media(max-width:670px){#page46.exchange61 #short61 button:nth-child(4){margin-left:0}}

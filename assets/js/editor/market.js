@@ -154,7 +154,9 @@ const hb16=(()=>{
  let generation=0
  function receive(data,source='JSON'){
  const next=decode(data)
- market=next;document.dispatchEvent(new Event("rates41"));cache24(data);write10('hb16.latest',data)
+ cache24(data);market=markets24.get(next.league)||next
+ if(Date.parse(next.updated)>=Date.parse(market.updated))write10('hb16.latest',data)
+ document.dispatchEvent(new Event('rates41'))
  if($('market16').open){leagues24();market=markets24.get($('league24').value)||next}
  $('network16').textContent=source+' · '+market.league+' · '+Object.keys(market.rows).length+' цен'+(market.missing?' · нет категорий: '+market.missing:'')+(Date.parse(market.updated)>Date.now()+300000?' · проверь часы ПК':'')
  if($('market16').open&&draft&&!draft.league&&!Object.keys(draft.rows).length){Object.assign(draft,structuredClone(market));spikes30(draft);sync();leagues24();loadHistory24()}
@@ -183,14 +185,19 @@ const hb16=(()=>{
  try{
  for(const [title,url] of sources16){
  let data
- try{data=await read16(title,url)}catch(e){
+ try{
+ data=await read16(title,title==='Raw'?url+'?v='+Math.floor(Date.now()/60000):url)
+ if(title==='Raw'&&Date.now()-Date.parse(data.updated)>18*60000){
+ try{const newer=await read16(...sources16[1]);if(Date.parse(newer.updated)>Date.parse(data.updated))data=newer}catch{}
+ }
+ }catch(e){
  const why=e.name==='AbortError'?'таймаут':e.name==='SyntaxError'?'ошибка JSON':e.message
  failed.push(title+' — '+why)
  if(ticket!==generation)return
  continue
  }
  if(ticket!==generation)return
- try{receive(data,title)}catch(e){status.textContent='Снимок получен, ошибка отображения · '+e.message}
+ try{receive(data,title);return true}catch(e){status.textContent='Снимок получен, ошибка отображения · '+e.message}
  return
  }
  if(ticket===generation)status.textContent=failed.join(' / ')+(market?' · есть кеш':'')
@@ -512,7 +519,7 @@ const hb16=(()=>{
  }
  window.exchange42={ids,name,aged,refresh,receive,historical24,markets:markets24,history:()=>history17,latest:()=>market}
  function init(){
- $('refresh16').textContent='Обновить · 45'
+ $('refresh16').textContent='Обновить цены'
  $('network16').style.cssText='flex:1 1 240px;white-space:normal;overflow-wrap:anywhere'
  try{market=decode(read10('hb16.latest',null))}catch{}
  setup17();setup24();setup30()
@@ -521,7 +528,7 @@ const hb16=(()=>{
  if(!state[profile()]&&market)Object.assign(draft,structuredClone(market))
  $('network16').textContent=market?'В кеше · '+market.league+' · '+new Date(market.updated).toLocaleString('ru'):'Можно задать цены вручную.'
  spikes30(draft);leagues24();$('market16').showModal();sync();loadHistory24();$('rows16').scrollTop=0
- if(!market||Date.now()-Date.parse(market.updated)>3600000){if(!$('refresh16').disabled)refresh()}
+ if(!market||Date.now()-Date.parse(market.updated)>900000){if(!$('refresh16').disabled)refresh()}
  }
  $('use16').onclick=use24
  $('refresh16').onclick=refresh
