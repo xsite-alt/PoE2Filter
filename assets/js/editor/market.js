@@ -70,7 +70,7 @@ const hb16=(()=>{
  const a=decision(d,k)
  if(!a?.hide||d.fixed[k]||a.rank==='A'||d.looks?.[a.rank]?.sound||cfg[k].mute||loot13[p]?.vis?.[k]||cfg[k].a.length||cfg[k].limits?.length||Object.keys(styles[k]||{}).length)continue
  const n=Math.min(99999,Math.ceil(d.min/a.v-1e-9)-1)
- if(n>=1)out.push('Hide # HB49 market '+k+'\n\tBaseType == "'+name(k)+'"\n\tStackSize <= '+n+'\n\tDisableDropSound True')
+ if(n>=1)out.push('Hide # HB50 market '+k+'\n\tBaseType == "'+name(k)+'"\n\tStackSize <= '+n+'\n\tDisableDropSound True')
  }
  return out.length?out.join('\n\n')+'\n\n':''
  }
@@ -242,7 +242,7 @@ const hb16=(()=>{
  window.rates41=()=>{const d=state[profile()],src=source18(d);if(!src?.updated)return null;return {title:[src.league,new Date(src.updated).toLocaleString(),aged(src)?"Снимок устарел":""].filter(Boolean).join(" · "),price:k=>display17(price(d,k)??src.rows[k],src,"ex")}}
  window.showValue18=k=>{
  const box=$('value18'),d=state[profile()],v=price(d,k)
- box.hidden=!byLabel.has(norm(name(k)))
+ box.hidden=!byLabel.has(norm(name(k)))||!(v||source18(d)?.rows[k])
  if(!box.hidden){
  const src=source18(d)
  estimate18(box,v||src?.rows[k],src)

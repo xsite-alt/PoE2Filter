@@ -231,7 +231,7 @@ function encode(x){let enc=new lamejs.Mp3Encoder(1,rate,192),chunks=[],samples=I
 let encoder39
 async function ensureEncoder41(){
  if(window.lamejs)return
- try{await (encoder39??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/js/vendor/lame-encoder.js?v=49';s.onload=ok;s.onerror=no;document.head.append(s)}))}
+ try{await (encoder39??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/js/vendor/lame-encoder.js?v=50';s.onload=ok;s.onerror=no;document.head.append(s)}))}
  catch(e){encoder39=null;throw e}
 }
 async function output(save){

@@ -21,7 +21,7 @@ window.page41=id=>{
  $(id).hidden=false;$(pages[id]||'show45').classList.add('active');window.scrollTo(0,0)
 }
 for(const id of ['start30','editor','board'])$(id).addEventListener('click',reset,true)
-$('new40').querySelector('h2').textContent='HELLBOUND · 49 Beta'
+$('new40').querySelector('h2').textContent='HELLBOUND · 50'
 $('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>41 · Твой кабинет</h3><p>Аккаунт, проекты и сообщество открываются прямо на странице. На главной можно настроить карточки и оформление. В редакторе прокручивай звуки колёсиком.</p>')
 for(const input of document.querySelectorAll('input:not(#mail10,#pwd10)')){
  if(['text','search','url'].includes(input.type)){

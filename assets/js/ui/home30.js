@@ -14,14 +14,14 @@ for(const b of nav.querySelectorAll('button')){
 home.id='home30';home.hidden=true;$('bar11').after(home)
 let rings=''
 for(let i=0;i<96;i++)rings+='<path d="M200 16v'+(i%8===0?18:i%2?5:9)+'" transform="rotate('+i*3.75+' 200 200)"/>'
-home.innerHTML=`<div id="hero30"><div id="intro30"><small>HELLBOUND　 /　 FILTER STUDIO　 •　 49 BETA</small>
-<h2>Твой фильтр для <em>Path of Exile 2</em></h2><p>Собери фильтр, подбери сигналы и проверь дроп на тестовых наборах.</p>
+home.innerHTML=`<div id="hero30"><div id="intro30"><small>HELLBOUND　 /　 TOOLKIT　 •　 50</small>
+<h2>Инструменты для <em>Path of Exile 2</em></h2><p>Настрой лутфильтр, сравни экипировку или спланируй маршрут по актам.</p>
 <div class="row"><button class="main" data-to="editor">Открыть редактор</button><button data-to="wizard28">Настроить с мастером</button></div></div>
 <div id="orbit30" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke="currentColor"><g opacity=".72">${rings}</g>
 <circle cx="200" cy="200" r="187"/><circle cx="200" cy="200" r="167" stroke-dasharray="1 4"/><circle cx="200" cy="200" r="139"/><circle cx="200" cy="200" r="136"/>
 <path d="M200 10 390 200 200 390 10 200Z M66 66H334V334H66Z" opacity=".6"/><circle cx="200" cy="200" r="108" stroke-width="3"/><circle cx="200" cy="200" r="99" stroke-dasharray="24 4"/>
 <path d="M200 44 207 64 200 84 193 64ZM200 316 207 336 200 356 193 336Z" fill="currentColor"/></svg><img src="assets/images/icon.svg" alt=""></div></div>
-<div id="current30"><b>Активный профиль</b><span id="status30"></span><button data-to="projects17">Мои проекты</button></div><div id="beta40"><b>49 BETA</b><span>Рынок · Фарм · Анализатор · Кампания</span><button data-to="kits39">Звуковые наборы</button><button data-to="notes40">Что нового</button></div><div id="links30"></div>
+<div id="current30"><b>Активный профиль</b><span id="status30"></span><button data-to="projects17">Мои проекты</button></div><div id="beta40"><b>50</b><span>Рынок · Фарм · Анализатор · Кампания</span><button data-to="kits39">Звуковые наборы</button><button data-to="notes40">Что нового</button></div><div id="links30"></div>
 <label id="pref30"><input type="checkbox" id="landing30"> Открывать главную при запуске</label>`
 for(const [id,title,description] of [['open16','Экономика','Цены, динамика и пороги стопок'],['open22','Стиль дропа','Рамки, лучи и метки миникарты'],['simOpen','Симулятор','Проверка дропа и разбор правил'],['board','Саундборд','Коллекция звуков и свои MP3']]){
  const b=el('button','');b.dataset.to=id;b.innerHTML=icon(id)+'<strong>'+title+'</strong><small>'+description+'</small><i>↗</i>';$('links30').append(b)

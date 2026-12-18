@@ -21,7 +21,7 @@ async function list(){
  })
  return items
 }
-function snapshot35(){return {key:crypto.randomUUID?.()||String(Date.now()+Math.random()),time:Date.now(),project:vault.id(),name:local10.title(),s:local10.snapshot(),version:49}}
+function snapshot35(){return {key:crypto.randomUUID?.()||String(Date.now()+Math.random()),time:Date.now(),project:vault.id(),name:local10.title(),s:local10.snapshot(),version:50}}
 async function archive(label,auto=false){
  const entry=snapshot35()
  entry.auto=auto;entry.label=label.trim().slice(0,70)||entry.name;entry.profile=entry.s.p
@@ -177,7 +177,7 @@ async function check(){
  const data=await res.json()
  if(!Number.isInteger(data.version)||data.version<1)throw Error()
  latest=data
- $('library35').classList.toggle('new35',latest.version>49)
+ $('library35').classList.toggle('new35',latest.version>50)
  return data
 }
 async function updates(token){
@@ -187,23 +187,23 @@ async function updates(token){
  try{
  const data=await check()
  if(revision!==token)return
- status.textContent=data.version>49?tr('Доступна версия ','Available version ')+data.version:data.version===49?tr('Установлена актуальная версия 49 Beta','Version 49 Beta is current'):tr('На сервере более старая версия','Server version is older')
- if(data.version>49){
+ status.textContent=data.version>50?tr('Доступна версия ','Available version ')+data.version:data.version===50?tr('Установлена актуальная версия 50','Version 50 is current'):tr('На сервере более старая версия','Server version is older')
+ if(data.version>50){
  changes.append(button(tr('Создать копию и обновить','Back up and reload'),async()=>{
- await archive('v49 · '+local10.title())
+ await archive('v50 · '+local10.title())
  const url=new URL(location.href);url.searchParams.set('release',data.version);location.replace(url)
  },true))
  }
  if(Array.isArray(data.changes))for(const text of data.changes.slice(0,10))if(typeof text==='string')changes.append(el('p',text.slice(0,220)))
  if(Array.isArray(data.history)&&data.history.length){
  const history=el('details',''), rows=el('ul','')
- history.append(el('summary',tr('История версий 21–49','Release history 21–49')),rows)
+ history.append(el('summary',tr('История версий 21–50','Release history 21–50')),rows)
  for(const item of data.history.slice(0,40)){
  if(item&&Number.isInteger(item.version)&&typeof item.summary==='string')rows.append(el('li','v'+item.version+' · '+item.summary.slice(0,220)))
  }
  changes.append(history)
  }
- }catch{status.textContent=tr('Не удалось проверить обновления. Установлена v49 Beta.','Update check unavailable. Running v49 Beta.')}
+ }catch{status.textContent=tr('Не удалось проверить обновления. Установлена v50.','Update check unavailable. Running v50.')}
  if(revision===token)page.append(button(tr('Проверить снова','Check again'),()=>show('updates35')))
 }
 async function show(next){
@@ -219,7 +219,7 @@ async function show(next){
 for(const b of $('nav35').children)b.onclick=()=>show(b.id)
 $('library35').onclick=()=>{
  $('active35').textContent=local10.title()+'　/　'+title(local10.snapshot())
- $hub.showModal();show(latest?.version>49?'updates35':'presets35')
+ $hub.showModal();show(latest?.version>50?'updates35':'presets35')
 }
 if(location.protocol.startsWith('http'))check().catch(()=>{})
 })()

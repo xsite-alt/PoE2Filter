@@ -26,13 +26,13 @@
  const condition='\n\tClass == '+slots36[id].slice(1).map(n=>'"'+n+'"').join(' ')
  const normal=condition+'\n\tRarity < Unique'
  const hide='\n\tDisableDropSound True'
- if(o.mode==='hide'){result.push('Hide # HB49 slot '+id+normal+hide);continue}
+ if(o.mode==='hide'){result.push('Hide # HB50 slot '+id+normal+hide);continue}
  const checks=Object.entries(fields36).filter(([k])=>o[k])
- if(o.mode!=='craft')for(const [k,[,,field]] of checks)result.push('Hide # HB49 slot '+id+' '+k+normal+'\n\t'+field+' < '+o[k]+hide)
+ if(o.mode!=='craft')for(const [k,[,,field]] of checks)result.push('Hide # HB50 slot '+id+' '+k+normal+'\n\t'+field+' < '+o[k]+hide)
  if(o.mode==='craft'||o.mode==='show'){
  const craft=o.mode==='craft'
  const match=craft?condition+'\n\tRarity Normal'+checks.map(([k,[,,field]])=>'\n\t'+field+' >= '+o[k]).join(''):normal
- result.push(applyLook('Show # HB49 slot '+id+match,{font:38,text:'#fff8df',textA:255,back:'#14201e',backA:244,border:craft?'#77edc6':'#efcb95',borderA:255,...(craft?{beam:'Green',temp:true,symbol:'Diamond',tone:'Green',size:'1'}:{})}))
+ result.push(applyLook('Show # HB50 slot '+id+match,{font:38,text:'#fff8df',textA:255,back:'#14201e',backA:244,border:craft?'#77edc6':'#efcb95',borderA:255,...(craft?{beam:'Green',temp:true,symbol:'Diamond',tone:'Green',size:'1'}:{})}))
  }
  }
  return result
@@ -97,7 +97,7 @@
  conditions='\n\tClass == '+gear[id].slice(1).map(x=>'"'+x+'"').join(' ')+'\n\tRarity < Unique'
  for(const [key,[,,field]] of Object.entries(limits)){
  if(!o[key]||o.mode==='hide')continue
- for(const test of key==='tier'?['Magic','Rare'].map(r=>conditions.replace('Rarity < Unique','Rarity '+r+'\n\tIdentified False')):[conditions])out.push('Hide # HB49 '+id+' '+key+test+'\n\t'+field+' < '+o[key]+'\n\tDisableDropSound True')
+ for(const test of key==='tier'?['Magic','Rare'].map(r=>conditions.replace('Rarity < Unique','Rarity '+r+'\n\tIdentified False')):[conditions])out.push('Hide # HB50 '+id+' '+key+test+'\n\t'+field+' < '+o[key]+'\n\tDisableDropSound True')
  }
  }else{
  const target=members[id].filter(k=>!rule.vis?.[k]&&!(o.mode==='hide'&&protect(k,market)))
@@ -105,13 +105,13 @@
  conditions='\n\tBaseType == '+target.map(k=>'"'+name(k)+'"').join(' ')
  }
  if(!o.mode)continue
- if(o.mode==='hide')out.push('Hide # HB49 '+id+conditions+'\n\tDisableDropSound True')
+ if(o.mode==='hide')out.push('Hide # HB50 '+id+conditions+'\n\tDisableDropSound True')
  else{
  const look={font:37,border:o.color||'#edc589',borderA:255,text:'#fff3dc',back:'#19151a',textA:255,backA:238}
- if(gear[id])out.push(applyLook('Show # HB49 '+id+conditions,look))
+ if(gear[id])out.push(applyLook('Show # HB50 '+id+conditions,look))
  else for(const k of members[id]){
  if(rule.vis?.[k])continue
- const base='Show # HB49 '+id+' '+k+'\n\tBaseType == "'+name(k)+'"'
+ const base='Show # HB50 '+id+' '+k+'\n\tBaseType == "'+name(k)+'"'
  const style={...look,...window.drop22.style(p,base,k),...(o.color?{border:o.color}:{}),...styles[k]}
  if(!cfg[k].mute)for(const x of [...(cfg[k].limits||[])].sort((a,b)=>b.n-a.n)){
  const audio=sound(k,[x.id]);if(audio)out.push(applyLook(base,style)+'\n\tStackSize >= '+x.n+'\n\t'+audio)

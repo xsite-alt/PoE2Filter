@@ -121,7 +121,7 @@ function stackPlan20(p,rule=loot13[p]||{}){
 }
 function stackRules20(p){
  const {plan}=stackPlan20(p)
- return [...plan].map(([k,x])=>'Hide # HB49 stack '+k+'\n\tBaseType == "'+x.name+'"\n\tAreaLevel >= '+x.area+'\n\tStackSize <= '+x.count+'\n\tDisableDropSound True\n\n').join('')
+ return [...plan].map(([k,x])=>'Hide # HB50 stack '+k+'\n\tBaseType == "'+x.name+'"\n\tAreaLevel >= '+x.area+'\n\tStackSize <= '+x.count+'\n\tDisableDropSound True\n\n').join('')
 }
 function lootRules13(p,text,sound){
  const rule=loot13[p]||{strict:'regular',build:'all',vis:{}}
@@ -142,7 +142,7 @@ function lootRules13(p,text,sound){
   }
   rules.push(b)
  }
- return rules.length?'# HELLBOUND 49 Beta · явные правила видимости\n\n'+rules.join('\n\n')+'\n\n'+s:s
+ return rules.length?'# HELLBOUND 50 · явные правила видимости\n\n'+rules.join('\n\n')+'\n\n'+s:s
 }
 ;(()=>{
 const btn=el('button','Правила лута');btn.id='rulesOpen13';$('strictQuick14').after(btn)

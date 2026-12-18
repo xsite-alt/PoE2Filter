@@ -1,5 +1,5 @@
 function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
- const box=$('page46'),units=['ex','chaos','div'],fmt=x=>!Number.isFinite(x)?'—':x!==0&&Math.abs(x)<.00001?x.toExponential(3):x.toLocaleString('ru',{maximumFractionDigits:5})
+ const box=$('page46'),units=['ex','chaos','div'],fmt=x=>!Number.isFinite(x)?'—':x!==0&&Math.abs(x)<.00001?x.toExponential(3):x.toLocaleString('ru',{maximumFractionDigits:Math.abs(x)<1?5:2})
  const money=x=>fmt(x)+' '+unit,pc=x=>fmt(x)+'%',sum=a=>a.reduce((x,y)=>x+y,0)
  const count=(name,n)=>[name,n,1,1e9,true],pct=(name,n)=>[name,n,0,100],integer=(name,n)=>[name,n,0,1e9,true]
  const profit=(gain,cost)=>[ ['Чистая прибыль',money(gain-cost)],['Окупаемость (ROI)',cost?pc(100*(gain-cost)/cost):'Нет затрат'] ]
@@ -20,7 +20,7 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  const values=['Физический','Стихийный','Хаос'].map((name,i)=>{const [lo,hi]=a.slice(i*2,i*2+2);if(hi<lo)throw Error(name+' урон. Максимум меньше минимума.');return (lo+hi)*speed/2})
  return [['Общий DPS',fmt(sum(values))],...values.map((v,i)=>[['Физический','Стихийный','Хаос'][i],fmt(v)]),['Средний удар',fmt(sum(values)/speed)]]
  }],
- ['Сопротивления','Введи итоговые сопротивления персонажа с учётом штрафов. Для каждого задай свою цель.',...(()=>{const labels=['Огонь','Холод','Молния','Хаос'];return [labels.flatMap((n,i)=>[[n+', %',[58,80,75,-10][i],-1000,1000],pct('Цель, %',75)]),a=>{const v=labels.map((_,i)=>a[2*i+1]-a[2*i]);return [['Не хватает суммарно',fmt(sum(v.map(x=>Math.max(0,x))))+' п. п.'],...labels.map((n,i)=>[n,v[i]>0?'Добрать '+fmt(v[i])+' п. п.':v[i]<0?'Запас '+fmt(-v[i])+' п. п.':'Цель достигнута'])]}]})()],
+ ['Сопротивления','Введи значения с листа персонажа с учётом штрафов.',...(()=>{const labels=['Огонь','Холод','Молния','Хаос'];return [labels.flatMap((n,i)=>[[n+', %',[58,80,75,-10][i],-1000,1000],pct('Цель · '+n+', %',75)]),a=>{const v=labels.map((_,i)=>a[2*i+1]-a[2*i]);return [['Приоритет',Math.max(...v)>0?labels[v.indexOf(Math.max(...v))]:'Все цели достигнуты'],...labels.map((n,i)=>[n,v[i]>0?'Добрать '+fmt(v[i])+' п. п.':'✓ Готово'])]}]})()],
  ['Прибыль фарма','Время активного фарма без пауз. Затраты включают всю сессию.',[['Стоимость лута',400],['Затраты',30],['Минуты',60,1e-8],integer('Пройдено карт',10)],([g,c,t,n])=>[...profit(g,c),['За час',money(60*(g-c)/t)],['За карту',n?money((g-c)/n):'—'],['Минут на карту',n?fmt(t/n):'—']]],
  ['Раздел лута','Возвращаем затраты, затем поровну делим прибыль. При убытке минус означает доплату игрока в общий банк.',[['Стоимость лута',48],['Игроков',3,2,6,true],...Array.from({length:6},(_,i)=>['Вложил игрок '+(i+1),[6,3][i]||0])],([g,n,...a])=>{
  a=a.slice(0,n);const share=(g-sum(a))/n
@@ -64,9 +64,21 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  lines.push(label+' — '+fmt(v[i]))
  })
  try{
+ if(index===2){
+ const goals=v.filter((_,i)=>i%2)
+ $('goals50').textContent=(new Set(goals).size===1&&Number.isFinite(goals[0])?'Цель '+fmt(goals[0])+'%':'Свои цели')+' · Изменить цели'
+ if($('targets50').querySelector('[aria-invalid=true]'))$('targets50').open=true
+ }
  if(invalid)throw Error(invalid)
  const out=tools[index][3](v)
- for(const [label,value] of out){const row=el('div','');row.append(el('small',label),el('strong',value));result.append(row)}
+ for(const [label,value] of out){const row=el('div','');row.append(el('small',label),el('strong',value));if(index===2&&result.children.length){
+ const j=result.children.length-1,a=v[2*j],g=v[2*j+1]
+ row.className='meter50 element'+j
+ row.style.setProperty('--level',(a>=g?100:Math.max(0,100*a/Math.max(1,g)))+'%')
+ row.title=fmt(a)+'% / '+fmt(g)+'%'+(a>g?' · запас '+fmt(a-g)+' п. п.':'')
+ if(a>=g)row.classList.add('done50')
+ }
+ result.append(row)}
  report=['HELLBOUND · '+tools[index][0]+($('unit46').hidden?'':' · '+unit),...lines,'',...out.map(x=>x.join(' — '))].join('\n')
  $('copy46').disabled=false
  }catch(e){result.append(el('p',e.message))}
@@ -110,19 +122,36 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  }
  function draw(){
  const [title,desc,fields]=tools[index],s=states[index]
+ $('calc50').value=index
+ box.classList.toggle('res50',index===2)
  unit=s.unit;$('title46').textContent=title;$('info46').textContent=desc
  $('unit46').value=unit;$('unit46').hidden=[1,2,6].includes(index)
  $('notice46').textContent=s.note
  for(const [i,b] of [...$('menu46').children].entries())b.setAttribute('aria-pressed',String(i===index))
- sources();$('fields46').replaceChildren()
+ sources();$('fields46').replaceChildren();$('targets50').replaceChildren($('goals50'));$('targets50').hidden=index!==2
  fields.forEach(([label],i)=>{
  const l=el('label',label),input=el('input','');input.id='f46_'+i;input.type='text';input.inputMode='decimal';input.autocomplete='off';input.maxLength=24;input.value=s.values[i]
  input.oninput=()=>{s.values[i]=input.value;$('notice46').textContent=s.note='';recalc()}
- l.append(input);$('fields46').append(l)
+ l.append(input)
+ if(index===2){
+ const k=i>>1
+ if(i%2){$('targets50').append(l);return}
+ l.firstChild.textContent=label.split(',')[0]
+ l.className='element'+k
+ const path=['M13 2C14 9 4 9 5 15a7 7 0 0 0 14 0c0-5-3-8-6-13ZM12 21q-5-2 1-9 4 7-1 9','M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-2-1-4M21 13l-4 2 1 4M6 19l1-4-4-2M18 5l-1 4 4 2','M14 2 4 14h7l-1 8 10-13h-7Z','M12 2 22 12 12 22 2 12Z M12 7l5 5-5 5-5-5Z'][k]
+ l.insertAdjacentHTML('afterbegin','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>')
+ l.append(el('span','%'))
+ }
+ $('fields46').append(l)
  })
  recalc()
  }
- tools.forEach(([name],i)=>{const b=el('button','');b.append(el('span',String(i+1).padStart(2,'0')),el('b',name));b.onclick=()=>{index=i;draw()};$('menu46').append(b)})
+ $('fields46').insertAdjacentHTML('afterend','<details id="targets50"><summary id="goals50"></summary></details>')
+ $('title46').before(el('select',''))
+ const select=$('title46').previousElementSibling
+ select.id='calc50';select.setAttribute('aria-label','Выбери калькулятор')
+ select.onchange=()=>{index=+select.value;draw()}
+ tools.forEach(([name],i)=>{select.add(new Option(name,i));const b=el('button','');b.append(el('span',String(i+1).padStart(2,'0')),el('b',name));b.onclick=()=>{index=i;draw()};$('menu46').append(b)})
  $('unit46').onchange=()=>{unit=states[index].unit=$('unit46').value;if(index!==0)$('notice46').textContent=states[index].note='Единица изменена без пересчёта чисел.';recalc()}
  $('reset46').onclick=()=>populate(tools[index][2].map(x=>x[1]),'Пример расчёта. Введи свои значения.',[4,8].includes(index)?'div':'ex')
  $('copy46').onclick=async()=>{try{await navigator.clipboard.writeText(report);$('copy46').textContent='Скопировано'}catch{const ta=el('textarea',report);ta.readOnly=true;$('result46').append(ta);ta.select()}}

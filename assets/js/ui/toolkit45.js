@@ -357,6 +357,7 @@ $('beta40').insertAdjacentHTML('afterend','<div class=line45 id=status45 hidden>
 const calc46=setup46({snapshot,rate,go45,date,parse44,runs:()=>[db.live,...db.runs].filter(Boolean),elapsed,total,net})
 const extra49=setup49({go45,db:()=>db,steps,net,total,dur,fmt,date,save})
 function go45(n,k){
+ if($('picker50'))$('picker50').value=n
  current=n;page41('tools45')
  for(const b of $('tabs45').children)b.classList.toggle('on45',+b.dataset.go45===n)
  for(let i=42;i<=48;i++)$('page'+i).hidden=i!==n
