@@ -1,0 +1,25 @@
+.layout47{display:grid;grid-template-columns:minmax(180px,1fr) 4fr;gap:20px}
+#list47{display:grid;gap:8px;align-content:start;padding-top:12px}
+#list47 button{white-space:normal;overflow-wrap:anywhere;text-align:left}
+.grid47,#cards48{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#cards48{grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr))}
+#form47 .line45,#page48 .line45{margin:14px 0}
+#form47 label,#upload48 label{display:grid;gap:5px;min-width:0}
+#form47 textarea{height:96px;font:14px/1.5 system-ui}
+#form47 select{max-width:260px}
+#form47 input:not([type=checkbox]),#upload48 input{width:100%}
+.preview48{display:grid;gap:9px;margin:10px 0;overflow-wrap:anywhere}
+.preview48 span,.preview48 img{display:grid;place-items:center;width:100%;height:clamp(175px,26vh,360px);object-fit:contain;background:radial-gradient(circle,var(--accent),var(--bg));border-radius:12px;font:60px Georgia;color:var(--gold)}
+.share49{background:var(--panel);color:var(--txt);padding:24px;width:min(540px,95vw);border:1px solid var(--line);border-radius:15px}
+.share49>input,.thread49 textarea{display:block;width:100%;margin:14px 0}
+.share49 small{display:block;color:var(--gold);margin:14px 0}
+#cloud10 .communityCard14{display:flex;flex-wrap:wrap}
+.thread49,.details49{flex:1 0 100%;min-width:0;max-width:100%;padding:16px;background:var(--bg);border-radius:14px;white-space:normal;overflow-wrap:anywhere}
+.thread49 textarea{background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:10px}
+.thread49 p,.details49 p{white-space:pre-wrap;line-height:1.5}
+.thread49>div>div{border-bottom:1px solid var(--line);padding:10px 0}
+#tools45 #tabs45{flex:1 1 75%}
+#beta40 .line45{flex:1 1 55%}
+@media(max-width:800px){.layout47,.grid47{grid-template-columns:minmax(0,1fr)}#list47{display:flex;flex-wrap:wrap}#form47 select{max-width:100%}}
+.preview48 canvas{display:block;width:100%;max-height:360px;object-fit:contain;border-radius:12px;background:radial-gradient(ellipse,var(--panel),var(--bg))}
+.share49 textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(--line);color:var(--txt);margin-top:15px;padding:10px}

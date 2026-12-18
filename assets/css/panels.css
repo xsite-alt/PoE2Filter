@@ -1,0 +1,33 @@
+body{max-width:1680px;padding:18px 3%;--edge:color-mix(in srgb,var(--gold) 30%,var(--panel))}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold)}
+header h1{font-size:22px;letter-spacing:4px}header button,header .button{font-size:13px}
+.tabs{margin:10px 0 6px}.tabs button.active{color:var(--gold)}
+#managerBtn{border:1px solid var(--line);border-radius:7px}nav{padding:12px 0}
+#atlas10,#presets10{border:1px solid var(--edge);color:var(--gold)}
+#desk>div.row{padding:8px 12px;border-block:1px solid var(--line);background:color-mix(in srgb,var(--panel) 60%,transparent)}
+#msg{margin:10px 0 16px}main{grid-template-columns:320px minmax(0,1fr);gap:16px}main section{min-width:0;padding:17px}
+main h2{margin:4px 0 10px}
+#groups{max-height:54vh;scrollbar-color:var(--line) transparent}
+#groups button{display:grid;grid-template-columns:30px 1fr 18px 18px;align-items:center;padding:7px 6px;min-height:40px;line-height:1.3;border:1px solid transparent}
+#groups button.on{border:1px solid var(--edge)}
+#groups strong{font-weight:500}#groups button i{font-style:normal;font-size:17px;text-align:center;color:var(--dim)}#groups button i:hover{color:var(--gold)}
+#groups .gem10,.gem10{display:inline-flex;width:26px;filter:drop-shadow(0 2px 4px #0007)}.gem10 svg{width:100%}
+#emblem10 .gem10{width:38px}#quick10{gap:3px;margin:3px 0 10px}#quick10 button,#multi10{font-size:12px;padding:6px 7px}#selectedBar{margin-bottom:10px;background:var(--accent);border-radius:7px;padding:8px}#names10{font-size:12px}
+#selectedBar b,#count10,#selected10{color:var(--gold)}
+body.fold10 main{grid-template-columns:minmax(0,1fr)}body.fold10 main>section:first-child{display:none}
+body.list10 #catalog,#tiles10.list10{grid-template-columns:minmax(0,1fr)}
+body.dense10 #groups button,body.dense10 #catalog article,body.dense10 button{padding:4px 6px;min-height:0;font-size:12px}
+body.dense10 main section{padding:10px}body.dense10 #catalog{gap:1px 8px}
+dialog{color:var(--txt);background:var(--panel);border:1px solid var(--edge);max-height:92vh;overflow:auto;width:min(670px,94vw)}
+dialog .row{margin:10px 0}dialog.wide10{width:min(1060px,95vw)}dialog::backdrop{background:#040407c7;backdrop-filter:blur(5px)}
+#tiles10,#cards10{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;max-height:52vh;overflow:auto}
+#tiles10 button{display:grid;grid-template-columns:36px 1fr;gap:2px 10px;padding:12px;text-align:left;background:var(--bg);align-items:center;overflow-wrap:anywhere}
+#tiles10 .gem10{grid-row:span 2;width:34px}
+#tiles10 strong{font-size:14px}#tiles10 button.active,#tiles10 button:hover,#cards10 button.active{background:var(--accent);border-color:var(--gold)}
+#tiles10 small{font-size:11px}#cards10{grid-template-columns:repeat(2,minmax(0,1fr))}
+#cards10 button{padding:16px 6px;min-height:70px}#cards10 small{display:block;margin-top:5px}
+#status10,#hint10{color:var(--gold);overflow-wrap:anywhere}
+#cloud10 input{min-width:0;max-width:100%}
+#posts10{max-height:43vh;overflow:auto}#posts10 button{overflow-wrap:anywhere}#cloud10 .projectRow{gap:7px}
+@media(max-width:1050px){main{grid-template-columns:265px minmax(0,1fr)}#tiles10{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}#groups{max-height:200px}#tiles10{grid-template-columns:repeat(2,minmax(0,1fr))}#tiles10 button{padding:7px;grid-template-columns:24px minmax(0,1fr)}#tiles10 .gem10{width:23px}#tiles10 strong{font-size:12px}#picker{padding:10px}#categories{gap:3px}#categories button{padding:5px;font-size:12px}dialog input{min-width:0;max-width:100%}#catalog{grid-template-columns:minmax(0,1fr)}#cards10 button{font-size:12px}#picker #tiles10{max-height:35vh}}

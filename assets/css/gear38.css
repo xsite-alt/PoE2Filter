@@ -1,0 +1,15 @@
+#slots36{padding:10px 14px;border:1px solid var(--line);border-radius:10px;margin:10px 0}
+#slots36 summary{cursor:pointer;color:var(--gold)}
+#slotRows36>div{display:grid;grid-template-columns:120px 110px repeat(6,minmax(0,1fr));align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+#slotRows36 label{display:grid;font-size:12px;gap:3px}
+#slotRows36 input{min-width:0;width:100%}
+#slotRows36 input:disabled{opacity:.4}
+#slots36[open]~#rows24{display:none}
+#sample38{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+#sample38 button{display:grid;gap:4px;background:linear-gradient(to right,#78e7bd,var(--gold)) left bottom / var(--pct38) 3px no-repeat,var(--panel);white-space:pre-wrap}
+#sample38 [aria-pressed=true]{border-color:var(--gold)}
+#market16 #cuts16,#market16 #board16{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:820px){#slotRows36>div,#market16 #cuts16,#market16 #board16{grid-template-columns:repeat(3,minmax(0,1fr))}#slotRows36 strong{grid-column:span 2}#sample38{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:981px){#studio26 #field22:not(.split26){grid-template-columns:repeat(4,minmax(0,1fr))}#studio26 #field22:not(.split26) button{padding-inline:4px;font-size:min(1.95vw,var(--label26))!important}}
+#slotRows36{max-height:46vh;overflow:auto;padding-right:5px}
+#market16 #cuts16 label{flex-wrap:wrap;min-width:0}

@@ -1,0 +1,47 @@
+body{margin-inline:auto}
+#panels11 #groups button[data-key]{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(64px,1fr) auto auto;place-items:center;padding:14px 6px 9px;gap:3px}
+#panels11 #groups button[data-key] .gem10{margin:0;align-self:center;display:grid;place-items:center;width:76px;height:76px;max-width:100%;max-height:100%;grid-row:1}
+#panels11 #groups button[data-key] .gem10 img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+#panels11 #groups button[data-key] strong{grid-row:2}
+#panels11 #groups button[data-key] .quote16{grid-row:3}
+#groups .tag15{left:8px;z-index:1}
+#currency18{font-size:13px;padding:6px}
+#value18,#estimate18{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;font-size:13px;font-variant-numeric:tabular-nums}
+#value18>span,#estimate18>span{border-radius:8px;padding:6px 3px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 68%,transparent)}
+:is(#value18,#estimate18) .gem10{width:26px;height:26px;display:flex;flex:none}
+:is(#value18,#estimate18) strong{font-weight:500;overflow-wrap:anywhere}
+#user18,#publish18,#coverage18{width:min(625px,94vw);max-height:90dvh;padding:24px;background:var(--panel);border:1px solid var(--line);color:var(--txt);border-radius:16px;overflow:auto}
+:is(#user18,#publish18,#coverage18) h2{font:600 24px Georgia,serif;margin:0}
+:is(#user18,#publish18,#coverage18) .row{flex-wrap:wrap;gap:10px;margin:0 0 16px}
+:is(#user18,#publish18) input{max-width:100%;min-width:0}
+#user18 .auth14 input{width:100%}
+#user18 .account14{flex-wrap:wrap;gap:12px}
+#user18 #who10{overflow-wrap:anywhere}
+#user18 .nickname18{display:flex;gap:16px;align-items:center;margin-block:16px}
+#user18 #author10,#publish18 #name10{flex:1}
+#user18 #identity15{margin-bottom:18px}
+#user18 #identity15 label{display:grid;gap:6px;min-width:0;flex:1 1 200px}
+#user18 #identity15 input{width:100%}
+#user18 p:empty,#publish18 p:empty{display:none}
+#coverage18 details{border-top:1px solid var(--line);padding:12px 0;line-height:1.7}
+#coverage18 summary{cursor:pointer;color:var(--gold)}
+#stage17{padding-block:24px}
+@media(max-width:720px){
+ #panels11 #groups button[data-key] .gem10{width:54px;height:54px}
+ #panels11 #groups button[data-key]{grid-template-rows:minmax(54px,1fr) auto auto}
+ #value18,#estimate18{font-size:11px}
+ :is(#value18,#estimate18)>span{flex-direction:column;gap:3px}
+ #user18,#publish18,#coverage18{padding:14px}
+}
+#panels11 #groups button[data-key] .gem10{display:flex;align-items:center;justify-content:center;min-height:0;min-width:0}
+#panels11 #groups button[data-key] .gem10 img{min-width:0;min-height:0;flex:none}
+#panels11 #groups button[data-key] .gem10 small{font-size:11px;color:var(--dim)}
+@media(min-width:1200px){
+ #panels11 #groups button[data-key]{grid-template-rows:minmax(74px,1fr) 32px 14px;gap:1px;padding-block:11px 7px}
+ #panels11 #groups button[data-key] strong{align-self:center;line-height:1.1}
+ #panels11 #groups button[data-key]:not(:has(.quote16)) strong{grid-row:2/4}
+}
+
+#strictLabel181{font-size:12px;font-weight:600;color:var(--gold);white-space:nowrap}
+#strip11 #strictQuick14{border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+#strip11 #strictQuick14:disabled{opacity:.5}

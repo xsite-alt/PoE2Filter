@@ -1,0 +1,68 @@
+.glyph12{width:17px;height:17px;display:inline-block;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;flex:none;pointer-events:none}
+.glyph12:not(:last-child){margin-right:7px}.glyph12.more12{stroke-width:4}.glyph12.play12,.glyph12.stop12,.star9[aria-pressed=true] svg,#stars.active svg{fill:currentColor}
+button:focus-visible,.button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button,.button{transition:color .16s,background-color .16s,border-color .16s,box-shadow .16s}
+button:hover:not(:disabled),.button:hover{border-color:var(--gold)}
+button:active:not(:disabled){transform:translateY(1px)}
+#catalog article button:first-child,#catalog .cut{display:grid;place-items:center;padding:6px}
+#catalog article button:first-child svg{width:13px}
+#stage{padding:24px;border-radius:16px;margin:24px 0;box-shadow:0 18px 45px #0002}
+#stage[hidden],#options12[hidden],#flags12[hidden]{display:none!important}
+#stage .mast12,#sim9 .mast12{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line);gap:12px}
+.mast12 .grow,#editorTitle,#clipTitle12{min-width:0;overflow-wrap:anywhere}
+.mast12 h2,#edit h2,#actions12 h2{font:24px Georgia;color:var(--gold);margin:0 0 4px}
+#track{display:block;min-height:0;line-height:1.5;color:var(--dim);max-width:540px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.master12{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--dim);margin-right:12px}.master12 output{min-width:38px;text-align:right;color:var(--gold)}
+#stage .tools12>*{height:40px}#stage .tools12{gap:9px;margin:0}
+#findSound{min-width:165px;background:var(--bg);padding-left:15px}
+#stage #options12{margin-top:12px;background:var(--bg);padding:16px;border-radius:9px}
+#options12 .row{gap:14px}#options12 details[open] summary{margin-bottom:12px}
+#filters12[aria-expanded=true],#stage .active,#stage .marked12,#flags12{background:var(--accent);color:var(--gold)}
+#stage .note12{margin:14px 0;gap:14px;min-height:22px}
+#total12{color:var(--gold);font-size:12px;font-variant-numeric:tabular-nums}
+#stage #report{font-size:12px;color:var(--dim);min-width:0;overflow-wrap:anywhere}
+#stage #pads{grid-template-columns:repeat(auto-fill,minmax(min(100%,247px),1fr));gap:14px}
+#stage #pads .pad{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 42px 28px;gap:8px 12px;padding:16px;background:linear-gradient(155deg,color-mix(in srgb,var(--panel) 74%,var(--bg)),var(--bg));position:relative;isolation:isolate;min-width:0;align-items:center;border-radius:12px;transition:border-color .18s}
+#stage #pads .pad:hover{border-color:color-mix(in srgb,var(--gold) 58%,var(--bg))}
+#stage #pads .pad.playing{border-color:var(--gold);box-shadow:inset 0 0 45px var(--accent)}
+#pads .pad:after{content:"";height:2px;position:absolute;bottom:0;left:0;background:var(--gold);width:var(--played,0);transition:width .22s linear}
+#stage #pads .play12:first-child:not(svg){position:static;grid-column:1/-1;display:grid;width:100%;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;min-height:43px;align-items:center;padding:0;gap:0 12px;background:none}
+#pads .play12>svg{width:38px;height:38px;padding:11px;color:var(--gold);border-radius:50%;border:1px solid var(--line);grid-row:1/3;background:var(--panel);margin:0}
+#pads .play12:hover>svg,#pads .playing .play12>svg{color:var(--bg);background:var(--gold)}
+#pads strong{max-width:100%;font:600 14px/1.5 'Segoe UI',system-ui,sans-serif;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#pads small{color:var(--dim);font-variant-numeric:tabular-nums}#pads small svg{height:13px;color:var(--gold);margin-left:6px}
+#stage #pads .pad canvas{grid-column:1/-1;cursor:pointer;opacity:.68;max-width:100%;min-width:0;display:block}
+#stage #pads .playing canvas,#stage #pads .pad:hover canvas{opacity:1}
+#stage #pads .padtools{grid-column:2;grid-row:3;flex-wrap:nowrap;gap:3px}
+#stage #pads .padtools button{display:grid;place-items:center;position:static;width:30px;height:30px;color:var(--dim);padding:0;min-height:0}
+#stage #pads .padtools button:hover,#stage #pads .padtools .star9[aria-pressed=true]{color:var(--gold)}
+#stage #pads .pad>input{min-width:0;grid-row:3;grid-column:1;height:4px;margin:0;opacity:.8}
+#actions12{width:min(380px,94vw)}#actions12 h2{font-size:20px}
+#actionsList12{display:grid;gap:6px;margin-top:16px}#actionsList12 button{text-align:left}
+#sim9{width:min(1050px,96vw);padding:24px}#sim9 #simTools12,#sim9 #simActions12{gap:10px}
+#simTools12>*{min-width:0}#simTools12 label{font-size:13px;color:var(--dim)}
+#simQ{width:20%}#simPick{width:23%}#sim9 #stack11{width:74px}
+#ground9{isolation:isolate;position:relative;overflow:hidden;min-height:clamp(245px,36vh,430px);gap:12px;padding:48px 25px;background:radial-gradient(ellipse at 50% 50%,color-mix(in srgb,var(--accent) 40%,#1b191b),#09090c 85%)}
+#ground9:before,#ground9:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;pointer-events:none;opacity:.16;z-index:-1;transform:rotate(-17deg) scaleY(.71)}
+#ground9:before{border:1px solid var(--gold);box-shadow:0 0 0 15px #0000,0 0 0 16px var(--gold),0 0 0 65px #0000,0 0 0 66px var(--gold);background:repeating-conic-gradient(var(--gold) 0deg .45deg,transparent .45deg 6deg);mask-image:radial-gradient(transparent 63%,black 63%)}
+#ground9:after{border:1px solid var(--gold);width:355px;height:355px;box-shadow:0 0 0 3px #0000,0 0 0 4px var(--gold),inset 0 0 80px #000}
+#ground9 button{display:inline-flex;align-items:center;text-align:left;gap:8px;padding:4px 11px;position:relative;box-shadow:0 4px 18px #000b;animation:land12 .32s ease-out;line-height:1.25}
+#ground9 .gem10,#ground9 .gem10 img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px #0005);flex:none}
+#ground9 button.beam12:before{content:"";position:absolute;bottom:calc(100% + 2px);height:145px;left:50%;width:4px;background:linear-gradient(transparent,var(--beam));pointer-events:none;filter:drop-shadow(0 0 7px var(--beam));opacity:.7}
+#ground9 button:hover{z-index:2;outline:1px solid white}#stats9{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0;border-bottom:1px solid var(--line)}
+#stats9 div{display:flex;align-items:center;justify-content:center;gap:12px}#stats9 div+div{border-left:1px solid var(--line)}
+#stats9 b{color:var(--gold);font:21px Georgia}#stats9 small{font-size:13px}#sim9>small{display:block;line-height:1.5}
+@keyframes land12{from{opacity:0;transform:translateY(-13px) scale(.96)}70%{transform:translateY(2px)}}
+#edit{width:min(760px,96vw);padding:24px;max-height:94dvh;overflow:auto}#edit .row{margin:11px 0;gap:10px}
+#edit .row:first-child{margin-top:0}#edit #wave{height:clamp(100px,17vh,175px);width:100%;cursor:ew-resize;touch-action:none;border:1px solid var(--line);border-radius:9px;margin:12px 0 0;background:var(--bg)}
+#edit #triminfo,#edit output{color:var(--gold);font-variant-numeric:tabular-nums}#edit #gain{width:55%;max-width:none}
+#edit #fx12{padding:13px 0;border-block:1px solid var(--line);margin:12px 0}#edit #filename{width:100%}#edit #hint{color:var(--dim);font-size:13px;margin:8px 0}#edit #start,#edit #end{width:88px}
+#bar11,#panels11>section,dialog,#stage{min-width:0}
+@media(max-width:1100px){#bar11 svg.glyph12,.head11 svg.glyph12{display:none}#simTools12{flex-wrap:wrap}#simTools12 #simQ{width:30%}#simTools12 #simPick{min-width:42%}}
+@media(max-width:800px){#stage,#sim9,#edit{padding:15px}#stage .mast12 .grow,#findSound{flex-basis:100%}#stage .mast12 .master12{width:100%;margin:0}.master12 input{flex:1}#sim9 #simQ,#sim9 #simPick{width:100%;flex-basis:100%}#simTools12 #one9{flex:1}#stage .tools12>*{flex-grow:1}#stage .tools12{gap:6px}#stage .note12{flex-wrap:wrap}#report{flex-basis:100%}#stats9 div{flex-direction:column;gap:3px}#stats9 small{font-size:11px}#simActions12 .grow{display:none}#simActions12 button{flex:auto}#stage .mast12>button{flex:1}#ground9{padding:30px 10px}#ground9 button{font-size:17px!important}#edit #start,#edit #end{width:75px}#stage .padtools button{height:36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition:none!important}}
+#catalog article button.cut:after,#catalog article button:first-child:after{content:none}
+.glyph12{margin-right:6px}button>.glyph12:only-child,.padtools .glyph12,.play12>svg.glyph12{margin-right:0}
+#catalog article button.cut .glyph12{margin:0}
+#original,#listen{font-variant-emoji:text}
+@media(max-width:590px){html[lang=en] #items11 #tip11:after{content:"Tap Multi-select to select items"}#simTools12 #one9{flex-basis:100%}#simTools12 label{flex-grow:1}#sim9 #simTools12{gap:8px}#sim9 #simActions12{gap:6px}#sim9 #simActions12 button{padding:8px}#edit #gain{width:45%}}

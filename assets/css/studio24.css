@@ -1,0 +1,19 @@
+#panel24,#hiddenRules24,#trends24{width:min(960px,96vw);max-height:94dvh;overflow:auto;background:#18181b;color:#eee;border:1px solid #49484b;border-radius:16px;padding:22px}
+:is(#panel24,#hiddenRules24,#trends24) p{font-size:13px;line-height:1.5;color:#c5c3c1}
+#rows24,#hideList24,#changes24{overflow:auto;max-height:49dvh;scrollbar-color:#56565b #18181b}
+#rows24>div,#changes24>div{display:grid;grid-template-columns:minmax(175px,1fr) 120px 46px repeat(4,90px);align-items:center;gap:8px;padding:8px 4px;border-bottom:1px solid #373739}
+#rows24 label{display:grid;font-size:12px;gap:3px}
+#rows24 input{min-width:0;width:100%}
+#rows24 input[type=color]{padding:4px;height:33px}
+#rows24 input:disabled{opacity:.35}
+#rows24 summary,#hideList24 summary{cursor:pointer;padding:8px 0}
+#rows24 small{overflow-wrap:anywhere;display:block;line-height:1.6}
+#hideList24 pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ead1ac}
+#changes24>div{grid-template-columns:36px 1fr 112px 85px 135px}
+#changes24 button{text-align:left}
+#changes24 img,#changes24 .gem10{width:34px;height:34px;object-fit:contain}
+.up24{color:#79dfb1}.down24{color:#ff9085}.flat24{color:#bbb}
+#league24{max-width:190px;min-width:0}
+#market16 :is(.tools16,.find16){flex-wrap:wrap}
+#never24{font-size:12px}
+@media(max-width:820px){#rows24>div{grid-template-columns:1fr 108px 38px}#rows24 label{grid-column:span 3;grid-template-columns:1fr 90px;align-items:center}#changes24>div{grid-template-columns:34px 1fr 75px}#changes24 .up24,#changes24 .down24,#changes24 .flat24{grid-column:2}#changes24 button{white-space:normal}}
