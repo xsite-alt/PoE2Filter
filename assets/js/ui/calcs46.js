@@ -46,7 +46,7 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  }]
  ]
  box.innerHTML=`<div class=line45><h2 class=grow>Калькуляторы</h2><button id=reset46>Сбросить</button></div>
- <div class=layout46><div id=menu46></div><div class="box45 card46"><div class=line45><h3 class=grow id=title46></h3><select aria-label="Единица расчёта" id=unit46><option>ex</option><option>chaos</option><option>div</option></select></div><p id=info46></p><div id=source46 class=line45></div><small id=notice46></small><div id=fields46></div></div>
+ <div class=layout46><div id=menu46></div><div class="box45 card46"><div class=line45><h3 class=grow id=title46></h3><select aria-label="Единица расчёта" id=unit46><option>ex</option><option>chaos</option><option>div</option></select></div><p id=info46></p><details class=hint51 id=sample51><summary>Пример расчёта</summary><p id=example51></p></details><div id=source46 class=line45></div><small id=notice46></small><div id=fields46></div></div>
  <div id=answer46 class="box45 card46"><small>РЕЗУЛЬТАТ</small><div id=result46 aria-live=polite></div><button id=copy46>Копировать расчёт</button></div></div>`
  let index=0,unit='ex',report=''
  const states=tools.map(([title,desc,fields],i)=>({values:fields.map(f=>String(f[1])),unit:[4,8].includes(i)?'div':'ex',note:'Пример расчёта. Введи свои значения.'}))
@@ -125,6 +125,19 @@ function setup46({snapshot,rate,go45,date,parse44,runs,elapsed,total,net}){
  $('calc50').value=index
  box.classList.toggle('res50',index===2)
  unit=s.unit;$('title46').textContent=title;$('info46').textContent=desc
+ $('sample51').open=false
+ $('example51').textContent=[
+ 'Если 1 div стоит 240 ex, а 1 chaos стоит 4 ex, то за 2 div ты получишь 480 ex или 120 chaos. Введи свои курсы перед обменом.',
+ 'У оружия с уроном 100–200 средний удар равен 150. При двух атаках в секунду это 300 DPS. Так можно сравнить быстрое и медленное оружие.',
+ 'Если сопротивление огню равно 58%, а цель — 75%, ищи ещё 17 процентных пунктов. Свои цели можно задать под билд.',
+ 'За 40 минут выпало вещей на 100 ex, затраты составили 20 ex. Это 80 ex прибыли и 120 ex в час. Для сравнения стратегий используй чистую прибыль в час.',
+ 'Вы вдвоём собрали 100 ex. Первый вложил 20 ex, второй ничего. После возврата затрат каждый заработал 40 ex. Первому достанется 60 ex, второму 40 ex.',
+ 'База стоит 10 ex, попытка — 2 ex, шанс — 10%. В среднем понадобится 10 попыток, то есть 30 ex вместе с базой. Фактические расходы могут быть выше. Сверь шанс в бюджете перед покупкой.',
+ 'Если шанс за попытку 1%, введи 1. При 100 независимых попытках шанс хотя бы одного успеха составит около 63,4%. Число попыток до цели показывает, сколько их нужно для выбранной вероятности.',
+ 'Для 10 карт по 2 ex с усилениями по 3 ex и общими расходами 10 ex понадобится 60 ex. Чтобы окупиться, собирай в среднем по 6 ex с карты.',
+ 'Предмет стоит 20 div, у тебя уже 8 div. При чистой прибыли 2 div в час осталось 6 часов фарма. По 2 часа в день это 3 игровых дня.',
+ 'При цене 2 ex за штуку и скидке 10% за 100 штук получишь 180 ex. Если закупка стоила 1 ex за штуку, прибыль составит 80 ex.'
+ ][index]
  $('unit46').value=unit;$('unit46').hidden=[1,2,6].includes(index)
  $('notice46').textContent=s.note
  for(const [i,b] of [...$('menu46').children].entries())b.setAttribute('aria-pressed',String(i===index))

@@ -83,12 +83,15 @@ function deck(){
  b.disabled=bin;b.onclick=()=>play(k)
  tools.className='padtools'
  const ctrl=(key,desc,fn)=>{let x=el('button','');x.append(symbol12(key));x.title=desc;x.setAttribute('aria-label',desc);x.onclick=fn;tools.append(x);return x}
- const star=ctrl('star','Избранное',()=>{fav.has(k)?fav.delete(k):fav.add(k);try{localStorage.setItem('hb6.fav',JSON.stringify([...fav]))}catch{}if(only)show();else star.setAttribute('aria-pressed',fav.has(k))})
- star.className='star9';star.setAttribute('aria-pressed',fav.has(k))
  const menu=ctrl('more','Действия со звуком',()=>{
  const actions=$('actionsList12'),dlg=$('actions12');$('clipTitle12').textContent=label9(k);actions.replaceChildren()
  const action=(icon,label,fn)=>{const x=el('button',label);x.prepend(symbol12(icon));x.onclick=()=>{dlg.close();fn()};actions.append(x)}
  if(!bin){
+ action('star',fav.has(k)?'Убрать из избранного':'Добавить в избранное',()=>{
+  if(fav.has(k))fav.delete(k);else fav.add(k)
+  try{localStorage.setItem('hb6.fav',JSON.stringify([...fav]))}catch{}
+  if(only)show();else markFavorite()
+ })
  action('cut','Обрезать и настроить',()=>openEdit(k,true))
  action('plus',selected.has(k)?'Убрать из выбора':'Выбрать для набора',()=>{selected.has(k)?selected.delete(k):selected.add(k);show()})
  action('check',meta[k]?.verified==='1'?'Убрать отметку для эфира':'Проверено для эфира',()=>{stop(k);set(k,'verified',meta[k]?.verified==='1'?'0':'1');show()})
@@ -97,6 +100,11 @@ function deck(){
  action(bin?'undo':'bin',bin?'Восстановить':'В корзину',()=>{stop(k);selected.delete(k);set(k,'trash',bin?'':'1');show();render()})
  dlg.showModal()
  })
+ function markFavorite(){
+  stamp.querySelector('.fav51')?.remove()
+  if(fav.has(k)){const mark=el('span',' ★');mark.className='fav51';mark.title='В избранном';stamp.append(mark)}
+ }
+ markFavorite()
  menu.classList.toggle('marked12',selected.has(k))
  if(meta[k]?.verified==='1')stamp.append(symbol12('check'))
  vol.type='range';vol.min=0;vol.max=100;vol.step=1

@@ -71,9 +71,9 @@ function market(reset=true){
  if(!data.length)list.textContent='Нет совпадений'
  $('name42').textContent=ex.name(selected)+' · '+u
  const points=hist.map(h=>[Date.parse(h.updated),val(h,selected)]).filter(([t,v])=>t>=start&&positive(v)),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values)
- stats('quote42',[['Сейчас',fmt(val(s,selected))],['Мин.',fmt(lo)],['Макс.',fmt(hi)]])
- $('chart42').innerHTML=points.length>1?'<svg viewBox="0 0 480 145"><path stroke="currentColor" stroke-opacity=".15" d="M0 20H480 M0 72H480 M0 125H480"/><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="'+points.map(([t,v])=>[5+470*(t-start)/age,hi===lo?72:125-105*(v-lo)/(hi-lo)].join(',')).join(' ')+'"/></svg>':'Для графика нужны два снимка за период'
- $('legend42').textContent=(points.length?date(points[0][0])+' → '+date(end)+' · '+points.length+' точек':'Нет данных')+(!past?' · Нет снимка для расчёта изменения':'')
+ stats('quote42',[['Сейчас',fmt(val(s,selected))],['Мин.',points.length>1?fmt(lo):'—'],['Макс.',points.length>1?fmt(hi):'—']])
+ $('chart42').innerHTML=points.length>1?'<svg viewBox="0 0 480 145"><path stroke="currentColor" stroke-opacity=".15" d="M0 20H480 M0 72H480 M0 125H480"/><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="'+points.map(([t,v])=>[5+470*(t-start)/age,hi===lo?72:125-105*(v-lo)/(hi-lo)].join(',')).join(' ')+'"/></svg>':'Для графика нужны два замера. Выбери период длиннее или обнови цены позже.'
+ $('legend42').textContent=points.length===1?'Первый замер · '+date(points[0][0])+'. Диапазон появится после следующего замера.':(points.length?date(points[0][0])+' → '+date(end)+' · Замеров за период — '+points.length:'Нет данных')+(!past?' · Нет снимка для расчёта изменения':'')
  converter();alerts()
 }
 async function history42(){
@@ -357,6 +357,7 @@ $('beta40').insertAdjacentHTML('afterend','<div class=line45 id=status45 hidden>
 const calc46=setup46({snapshot,rate,go45,date,parse44,runs:()=>[db.live,...db.runs].filter(Boolean),elapsed,total,net})
 const extra49=setup49({go45,db:()=>db,steps,net,total,dur,fmt,date,save})
 function go45(n,k){
+ if(window.help51)window.help51(n)
  if($('picker50'))$('picker50').value=n
  current=n;page41('tools45')
  for(const b of $('tabs45').children)b.classList.toggle('on45',+b.dataset.go45===n)
