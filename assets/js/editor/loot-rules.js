@@ -121,7 +121,7 @@ function stackPlan20(p,rule=loot13[p]||{}){
 }
 function stackRules20(p){
  const {plan}=stackPlan20(p)
- return [...plan].map(([k,x])=>'Hide # HB50 stack '+k+'\n\tBaseType == "'+x.name+'"\n\tAreaLevel >= '+x.area+'\n\tStackSize <= '+x.count+'\n\tDisableDropSound True\n\n').join('')
+ return [...plan].map(([k,x])=>'Hide # HB60 stack '+k+'\n\tBaseType == "'+x.name+'"\n\tAreaLevel >= '+x.area+'\n\tStackSize <= '+x.count+'\n\tDisableDropSound True\n\n').join('')
 }
 function lootRules13(p,text,sound){
  const rule=loot13[p]||{strict:'regular',build:'all',vis:{}}

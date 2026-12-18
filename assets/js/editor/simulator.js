@@ -55,7 +55,7 @@ function compile(p,pack=false){
  const ids=(pool||(fallback?[fallback]:c.a)).filter(allowed)
  if(!ids.length)return ''
  if(ids.length>8||!Number.isInteger(c.v)||c.v<1||c.v>300)throw Error('Проверь громкость и число записей')
- const paths=ids.map(x=>{if(!D.a[x]||!/^\w+$/.test(x))throw Error('Не найден MP3');let path='HB50/'+x+'.mp3';if(pack)files[path]??=D.a[x];return path})
+ const paths=ids.map(x=>{if(!D.a[x]||!/^\w+$/.test(x))throw Error('Не найден MP3');let path='HB60/'+x+'.mp3';if(pack)files[path]??=D.a[x];return path})
  return 'CustomAlertSoundOptional "'+paths.join(';')+'" '+c.v
  }
  let s
@@ -78,7 +78,7 @@ function compile(p,pack=false){
  const vis=loot13[p]?.vis||{}
  const hidden=Object.keys(vis).filter(k=>vis[k]==='hide'&&(cfg[k].a.length||cfg[k].limits?.length))
  if(hidden.length)warnings.add('Скрыты предметы с назначенными звуками ('+hidden.length+'). Например, '+hidden.slice(0,3).map(name).join(', ')+'. Их сигналы пропущены.')
- s=s.replace(/@(item\d+)@/g,(m,k)=>vis[k]?'':m).replace(/HELLBOUND  +4\.0/g,'HELLBOUND 50')
+ s=s.replace(/@(item\d+)@/g,(m,k)=>vis[k]?'':m).replace(/HELLBOUND  +4\.0/g,'HELLBOUND v2.0')
  s=lootRules13(p,s,sound).replace(/@(\w+)@/g,(_,k)=>sound(k)).replace(/\n/g,'\r\n')
  }else{
  const nl=nine.base.includes('\r\n')?'\r\n':'\n'
@@ -102,10 +102,10 @@ function compile(p,pack=false){
  }else if(!nine.over.length)warnings.add('Внешняя база без назначенных правок. Будет выгружен исходный фильтр.')
  }
  if(!nine.base){
- const refs=new Set([...s.matchAll(/HB50\/\w+\.mp3/g)].map(x=>x[0]))
+ const refs=new Set([...s.matchAll(/HB60\/\w+\.mp3/g)].map(x=>x[0]))
  for(const path of Object.keys(files))if(!refs.has(path))delete files[path]
  if(pack)for(const path of refs)if(!files[path])throw Error('Нет файла '+path)
- const unused=keys.filter(k=>!loot13[p]?.vis?.[k]&&!cfg[k].mute&&[...cfg[k].a,...(cfg[k].limits||[]).map(x=>x.id)].some(id=>!refs.has('HB50/'+id+'.mp3')))
+ const unused=keys.filter(k=>!loot13[p]?.vis?.[k]&&!cfg[k].mute&&[...cfg[k].a,...(cfg[k].limits||[]).map(x=>x.id)].some(id=>!refs.has('HB60/'+id+'.mp3')))
  if(unused.length)warnings.add('Есть назначения без экспортируемого звука ('+unused.length+'). Проверь профиль, корзину и режим эфира. '+unused.slice(0,3).map(name).join(', '))
  }
  if(!s.trim()||!/^Show\b/m.test(s))throw Error('Нет правил Show')
@@ -240,6 +240,16 @@ function scan31(s,files){
  let cur
  function flush(){
  if(!cur||cur.skip)return
+ const bounds=new Map()
+ for(const c of cur.conditions){
+  const m=c.match(/^(StackSize|ItemLevel|AreaLevel|Quality|Sockets|DropLevel)\s*(==|=|>=|<=|>|<)\s*(\d+)$/)
+  if(!m)continue
+  const [,key,op,v]=m,n=+v,b= bounds.get(key)||[key==='StackSize'?1:0,Infinity]
+  if(!op.includes('<'))b[0]=Math.max(b[0],n+(op==='>'?1:0))
+  if(!op.includes('>'))b[1]=Math.min(b[1],n-(op==='<'?1:0))
+  bounds.set(key,b)
+ }
+ for(const [key,[lo,hi]] of bounds)if(lo>hi)add('Диапазон',cur.line,key+' · минимум '+lo+' больше максимума '+hi)
  const key=JSON.stringify(cur.conditions.sort()),prev=seen.get(key)
  if(!prev){seen.set(key,cur);return}
  const kind=prev.action!==cur.action?'Конфликт':prev.effects.join('\n')===cur.effects.join('\n')?'Дубликат':'Перекрытие'
@@ -272,6 +282,21 @@ function scan31(s,files){
  flush()
  return rows
 }
+const advice55={
+ 'Ошибка':[0,'Сборка остановилась. Проверь исходный файл и повтори анализ после исправления.'],
+ 'Диапазон':[0,'Условия одного блока несовместимы. Измени границы так, чтобы хотя бы одно целое значение подходило под обе.'],
+ 'Кавычки':[0,'Закрой парную кавычку в указанной строке. Проверь написание путей и названий предметов.'],
+ 'Конфликт':[0,'С одинаковыми условиями сработает первый блок. Сверь обе строки и уточни условия либо оставь нужное действие.'],
+ 'Ценный предмет':[0,'Проверь ручное скрытие предмета в редакторе. Если оно случайное, верни автоматическую видимость и проверь дроп в симуляторе.'],
+ 'Вне ZIP':[1,'Для звука нужен отдельный файл. Добавь его по указанному пути или выбери запись из библиотеки.'],
+ 'Перекрытие':[1,'Более ранний блок с теми же условиями задаёт другое оформление. Объедини нужные эффекты в первом блоке.'],
+ 'Вне каталога':[1,'Сверь английское название с предметом в игре. Новая база может отсутствовать в каталоге сайта.'],
+ 'Цены':[1,'Открой «Правила» → настройки экономики, обнови цены и примени свежий снимок к профилю. Проверь стопки в симуляторе.'],
+ 'Сборка':[1,'Сверь предупреждение с настройками профиля и повтори проверку перед скачиванием.'],
+ 'Import':[2,'Открой подключённый файл отдельно. Его содержимое не входит в анализ.'],
+ 'Исправлено':[2,'Замена уже внесена в экспорт. Проверь, что новое название соответствует задумке.'],
+ 'Дубликат':[2,'Оба блока дают один результат. Повтор можно убрать из исходника, если он не нужен для дальнейшего редактирования.']
+}
 function report31(){
  const box=$('issues31'),sel=$('type31')
  let list=[]
@@ -282,23 +307,47 @@ function report31(){
  const {result,count}=repair181(t)
  if(count)list.push({line:i+1,type:'Исправлено',text:t.trim().slice(0,110)+' → '+result.trim().slice(0,110)})
  }
- for(const text of warnings)list.push({type:'Сборка',text})
+ const profile=$('profile').value,rule=loot13[profile],snap=snapshotMarket20(profile)
+ if(!nine.base){
+  if(rule?.auto20&&(!snap?.league||snap.stale))list.push({type:'Цены',text:snap?.league?'Для фильтрации стопок выбран устаревший снимок · '+snap.league:'Для стопок не применён снимок рынка'})
+  for(const [k,mode] of Object.entries(rule?.vis||{})){
+   if(mode==='hide'&&(['divine','item6','item11'].includes(k)||snap?.expensive(k)||snap?.quote(k)?.protect||snap?.quote(k)?.rank==='A'))list.push({type:'Ценный предмет',text:exchange42.name(k)+' · скрыт вручную'+(snap?.stale?' · оценка может устареть':'')})
+  }
+ }
+ for(const text of warnings)if(!text.startsWith('Ценные предметы скрыты вручную:')||!list.some(x=>x.type==='Ценный предмет'))list.push({type:'Сборка',text})
  $('total31').textContent=[nine.base?nine.file:$('profile').value,'Show · '+(s.match(/^Show\b/gm)||[]).length,'Hide · '+(s.match(/^Hide\b/gm)||[]).length,'MP3 · '+Object.keys(files).length].join('　/　')
  }catch(e){list=[{type:'Ошибка',text:e.message}];$('total31').textContent='Не удалось собрать файл'}
+ const levels=['Исправить','Проверить','К сведению'],advice=x=>advice55[x.type]||advice55['Сборка']
+ list.sort((a,b)=>advice(a)[0]-advice(b)[0])
+ const summary=$('summary55');summary.replaceChildren()
+ let active=-1
+ const filters=levels.map((name,i)=>{
+  const count=list.filter(x=>advice(x)[0]===i).length
+  const b=el('button',name+' · '+count);b.disabled=!count;b.dataset.level=i
+  b.onclick=()=>{sel.value='';active=active===i?-1:i;draw()}
+  summary.append(b);return b
+ })
+ const tip=el('p',list.length?'Раскрой замечание, чтобы узнать причину и способ исправления.':'Проверки пройдены. Перед игрой проверь нужные предметы в симуляторе.')
+ summary.append(tip)
+ $('get31').disabled=list.some(x=>x.type==='Ошибка')
  sel.replaceChildren(new Option('Все · '+list.length,''))
  for(const type of new Set(list.map(x=>x.type)))sel.add(new Option(type+' · '+list.filter(x=>x.type===type).length,type))
  const draw=()=>{
  box.replaceChildren()
  const q=$('find31').value.toLowerCase()
- const filtered=list.filter(x=>(!sel.value||sel.value===x.type)&&[x.line,x.type,x.text].join(' ').toLowerCase().includes(q))
+ filters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)))
+ const filtered=list.filter(x=>(active===-1||advice(x)[0]===active)&&(!sel.value||sel.value===x.type)&&[x.line,x.type,x.text].join(' ').toLowerCase().includes(q))
  for(const x of filtered.slice(0,180)){
- const row=el('div','');row.append(el('strong',x.type),el('code',x.line?'L'+x.line:'—'),el('span',x.text));box.append(row)
+ const row=el('details',''),head=el('summary',''),[level,help]=advice(x)
+ row.dataset.level=level;head.append(el('strong',x.type),el('code',x.line?'L'+x.line:'—'),el('span',x.text))
+ row.append(head,el('p',levels[level]+' · '+help));box.append(row)
+ if(box.childElementCount===1&&level===0)row.open=true
  }
  if(filtered.length>180)box.append(el('p','Первые 180 результатов. Уточни поиск.'))
  if(!filtered.length)box.append(el('p',list.length?'Нет совпадений':'Замечаний по этим проверкам нет.'))
  }
- $('find31').value='';$('find31').oninput=sel.onchange=draw;draw()
- $('export31').onclick=()=>dl('HELLBOUND-Check-32.txt',new Blob([$('total31').textContent+'\n'+list.map(x=>[x.type,x.line||'-',x.text].join(' · ')).join('\n')],{type:'text/plain;charset=utf-8'}))
+ $('find31').value='';$('find31').oninput=draw;sel.onchange=()=>{active=-1;draw()};draw()
+ $('export31').onclick=()=>dl('HELLBOUND-Check-60.txt',new Blob([$('total31').textContent+'\n'+list.map(x=>[levels[advice(x)[0]],x.type,x.line||'-',x.text,advice(x)[1]].join(' · ')).join('\n')],{type:'text/plain;charset=utf-8'}))
  $('audit31').showModal()
 }
 let run40=0
@@ -326,20 +375,20 @@ $('scan40').onclick=async()=>{
  await new Promise(r=>setTimeout(r,0))
  }
  if(run!==run40)return
- $('log40').disabled=false;$('log40').onclick=()=>dl('HELLBOUND-50.txt',new Blob([log.join('\n\n')],{type:'text/plain;charset=utf-8'}))
+ $('log40').disabled=false;$('log40').onclick=()=>dl('HELLBOUND-60.txt',new Blob([log.join('\n\n')],{type:'text/plain;charset=utf-8'}))
 }
 $('check15').onclick=report31
 $('get31').onclick=()=>{$('audit31').close();$('save').click()}
 $('save').onclick=async()=>{
  $('save').disabled=true;$('save').setAttribute('aria-busy','true')
  try{let p=$('profile').value,{s,files,warnings}=compile(p,true)
- const alerts31=scan31(s,files).filter(x=>['Конфликт','Вне ZIP','Кавычки','Вне каталога'].includes(x.type))
+ const alerts31=scan31(s,files).filter(x=>['Диапазон','Конфликт','Вне ZIP','Кавычки','Вне каталога'].includes(x.type))
  if(alerts31.length)warnings.push('Проверь ZIP · '+alerts31.length+' замечаний. '+alerts31.slice(0,3).map(x=>x.type+' L'+x.line).join(', '))
  if(warnings.length&&!confirm(warnings.join('\n')+'\nПродолжить?'))return
  const backup35=window.autoBackup35?.()
  const entries=Object.entries(files)
  for(let i=0;i<entries.length;i+=4)await Promise.all(entries.slice(i,i+4).map(async ([path,src])=>{files[path]=await file12(src)}))
- const stem='HB50-'+(nine.base?'Import':p+'-'+strictName181(p))
+ const stem='HB60-'+(nine.base?'Import':p+'-'+strictName181(p))
  files[stem+'.filter']=E.encode(s);dl(stem+'.zip',zip(files));await backup35
  }catch(e){alert(e.message)}finally{$('save').disabled=false;$('save').removeAttribute('aria-busy')}
 }
@@ -384,7 +433,7 @@ window.inspect17=k=>{
 function explain15(b){
  if(!b)return 'Нет точного совпадения для этих условий'
  const fields=b.split(/\r?\n/).map(v=>v.trim()).filter(l=>/^(StackSize|AreaLevel|ItemLevel|Rarity)\b/.test(l))
- const type=/^\w+ # HB50 (?:weapons|offhand|armour|abyss|breach|ritual|delirium|expedition|souls|runes|gems|essence|catalyst|currency|misc)\b/.test(b)?'категория':b.includes('HB50 stack')?'правило стопки':b.includes('HB50 market')?'цена стопки':b.includes('HB13 visibility')?'ручное правило':b.includes('HB14 strict')?'строгость профиля':'правило базы'
+ const type=/^\w+ # HB60 (?:weapons|offhand|armour|abyss|breach|ritual|delirium|expedition|souls|runes|gems|essence|catalyst|currency|misc)\b/.test(b)?'категория':b.includes('HB60 stack')?'правило стопки':b.includes('HB60 market')?'цена стопки':b.includes('HB13 visibility')?'ручное правило':b.includes('HB14 strict')?'строгость профиля':'правило базы'
  return [b.startsWith('Hide')?'Скрыто':'Показано',type,...fields].join(' · ')
 }
 $('zone15').onchange=()=>{if($('zone15').value){$('area14').value=$('ilvl15').value=$('zone15').value;preview12()}}
@@ -464,7 +513,7 @@ function run(items,preview=false){
  b.append(icon10(k),el('span',(stack>1?stack+' × ':'')+label10(k)))
  Object.assign(b.style,{color:rgba('SetTextColor','#fff'),background:rgba('SetBackgroundColor','#151515'),borderColor:rgba('SetBorderColor','#655'),fontSize:(+(block.match(/SetFontSize\s+(\d+)/)?.[1]||32)*.55)+'px'})
  b.onclick=()=>{dialog.close();$('editor').click();$('kind').value='all';$('itemQ').value=name(k);cur=k;window.clearQuick10?.();chosen10=new Set([k]);render();$('groups').querySelector('.on')?.scrollIntoView({block:'nearest'})}
- const a=block.match(/^[ \t]*CustomAlertSound(?:Optional)?[ \t]+"([^"]+)"(?:[ \t]+(\d+))?/m),pool=(a?.[1]||'').split(';').map(x=>x.match(/^HB50\/(\w+)\.mp3$/)?.[1]).filter(x=>x&&D.m[x]&&allowed(x))
+ const a=block.match(/^[ \t]*CustomAlertSound(?:Optional)?[ \t]+"([^"]+)"(?:[ \t]+(\d+))?/m),pool=(a?.[1]||'').split(';').map(x=>x.match(/^HB60\/(\w+)\.mp3$/)?.[1]).filter(x=>x&&D.m[x]&&allowed(x))
  const id=pool[Math.floor(Math.random()*pool.length)]
  b.title=name(k)
  if(id){alerts++;if(busy.some(end=>end>t))overlap++;busy.push(t+D.m[id][2]*1000);b.title+=' · '+label9(id)}

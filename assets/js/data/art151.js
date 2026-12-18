@@ -882,14 +882,14 @@ function load(n){
  if(!bundles.has(n))bundles.set(n,new Promise(resolve=>{
   const script=document.createElement('script')
   script.src='assets/js/data/items18-'+n+'.js?v=18'
-  script.onload=script.onerror=()=>{resolve();script.remove()}
+  script.onload=()=>{resolve();script.remove()};script.onerror=()=>{bundles.delete(n);resolve();script.remove()}
   document.head.append(script)
  }))
  return bundles.get(n)
 }
 window.hbIcon151=(s,name,type)=>{
  const url=hbArt151[name],img=new Image()
- img.alt='';img.decoding='async';img.referrerPolicy='no-referrer'
+ img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer'
  const failed=()=>{window.failedArt18.add(name);s.replaceChildren(el('small','Нет фото'));s.title=name+' · Изображение недоступно'}
  if(!url){failed();return s}
  img.onerror=()=>{if(img.src.startsWith('data:'))img.src=url;else failed()}

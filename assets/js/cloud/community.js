@@ -86,9 +86,15 @@ async function author15(id,ticket,rows){
  const a=profile?.[0]||{},stats=counts?.[0],avatar=el('span',''),info=el('div','')
  const nick=a.nick||rows[0]?.author||'Автор'
  avatar.className='avatar14';avatar.textContent=nick[0].toUpperCase();paint15(avatar,a.avatar);paint15(box,a.banner)
- info.append(el('strong',nick),el('p',a.bio||''),el('small',stats?'Публикаций · '+stats.posts+'    ♥ '+stats.likes:'Публикаций на странице · '+rows.length))
+ info.append(el('strong',nick),el('p',a.bio||''),el('small','ID · '+id.slice(0,8)))
+ const stats60=el('div','');stats60.className='stats60'
+ for(const [label,value] of [['Публикации',stats?.posts??rows.length],['Лайки',stats?.likes??'—']]){
+  const metric=el('div','');metric.append(el('b',String(value)),el('small',label));stats60.append(metric)
+ }
+ info.append(stats60)
  if(enabled32&&rows.length)info.append(el('small','　↓ '+rows.reduce((n,r)=>n+Number(r.downloads||0),0)+' · на первой странице'))
- box.replaceChildren(avatar,info);if(id!==session?.user.id)follow19(box,id);box.hidden=false
+ const sounds=el('button','Звуки автора');sounds.onclick=()=>window.openClips60(id,nick)
+ info.append(sounds);box.replaceChildren(avatar,info);if(id!==session?.user.id)follow19(box,id);box.hidden=false
 }
 function header(){
  $('saveLink18').hidden=!session
@@ -247,7 +253,7 @@ async function copy(row){
  const d=v.data
  if(d.type!=='HB9'||!Array.isArray(d.clips)||d.clips.length>500)throw Error('Некорректный набор')
  const files=d.clips.map(([n,s])=>new File([bytes(s)],String(n).slice(0,85)+'.mp3',{type:'audio/mpeg'}))
- await addSounds(files)
+ await addSounds(files,false)
  for(const [,a] of d.clips){const k=Object.keys(D.a).find(k=>D.a[k]===a);if(k&&!meta[k]?.dir)(meta[k]??={}).dir=row.title}
  update9();resetDeck();$('board').click()
  }
@@ -398,6 +404,7 @@ function card(row,voted){
  const main=el('div','');main.className='grow';main.append(title,el('br',''),el('small',(Object.hasOwn(types49,row.kind)?types49[row.kind]:row.kind==='style'?'Стиль':row.kind==='filter'?'Проект':'Звуки')+(row.profile?' · '+row.profile+' / '+levels14[levelIndex14(row.strictness)][1]:'')+' · '+new Date(row.created_at).toLocaleDateString()+(row.listed===false?' · Приватно':'')));div.append(main)
  function btn(t,fn){const b=el('button',t);b.onclick=handle(fn);div.append(b)}
  btn(row.author,()=>load('author',row.owner))
+ if(row.kind==='sounds')btn('Послушать',async()=>{const data=await get32(row);window.previewClips60(data.clips,row.title)})
  if(row.kind==='filter')btn('Версии',()=>version19(row))
  const badge=row.downloads!=null?el('b','↓ '+row.downloads):null
  if(badge){badge.className='count32';main.append(badge)}
@@ -419,7 +426,9 @@ function card(row,voted){
  if(row.owner===session?.user.id)btn('Удалить',async()=>{if(confirm('Удалить облачную копию «'+row.title+'»?')){await rest('hb_builds?id=eq.'+row.id,'DELETE');await load('mine')}})
  $('posts10').append(div)
 }
+window.cloud60={rest,configured,user:()=>session?.user?.id,author:id=>load('author',id)}
 async function load(m='feed',id='',more=false){
+ window.hideClips60?.()
  const ticket=++seq;for(const [key,id] of [['downloads','rank32'],['following','following19'],['book','book15'],['feed','feed10'],['mine','mine10'],['top','rank10']])$(id).classList.toggle('active',key===m);$('search10').hidden=m==='book';mode=m;who=m==='author'?id:'';post=m==='post'?id:''
  if(!more){$('author15').hidden=true;offset=0;$('posts10').replaceChildren()}
  $('more10').hidden=true;$('authorLink').hidden=!who
@@ -461,7 +470,7 @@ for(let [id,m] of [['book15','book'],['feed10','feed'],['mine10','mine'],['rank1
 let timer
 $('search10').oninput=()=>{clearTimeout(timer);timer=setTimeout(handle(()=>load(mode,who||post)),350)}
 function open(){
- $('online').hidden=!configured;$('noCloud').hidden=configured
+ window.hideClips60?.();$('online').hidden=!configured;$('noCloud').hidden=configured
  window.page41('cloud10')
  if(configured){
  pick();$('search10').value=''

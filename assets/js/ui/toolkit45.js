@@ -34,14 +34,42 @@ const currency='<option>ex</option><option>chaos</option><option>div</option>'
 $('page42').innerHTML=`<div class="line45"><h2 class=grow>Рынок</h2><select id=league42></select><button id=refresh42>Обновить</button><button id=json42>Импорт JSON</button><input id=file42 type=file accept=".json" hidden><button id=filter42>Тиры фильтра ↗</button></div>
 <p id=source42></p><div class="split45"><div class=box45><div class=line45><input id=find42 class=grow type=search placeholder="Название предмета"><select id=sort42><option>Дорогие</option><option>Рост</option><option>Падение</option><option>Избранное</option><option>По алфавиту</option></select><select id=unit42>${currency}</select></div><div id=list42 class=list45></div></div>
 <div class=box45><div class=line45><h3 id=name42 class=grow></h3><select id=span42><option value=24>24 часа</option><option value=168>7 дней</option></select></div>
-<div class=stats45 id=quote42></div><div id=chart42></div><small id=legend42></small>
+<div class=stats45 id=quote42></div><div id=trend55></div><div id=chart42></div><small id=legend42></small>
 <h3>Конвертер</h3><div class=line45><input id=qty42 type=number value=1 min=0 step=any><select id=from42>${currency}</select> → <select id=to42>${currency}</select><strong id=out42></strong></div>
 <h3>Следить за ценой</h3><div class=line45><select id=dir42><option value=up>От</option><option value=down>До</option></select><input id=limit42 type=number min=0 placeholder="Цена в ex"><button id=track42>Добавить</button></div><p>Проверка при загрузке снимка на сайте.</p><div id=alerts42></div></div></div>`
 let selected='divine'
+const precision=el('select','')
+precision.id='precision55';precision.setAttribute('aria-label','Точность цен')
+for(const [label,id] of [['Авто','auto'],['0 знаков','0'],['2 знака','2'],['3 знака','3'],['5 знаков','5']])precision.add(new Option(label,id))
+precision.value=read10('hb55.precision','auto')
+if(!precision.value)precision.value='auto'
+const pl=el('label','Точность ');pl.append(precision);$('span42').after(pl)
+precision.onchange=()=>{write10('hb55.precision',precision.value);market(false)}
+function price55(n){
+ if(!Number.isFinite(n))return '—'
+ const digits=precision.value==='auto'?(n>=1000?1:n>=1?2:5):+precision.value
+ const min=10**(-digits)
+ return n>0&&n<min?'<' + fmt(min):n.toLocaleString('ru',{maximumFractionDigits:digits})
+}
+function pct55(v){
+ if(!Number.isFinite(v))return '—'
+ return (v>0?'+':v<0?'−':'')+(v&&Math.abs(v)<.01?'<0,01':fmt(+Math.abs(v).toFixed(2)))+'%'
+}
+function spark55(series,delta){
+ const wrap=el('span','');wrap.className='spark55 '+(delta>0?'up45':delta<0?'down45':'')
+ wrap.setAttribute('aria-hidden','true')
+ if(series.length>1){
+ const vs=series.map(x=>x[1]),lo=Math.min(...vs),range=Math.max(...vs)-lo
+ const first=series[0][0],width=series.at(-1)[0]-first||1
+ const pts=series.map(([t,v])=>[2+68*(t-first)/width,range?21-18*(v-lo)/range:12].join(',')).join(' ')
+ wrap.innerHTML='<svg viewBox="0 0 72 24"><polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></svg>'
+ }
+ return wrap
+}
 $('from42').value='div'
 function converter(){
  const s=snapshot(),n=$('qty42').valueAsNumber
- $('out42').textContent=fmt(n>=0?n*rate(s,$('from42').value)/rate(s,$('to42').value):NaN)+' '+$('to42').value
+ $('out42').textContent=price55(n>=0?n*rate(s,$('from42').value)/rate(s,$('to42').value):NaN)+' '+$('to42').value
 }
 function alerts(){
  const box=$('alerts42');box.replaceChildren()
@@ -55,25 +83,37 @@ function market(reset=true){
  const s=snapshot(),u=$('unit42').value,age=+$('span42').value*36e5,end=Date.parse(s?.updated),start=end-age
  $('league42').replaceChildren(...Array.from(ex.markets.keys(),k=>new Option(k,k,false,s?.league===k)))
  $('source42').textContent=s?'poe.ninja / JSON · '+s.league+' · '+date(s.updated)+' · '+Object.keys(s.rows).length+' цен'+(ex.aged(s)?' · Снимок устарел':''):'Нет снимка. Нажми «Обновить» или импортируй prices.json.'
- const hist=ex.history().filter(h=>h.league===s?.league&&Date.parse(h.updated)<=end),past=hist.filter(h=>Math.abs(Date.parse(h.updated)-start)<=3*36e5).sort((a,b)=>Math.abs(Date.parse(a.updated)-start)-Math.abs(Date.parse(b.updated)-start))[0]
+ const samples=new Map()
+ for(const h of [...ex.history(),s]){const t=Date.parse(h?.updated);if(h?.league===s?.league&&t>=start&&t<=end)samples.set(t,h)}
+ const hist=[...samples].sort((a,b)=>a[0]-b[0])
+ const series=k=>hist.map(([t,h])=>[t,val(h,k)]).filter(([,v])=>positive(v))
+ const movement=(k,v)=>{if(positive(v))for(const [t,h] of hist){const before=val(h,k);if(t<end&&positive(before))return (v/before-1)*100}return NaN}
  const val=(h,k)=>h?.rows[k]/rate(h,u),q=$('find42').value.toLowerCase().trim(),sort=$('sort42').selectedIndex
- const data=ex.ids.filter(k=>(ex.name(k)+' '+label10(k)).toLowerCase().includes(q)&&(sort!==3||db.stars.includes(k))).map(k=>({k,v:val(s,k),delta:(val(s,k)/val(past,k)-1)*100}))
+ const data=ex.ids.filter(k=>(ex.name(k)+' '+label10(k)).toLowerCase().includes(q)&&(sort!==3||db.stars.includes(k))).map(k=>({k,v:val(s,k),delta:movement(k,val(s,k))}))
  data.sort((a,b)=>sort===4?ex.name(a.k).localeCompare(ex.name(b.k)):sort===1||sort===2?((Number.isFinite(b.delta)-Number.isFinite(a.delta))||(sort===1?b.delta-a.delta:a.delta-b.delta)):(b.v||0)-(a.v||0))
  const list=$('list42'),pos=reset?0:list.scrollTop;list.replaceChildren()
  function append(){
  for(const {k,v,delta} of data.slice(list.childElementCount,list.childElementCount+55)){
  const row=el('div',''),pick=butt('',()=>{selected=k;market(false)}),star=butt(db.stars.includes(k)?'★':'☆',()=>{db.stars=db.stars.includes(k)?db.stars.filter(x=>x!==k):[...db.stars,k];save();market(false)})
- row.className='row42'+(k===selected?' on45':'');star.title='Избранное';const change=el('small',Number.isFinite(delta)?(delta>0?'+':'')+fmt(+delta.toFixed(2))+'%':'—');change.className=delta>0?'up45':delta<0?'down45':''
- pick.append(icon10(k),el('span',ex.name(k)),el('b',fmt(v)),change);row.append(pick,star);list.append(row)
+ row.className='row42'+(k===selected?' on45':'');star.title='Избранное';const change=el('small',pct55(delta));change.className=delta>0?'up45':delta<0?'down45':''
+ const seq=series(k),amount=el('b',price55(v));amount.title=fmt(v)+' '+u
+ change.title=seq.length>1&&positive(v)?date(seq[0][0])+' → '+date(end):'Недостаточно замеров'
+ star.setAttribute('aria-label','Избранное · '+ex.name(k));star.setAttribute('aria-pressed',db.stars.includes(k))
+ pick.append(icon10(k),el('span',ex.name(k)),amount,change,spark55(seq,delta));row.append(pick,star);list.append(row)
  }}
  do{append()}while(list.childElementCount<data.length&&list.scrollHeight<pos+list.clientHeight+50)
  list.scrollTop=pos;list.onscroll=()=>{if(list.scrollTop+list.clientHeight>=list.scrollHeight-120)append()}
  if(!data.length)list.textContent='Нет совпадений'
  $('name42').textContent=ex.name(selected)+' · '+u
- const points=hist.map(h=>[Date.parse(h.updated),val(h,selected)]).filter(([t,v])=>t>=start&&positive(v)),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values)
- stats('quote42',[['Сейчас',fmt(val(s,selected))],['Мин.',points.length>1?fmt(lo):'—'],['Макс.',points.length>1?fmt(hi):'—']])
+ const points=series(selected),values=points.map(x=>x[1]),lo=Math.min(...values),hi=Math.max(...values)
+ const currentPrice=val(s,selected),diff=movement(selected,currentPrice)
+ stats('quote42',[['Сейчас',price55(currentPrice)],['Мин.',points.length>1?price55(lo):'—'],['Макс.',points.length>1?price55(hi):'—']])
+ ;[currentPrice,lo,hi].forEach((v,i)=>{$('quote42').children[i].lastChild.title=i&&! (points.length>1)?'Нужны два замера':fmt(v)+' '+u})
+ const trend=el('strong',pct55(diff));trend.className=diff>0?'up45':diff<0?'down45':''
+ $('trend55').replaceChildren(trend,el('small',Number.isFinite(diff)?'с первого замера в выбранном периоде':positive(currentPrice)?'Изменение пока неизвестно':'Нет текущей цены'))
+ $('list42').classList.toggle('history55',hist.length>1)
  $('chart42').innerHTML=points.length>1?'<svg viewBox="0 0 480 145"><path stroke="currentColor" stroke-opacity=".15" d="M0 20H480 M0 72H480 M0 125H480"/><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="'+points.map(([t,v])=>[5+470*(t-start)/age,hi===lo?72:125-105*(v-lo)/(hi-lo)].join(',')).join(' ')+'"/></svg>':'Для графика нужны два замера. Выбери период длиннее или обнови цены позже.'
- $('legend42').textContent=points.length===1?'Первый замер · '+date(points[0][0])+'. Диапазон появится после следующего замера.':(points.length?date(points[0][0])+' → '+date(end)+' · Замеров за период — '+points.length:'Нет данных')+(!past?' · Нет снимка для расчёта изменения':'')
+ $('legend42').textContent=points.length===1?'Первый замер · '+date(points[0][0])+'. Диапазон появится после следующего замера.':(points.length?date(points[0][0])+' → '+date(points.at(-1)[0])+' · Замеров за период — '+points.length:'Нет данных')
  converter();alerts()
 }
 async function history42(){
@@ -359,7 +399,7 @@ const extra49=setup49({go45,db:()=>db,steps,net,total,dur,fmt,date,save})
 function go45(n,k){
  if(window.help51)window.help51(n)
  if($('picker50'))$('picker50').value=n
- current=n;page41('tools45')
+ current=n;write10('hb60.last',String(n));page41('tools45')
  for(const b of $('tabs45').children)b.classList.toggle('on45',+b.dataset.go45===n)
  for(let i=42;i<=48;i++)$('page'+i).hidden=i!==n
  if(n===42){if(k){selected=k;$('find42').value='';$('sort42').selectedIndex=0}market();history42()}

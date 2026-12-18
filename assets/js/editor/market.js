@@ -70,7 +70,7 @@ const hb16=(()=>{
  const a=decision(d,k)
  if(!a?.hide||d.fixed[k]||a.rank==='A'||d.looks?.[a.rank]?.sound||cfg[k].mute||loot13[p]?.vis?.[k]||cfg[k].a.length||cfg[k].limits?.length||Object.keys(styles[k]||{}).length)continue
  const n=Math.min(99999,Math.ceil(d.min/a.v-1e-9)-1)
- if(n>=1)out.push('Hide # HB50 market '+k+'\n\tBaseType == "'+name(k)+'"\n\tStackSize <= '+n+'\n\tDisableDropSound True')
+ if(n>=1)out.push('Hide # HB60 market '+k+'\n\tBaseType == "'+name(k)+'"\n\tStackSize <= '+n+'\n\tDisableDropSound True')
  }
  return out.length?out.join('\n\n')+'\n\n':''
  }

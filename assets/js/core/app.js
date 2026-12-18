@@ -91,7 +91,7 @@ function toggle(k){if(window.toggle10)return toggle10(k);cfg[cur].mute=false;let
 function bytes(s){if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s);let data=atob(s),out=new Uint8Array(data.length);for(let i=0;i<data.length;i++)out[i]=data.charCodeAt(i);return out}
 let lastTarget11=null;let top11=[];function list(){if(lastTarget11!==cur){lastTarget11=cur;top11=cfg[cur].a.slice()}let grid=$('catalog'),q=$('q').value.toLowerCase(),cat=$('cat').value,sort=$('sort').selectedIndex;const key41=JSON.stringify([cur,q,cat,sort,$('dirs').value]),pos41=listKey41===key41?grid.scrollTop:0;listKey41=key41;grid.replaceChildren();$('my').href='https://www.myinstants.com/ru/search/?name='+encodeURIComponent(q||'мем')
 const matches12=[];for(let k of (cat==='Недавние'?recent.filter(i=>D.m[i]):Object.keys(D.m).sort((a,b)=>sort?(D.m[a][2]-D.m[b][2])*(sort==1?1:-1):Number(top11.includes(b))-Number(top11.includes(a))||D.m[a][0].localeCompare(D.m[b][0],'ru')))){
-if(meta[k]?.trash)continue;let [n,c,t,f]=D.m[k],on=cfg[cur].a.includes(k);n=meta[k]?.name||n;if($('dirs').selectedIndex>0&&meta[k]?.dir!==$('dirs').value)continue;if(!(cat==='Недавние'||cat=='Все'||cat==c||cat=='Выбранные'&&on)||!(n+' '+f+' '+(meta[k]?.tags||'')+' '+(meta[k]?.dir||'')).toLowerCase().includes(q))continue
+if(meta[k]?.trash)continue;let [n,c,t,f]=D.m[k],on=cfg[cur].a.includes(k);if(window.archive60?.has(k)){c='Архив';if(cat==='Все'&&!on&&!q)continue}n=meta[k]?.name||n;if($('dirs').selectedIndex>0&&meta[k]?.dir!==$('dirs').value)continue;if(!(cat==='Недавние'||cat=='Все'||cat==c||cat=='Выбранные'&&on)||!(n+' '+f+' '+(meta[k]?.tags||'')+' '+(meta[k]?.dir||'')).toLowerCase().includes(q))continue
 matches12.push([k,n,c,t,f,on])}
 pageSounds11(matches12.length);for(let [k,n,c,t,f,on] of matches12){
 let r=el('article',''),b=el('button','▶︎'),l=el('label',n),i=el('input','');i.type='checkbox';i.id='cb'+k;l.htmlFor=i.id;i.checked=on;if(chosen10.size>1){const hits=[...chosen10].filter(t=>cfg[t].a.includes(k)).length;i.checked=hits===chosen10.size;i.indeterminate=hits>0&&!i.checked;}i.onchange=()=>toggle(k);l.append(el('br',''),el('small',(window.text12?.(c)||c)+' · '+t+(window.text12&&en10()?' s':' с')));r.className=on?'chosen':'';b.title='Прослушать '+n;b.onclick=()=>{if($('player').dataset.clip===k&&!$('player').paused){$('player').pause();return}$('player').dataset.clip=k;rememberPlay(k);URL.revokeObjectURL(url);let a=$('player');a.src=media12(k);a.play().catch(()=>{});$('now').textContent=n+' · '+f};let cut=el('button','✂︎');cut.title='Обрезка и громкость';cut.setAttribute('aria-label','Изменить '+n);cut.className='cut';cut.onclick=()=>openEdit(k);r.draggable=true;r.ondragstart=e=>e.dataTransfer.setData('application/x-hb',k);let plus=el('button',batch.has(k)?'✓':'+');plus.title='Выделить для пакетных действий';plus.className='many';plus.onclick=()=>{if(batch.has(k))batch.delete(k);else batch.add(k);plus.textContent=batch.has(k)?'✓':'+';$('batchN').textContent='Выбрано · '+batch.size};let assign=el('button',i.indeterminate?'Добавить':i.checked?'✓ Снять':'Назначить');assign.className='assign11';assign.onclick=()=>{let was=cfg[cur].a.includes(k);toggle(k);if(was!==cfg[cur].a.includes(k))$('msg').textContent=(was?'Снят звук «':'Добавлен звук «')+label9(k)+'» · '+chosen10.size+' целей'};assign.setAttribute('aria-pressed',i.checked);r.dataset.id=k;r.append(b,l,plus,cut,i,assign);grid.append(r)}
@@ -136,7 +136,8 @@ async function* unpack(f){
   }catch{yield {name,size:0}}
  }
 }
-async function add(files){
+async function add(files,review=true){
+ const added=[]
  if(busy)return
  busy=true
  let n=0,dup=0,errors=[],total=0,seen=new Set(Object.values(D.a)),audio
@@ -152,7 +153,7 @@ async function add(files){
    if(!(h[0]===73&&h[1]===68&&h[2]===51||h[0]===255&&(h[1]&224)===224))throw Error()
    const clip=await audio.decodeAudioData(data)
    const k='u'+crypto.getRandomValues(new Uint32Array(1))[0]
-   D.m[k]=[f.name.slice(0,-4),'Свои',+clip.duration.toFixed(2),f.name];D.a[k]=s;own[k]=[D.m[k],s];seen.add(s);n++
+   added.push(k);D.m[k]=[review?window.clean60(f.name,added.length):f.name.slice(0,-4),'Свои',+clip.duration.toFixed(2),f.name];D.a[k]=s;own[k]=[D.m[k],s];seen.add(s);n++
   }catch{errors.push(f.name)}
  }
  try{
@@ -163,6 +164,8 @@ async function add(files){
  }
  if(n){$('cat').value=n?'Свои':'Все';$('q').value='';list();document.dispatchEvent(new CustomEvent('imported',{detail:n}))}
  status('Добавлено '+n+' · повторов '+dup+' · ошибок '+errors.length+(errors.length?' — '+errors.slice(0,3).join(', '):'')+(n?' · Для резервной копии скачай JSON.':''))
+ if(n&&review)window.review60(added)
+ return added
  }finally{busy=false}
 }
 window.addSounds=add;for(const id of ['upload','boardFiles','folder'])$(id).onchange=e=>{const fs=Array.from(e.target.files);e.target.value='';add(id==='folder'?fs.filter(f=>/\.(mp3|zip)$/i.test(f.name)):fs)}

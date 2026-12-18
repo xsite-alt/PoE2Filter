@@ -1,0 +1,23 @@
+#brand11 small{letter-spacing:.09em;text-transform:none}
+#review60,#preview60{max-height:86dvh;width:min(550px,95vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;color:var(--txt);padding:clamp(14px,3vw,24px);overflow:auto}
+#names60>div{border-top:1px solid var(--line);padding:15px 0;display:grid;gap:10px}
+#names60 small,#review60 p,#soundFeed60 p,#clips60 small{color:var(--dim);line-height:1.55;overflow-wrap:anywhere}
+#review60 .row,#soundFeed60 .row,#pins60:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+#names60 input,#soundFeed60 input{flex:1;min-width:80px}
+#names60 button,#clips60 button,#genre60,#preview60>*{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#preview60>*{display:block;width:100%;margin:14px 0}
+#clips60{display:grid;gap:15px;margin:18px 0;grid-template-columns:repeat(auto-fill,minmax(min(305px,100%),1fr))}
+#clips60 article{padding:18px;background:color-mix(in srgb,var(--txt) 3%,var(--panel));border:1px solid var(--line);border-radius:14px;display:grid;gap:12px;min-width:0;overflow-wrap:anywhere}
+#clips60 article strong{font:500 21px Georgia;color:var(--gold)}
+#clips60 article .row:first-of-type button{background:none;border:0;color:var(--gold);padding:0}
+#pins60{margin:14px 0 20px}
+#pins60 small{color:var(--dim);margin-right:10px}
+#prefs60{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px}
+#prefs60 label{display:inline-flex;gap:6px;margin:10px 12px 0 0;align-items:center}
+#prefs60 summary{cursor:pointer}
+#stage #pads .pad,#cloud10 .communityCard14,#clips60 article{content-visibility:auto;contain-intrinsic-size:auto 165px}
+#cloud10 #author15:not([hidden]){border-radius:16px;padding:clamp(12px,2vw,28px);gap:16px;flex-wrap:wrap;overflow-wrap:anywhere}
+#cloud10 #author15 strong{display:block;margin-bottom:6px}
+#cloud10 #author15 button{margin:8px}
+@media(max-width:580px){#pins60 small{flex-basis:100%}#clips60 article{padding:12px}#soundFeed60 input{flex-basis:100%}}
+#author15 .stats60{display:flex;gap:24px;margin:14px 0}#author15 .stats60 b{display:block;font:600 20px var(--digits51);color:var(--gold)}#author15 .stats60 small{color:var(--dim)}
