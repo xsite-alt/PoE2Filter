@@ -197,7 +197,7 @@ const hb16=(()=>{
  continue
  }
  if(ticket!==generation)return
- try{receive(data,title);return true}catch(e){status.textContent='Снимок получен, ошибка отображения · '+e.message}
+ try{receive(data,title);if(data.exchange100)window.dispatchEvent(new CustomEvent('pairs100',{detail:data.exchange100}));return true}catch(e){status.textContent='Снимок получен, ошибка отображения · '+e.message}
  return
  }
  if(ticket===generation)status.textContent=failed.join(' / ')+(market?' · есть кеш':'')

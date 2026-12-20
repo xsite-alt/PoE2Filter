@@ -2,12 +2,12 @@
 const ex=exchange42,root=el('section',''),nav=el('button','Инструменты')
 root.id='tools45';root.hidden=true;$('home30').after(root)
 nav.id='show45';nav.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>');$('community').after(nav)
-const titles=['Рынок','Фарм','Анализатор','Кампания','Калькуляторы','Билды','Убежища','Персонаж PoB'],buttons=(tag)=>titles.map((t,i)=>'<button data-'+tag+'="'+(i+42)+'">'+t+'</button>').join('')
+const titles=['Рынок','Фарм','Анализатор','Кампания','Калькуляторы','Билды','Убежища','Персонаж PoB','Биржа'],buttons=(tag)=>titles.map((t,i)=>'<button data-'+tag+'="'+(i+42)+'">'+t+'</button>').join('')
 $('beta40').querySelector('span').outerHTML='<div class="line45 grow">'+buttons('go45')+'</div>'
 $('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>47–49 · Билды, убежища и сообщество</h3><p>Настрой памятку для персонажа, загрузи .hideout и делись своими работами. Для публикаций и комментариев нужен SQL v49.</p><h3>46 · Калькуляторы</h3><p>Десять расчётов в одном разделе. Подставляй цены с рынка, результаты фарма и параметры оружия из анализатора.</p><h3>42–45 · Инструменты</h3><p>Цены по лигам, журнал фарма, сравнение предметов и маршрут по шести актам. Сохраняй копию журнала и персонажей через «Данные».</p>')
 root.innerHTML=`<div class="line45 head45"><div class="line45 grow" id=tabs45>${buttons('go45')}</div><button id=data45>Данные</button></div>
 <div id=backup45 hidden class="box45 line45"><span class=grow>Локальная копия журнала, персонажей и отслеживания цен. Цены и фильтры хранятся отдельно.</span><button id=export45>Скачать JSON</button><button id=import45>Восстановить</button><input hidden id=file45 type=file accept=".json"></div>
-<p id=error45 role=status></p><div id=page42></div><div id=page43></div><div id=page44></div><div id=page45></div><div id=page46></div><div id=page47></div><div id=page48></div><div id=page49></div>`
+<p id=error45 role=status></p><div id=page42></div><div id=page43></div><div id=page44></div><div id=page45></div><div id=page46></div><div id=page47></div><div id=page48></div><div id=page49></div><div id=page50 hidden></div>`
 const key='hb.toolkit45',blank=()=>({version:45,stars:[],alerts:[],runs:[],live:null,chars:[],who:0,league:''})
 let db=read10(key,null)||blank(),current=42
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('ru',{maximumFractionDigits:5}):'—',date=t=>new Date(t).toLocaleString('ru',{dateStyle:'short',timeStyle:'short'}),num=x=>Number(String(x).replace(',','.')),positive=x=>Number.isFinite(x)&&x>0&&x<=1e12
@@ -474,18 +474,20 @@ $('beta40').insertAdjacentHTML('afterend','<div class=line45 id=status45 hidden>
 const calc46=setup46({changeLeague:league=>{db.league=league;save()},snapshot,rate,go45,date,parse44,runs:()=>[db.live,...db.runs].filter(Boolean),elapsed,total,net})
 const extra49=setup49({go45,db:()=>db,steps,net,total,dur,fmt,date,save})
 const lab70=setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze})
+const exchange100=setupExchange100({snapshot,fmt,date,go45})
 function go45(n,k){
  if(window.help51)window.help51(n)
  if($('picker50'))$('picker50').value=n
  current=n;write10('hb60.last',String(n));page41('tools45')
  for(const b of $('tabs45').children)b.classList.toggle('on45',+b.dataset.go45===n)
- for(let i=42;i<=49;i++)$('page'+i).hidden=i!==n
+ for(let i=42;i<=50;i++)$('page'+i).hidden=i!==n
  if(n===42){window.checkPrices61?.();if(k){selected=k;$('find42').value='';$('sort42').selectedIndex=0}market();history42()}
  if(n===43)farm()
  if(n===44)analyze()
  if(n===45)campaign()
  if(n===46)calc46()
  if(n===49)lab70()
+ if(n===50)exchange100()
  if(n===47||n===48)extra49.show(n)
 }
 window.go45=go45;nav.onclick=()=>go45(current)

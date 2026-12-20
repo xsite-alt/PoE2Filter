@@ -45,11 +45,34 @@ def build(league,leagues,deadline):
  return dict(league=league,unit='ex',updated=datetime.datetime.now(datetime.timezone.utc).isoformat(),missing=failed,prices={k:float(format(v/ex,".8g")) for k,v in values.items() if math.isfinite(v/ex)})
 def encode(data):
  return json.dumps(data,ensure_ascii=False,separators=(',',':'))
+def pairs100(league):
+ ids={'divine':'div','exalted':'ex','chaos':'chaos','regal':'regal','alch':'alch','vaal':'vaal','annul':'annul','gcp':'gcp','chance':'chance','artificers':'art','greater-exalted-orb':'gex','perfect-exalted-orb':'pex'}
+ def get(path):
+  url='https://api.poe2scout.com/poe2/Leagues/'+urllib.parse.quote(league,safe='')+'/'+path
+  request=urllib.request.Request(url,headers={'User-Agent':f'HELLBOUND/2.4 (+https://github.com/{repo}/issues)'})
+  with urllib.request.urlopen(request,timeout=20) as r:return json.load(r)
+ epoch=int(get('ExchangeSnapshot')['Epoch'])
+ rows=get('SnapshotPairs')
+ if len({row['CurrencyExchangeSnapshotId'] for row in rows})!=1 or int(get('ExchangeSnapshot')['Epoch'])!=epoch:raise ValueError('Changed snapshot')
+ pairs=[]
+ for row in rows:
+  a,b=[ids.get(row['Currency'+k]['ApiId']) for k in ('One','Two')]
+  if not a or not b or a==b:continue
+  x,y=[row['Currency'+k+'Data']['VolumeTraded'] for k in ('One','Two')]
+  if all(type(n)==int and 0<n<10**12 for n in (x,y)):pairs.append([a,b,x,y])
+ if len(pairs)<3:raise ValueError('Missing pairs')
+ return dict(league=league,epoch=epoch,pairs=pairs)
+
 def bundle():
  deadline=time.monotonic()+500
  leagues=fetch('leagues')
  primary=os.getenv('HB_LEAGUE') or leagues[0]['id']
  out=build(primary,leagues,deadline)
+ try:
+  out['exchange100']=pairs100(primary)
+  print('PoE2Scout',len(out['exchange100']['pairs']),'historical pairs')
+  if len(encode(out).encode())>93000:out.pop('exchange100')
+ except Exception as err:print('No exchange history',err)
  out['leagues']=[]
  for league in dict.fromkeys([leagues[0]['id'],'Standard',*[x['id'] for x in leagues[:4]]]):
   if league==primary or len(out['leagues'])>=3 or time.monotonic()>deadline:continue
