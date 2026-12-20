@@ -121,6 +121,39 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   if(i===3)filter()
  }
  ;['Персонаж','Замена вещи','Покупки','Лутфильтр','Дерево','Статистика'].forEach((s,i)=>$('tabs70').append(button(s,()=>open(i))))
+ const synced=document.createElement('details')
+ synced.className='box45';synced.id='sync120'
+ synced.innerHTML='<summary>HELLBOUND Sync · Mobalytics</summary><div></div>'
+ $('import70').before(synced)
+ const panel=synced.lastElementChild
+ panel.textContent='Установи расширение HELLBOUND Sync и обнови вкладку.'
+ const ru120=['Скорость передвижения','Редкость предметов','Здоровье','Энергощит','Рунический оберег','Мана','Дух','Броня','Уклонение','Рейтинг отражения','Шанс уклонения','Шанс отражения','Снижение физ. урона','Эффективное здоровье','Максимальный удар','Регенерация здоровья','Регенерация маны','Регенерация энергощита','Сила','Ловкость','Интеллект','Огонь','Холод','Молния','Хаос','Блок']
+ const en120=['Movement Speed','Item Rarity','Life','Energy Shield','Runic Ward','Mana','Spirit','Armour','Evasion Rating','Deflection Rating','Evade Chance','Deflect Chance','Physical Damage Reduction','Effective Health Pool','Max Hit','Life Regeneration','Mana Regeneration','Energy Shield Regeneration','Strength','Dexterity','Intelligence','Fire Resistance','Cold Resistance','Lightning Resistance','Chaos Resistance','Block Chance']
+ window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==window||e.data?.kind!=='hb120')return
+  const h=e.data.hero
+  if(!h){
+   synced.firstChild.textContent='HELLBOUND Sync · нет привязки'
+   panel.textContent='Открой персонажа на Mobalytics, нажми значок расширения и выбери «Привязать и синхронизировать».'
+   return
+  }
+  if(typeof h.name!=='string'||!Number.isInteger(h.level)||typeof h.path!=='string'||!/^\/poe-2\/profile\/[^/?#]+\/characters\/[^/?#]+$/.test(h.path)||![h.gear,h.stats,h.gems].every(Array.isArray))return
+  synced.firstChild.textContent='Sync　·　'+h.name.slice(0,80)+'　/　ур. '+h.level
+  panel.replaceChildren()
+  const link=el('a','Открыть персонажа ↗');link.href='https://mobalytics.gg'+h.path;link.target='_blank';link.rel='noopener noreferrer'
+  panel.append(el('p','Снимок Mobalytics · '+(h.snapshot||'дата неизвестна')+'　/　Считано '+new Date(h.time).toLocaleString('ru')),link)
+  panel.append(el('p','На странице персонажа нажми Refresh. Держи обе вкладки открытыми. Здесь показаны только распознанные данные текущего режима.'))
+  for(const row of h.stats.slice(0,40)){
+   if(!Array.isArray(row)||typeof row[1]!=='string')continue
+   const i=en120.indexOf(row[0]);if(i>=0)line(panel,ru120[i],row[1].slice(0,40))
+  }
+  if(!h.stats.length)panel.append(el('p','Числовые показатели не найдены. Открой Stats и повтори привязку.'))
+  for(const [label,list] of [['Предметы',h.gear],['Камни',h.gems]]){
+   panel.append(el('h3',label),el('p',list.filter(x=>typeof x==='string').slice(0,40).join(' · ')||'Названия недоступны на странице'))
+  }
+  panel.append(el('small','Дерево, свойства вещей и расчёты PoB в этот снимок не входят. Персонажи PoB хранятся отдельно.'))
+ })
+ window.dispatchEvent(new Event('hb120-ready'))
  const guideKey='hb110.guide'
  let guide=read10(guideKey,{}),treeLoad
  function showGuide(){
