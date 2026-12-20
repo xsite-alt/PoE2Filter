@@ -1,0 +1,13 @@
+#map110{display:block;width:100%;height:clamp(330px,52vh,660px);background:radial-gradient(ellipse,#1d2028,#0b0c11);border-radius:12px;touch-action:none;cursor:grab;margin:12px 0}
+#map110:active{cursor:grabbing}
+#tree110,#more110,#guide110{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#page49 .line45{flex-wrap:wrap;gap:9px}
+#page49 :is(input,select){max-width:100%;min-width:0}
+#tabs70{margin:16px 0}
+#grid110{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:14px;margin-top:14px}
+#grid110 b{white-space:nowrap}
+#guide110 textarea{width:100%;min-height:110px}
+#notes110{white-space:pre-wrap;max-height:52vh;overflow:auto;line-height:1.65}
+#hits110{max-height:150px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px}
+#detail110{min-height:52px;line-height:1.55;color:#f0d9a3}
+#tree110 button,#more110 button{min-width:38px}

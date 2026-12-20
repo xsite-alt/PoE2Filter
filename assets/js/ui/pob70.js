@@ -4,15 +4,20 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
  const start=button('Импорт PoB',()=>go45(49))
  $('intro30').querySelector('.row').append(start)
  $('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>Персонаж PoB</h3><p>Импортируй своего персонажа, сравни вещи, собери список покупок и скачай персональную копию фильтра.</p>')
- page.innerHTML=`<div class=line45><h2 class=grow>Персонаж PoB</h2><select id=who70 aria-label="Сохранённые персонажи"></select><button id=delete70>Удалить</button></div>
- <details class=box45 id=import70 open><summary>Импорт из Path of Building 2</summary><p>Выбери XML или вставь длинный код экспорта из PoB. Ссылки на сайты не поддерживаются. Сохранённые персонажи остаются в этом браузере.</p>
+ page.innerHTML=`<div class=line45><h2 class=grow>Персонаж PoB</h2><select id=who70 aria-label="Сохранённые персонажи"></select><button id=export110 hidden>Скачать исходный XML</button><button id=delete70>Удалить</button></div>
+ <details class=box45 id=import70 open><summary>Импорт из Path of Building 2</summary><p>Выбери XML или вставь длинный код экспорта из PoB. Для гайда Mobalytics открой раздел ниже. Сохранённые персонажи остаются в этом браузере.</p>
  <textarea id=code70 rows=3 placeholder="Код экспорта или XML" aria-label="Код PoB" maxlength=3000000></textarea>
  <div class=line45><input class=grow id=name70 maxlength=48 placeholder="Название персонажа (необязательно)"><button id=file70>Выбрать XML</button><input type=file hidden accept=".xml,.txt" id=xml70><button class=main id=read70>Импортировать</button></div></details>
- <p role=status id=msg70></p><div id=body70 hidden>
+ <details id=guide110 class=box45><summary>Гайд Mobalytics · рядом с билдом</summary>
+<p>Открой нужный вариант на Mobalytics, раскрой разделы и скопируй текст страницы (Ctrl+A, Ctrl+C). Вставь его сюда или выбери сохранённый HTML. Сохраняется один текстовый гайд в этом браузере. Картинки и интерактивное дерево сайта не переносятся.</p>
+<input type=url id=url110 placeholder="Ссылка на гайд (по желанию)"><input id=html110 type=file accept=".html,.htm,.txt"><textarea id=paste110 placeholder="Текст гайда"></textarea>
+<div class=line45><button id=keep110>Сохранить гайд</button><button id=clear110>Удалить гайд</button><a id=link110 target=_blank rel=noopener hidden>Открыть оригинал ↗</a></div>
+<p id=status110 role=status></p><input id=find110 placeholder="Поиск по строкам гайда"><div id=notes110></div></details>
+<p role=status id=msg70></p><div id=body70 hidden>
  <div class=box45><div class=line45><h3 id=class70 class=grow></h3><select id=set70 aria-label="Комплект экипировки"></select><select id=skill70 aria-label="Умение"></select></div>
  <div id=stats70></div><small id=info70></small></div>
  <nav id=tabs70 class=line45></nav>
- <div id=overview70><div id=levels70 class=box45></div><div class=split45><div class=box45><h3>Сопротивления</h3><div id=res70></div><p id=tip70></p><label>Цель для стихий, % <input type=number min=0 max=100 id=goal70></label><p><small>Значения из экспорта PoB. Цель можно изменить. Хаос показан отдельно.</small></p></div>
+ <div id=tree110 hidden class=box45></div><div id=more110 hidden></div><div id=overview70><div id=levels70 class=box45></div><div class=split45><div class=box45><h3>Сопротивления</h3><div id=res70></div><p id=tip70></p><label>Цель для стихий, % <input type=number min=0 max=100 id=goal70></label><p><small>Значения из экспорта PoB. Цель можно изменить. Хаос показан отдельно.</small></p></div>
  <div class=box45><h3>Умения и поддержка</h3><div id=gems70></div></div></div><h3>Экипировка</h3><div id=gear70></div></div>
  <div id=replace70 hidden><div class=box45><div class=line45><h3 class=grow>Проверить замену</h3><select id=slot70 aria-label="Слот предмета"></select></div>
  <div class=split45><div><small>A · Из PoB</small><pre id=old70></pre></div><div><small>B · Кандидат</small><textarea id=item70 maxlength=18000 rows=8 placeholder="В игре наведи курсор на вещь, нажми Ctrl+C и вставь сюда"></textarea></div></div>
@@ -28,6 +33,7 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
  const label=s=>(slots[s.replace(/ (Swap|Set \d+)$/,'')]||s)+(s.endsWith(' Swap')?' · II':s.match(/ Set \d+$/)?.[0]||'')
  const resist=['Огонь','Холод','Молния','Хаос'],keys=['Fire','Cold','Lightning','Chaos']
  const attrStats=[['Life','Здоровье'],['Mana','Мана'],['EnergyShield','Энергощит'],['Armour','Броня'],['Evasion','Уклонение'],['CombinedDPS','DPS в PoB']]
+ const originals=new WeakMap()
  async function decode(input){
   let text=input.trim()
   if(!text.startsWith('<')){
@@ -50,7 +56,7 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   const stats={}
   for(const t of b.querySelectorAll('PlayerStat')){
    const name=attr(t,'stat'),v=attr(t,'value')
-   if(/^[A-Za-z0-9]+$/.test(name)&&v&&Number.isFinite(+v))stats[name]=+v
+   if(/^[A-Za-z0-9:_]+$/.test(name)&&v&&Number.isFinite(+v))stats[name]=+v
   }
   const all=new Map()
   for(const t of items?.querySelectorAll('Item')||[]){
@@ -77,7 +83,13 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   })
   const title=[attr(b,'className'),attr(b,'ascendClassName')].filter(x=>x&&x!=='None').join(' · ')||'PoB'
   if(!all.size&&!groups.length&&!Object.keys(stats).length)throw Error('Нет данных персонажа.')
-  return {title,name:$('name70').value.trim()||title,level:+attr(b,'level')||1,league:attr(root.querySelector('Import'),'lastLeague'),stats,sets,groups,set:Math.max(0,sets.findIndex(s=>s.active)),skill:Math.max(0,groups.findIndex(g=>g.main)),goal:75,cart:[],wallet:0,targets:[],tags:{},ilvl:1}
+  const specs=Array.from(root.querySelectorAll('Tree > Spec'),s=>{
+   const changes={}
+   for(const kind of ['dex','str','int'])for(const id of (s.querySelector('AttributeOverride')?.getAttribute(kind+'Nodes')||'').split(','))if(id)changes[id]=kind
+   return {version:attr(s,'treeVersion'),title:attr(s,'title'),ids:[...new Set(attr(s,'nodes').split(',').filter(Boolean).map(Number).filter(Number.isInteger))],changes}
+  })
+  const result={specs,activeSpec:Number(root.querySelector('Tree')?.getAttribute('activeSpec'))||1,title,name:$('name70').value.trim()||title,level:+attr(b,'level')||1,league:attr(root.querySelector('Import'),'lastLeague'),stats,sets,groups,set:Math.max(0,sets.findIndex(s=>s.active)),skill:Math.max(0,groups.findIndex(g=>g.main)),goal:75,cart:[],wallet:0,targets:[],tags:{},ilvl:1}
+  originals.set(result,text);return result
  }
  let data=read10(store,{list:[],pos:0}),c,gear,selected,tab=0
  const msg=t=>$('msg70').textContent=t
@@ -95,14 +107,162 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
  $('file70').onclick=()=>$('xml70').click()
  $('xml70').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>3000000)return msg('Файл больше 3 МБ.');await load(await f.text())}
  $('read70').onclick=()=>load($('code70').value)
+ $('export110').onclick=()=>{
+  if(!originals.has(c))return
+  const a=document.createElement('a');a.download='HELLBOUND-PoB.xml';a.href=URL.createObjectURL(new Blob([originals.get(c)],{type:'application/xml'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }
  $('delete70').onclick=()=>{if(c&&confirm('Удалить «'+c.name+'» и его план из браузера?')){data.list.splice(data.pos,1);data.pos=0;save();render()}}
- const tabs=['overview70','replace70','plan70','filter70']
+ const tabs=['overview70','replace70','plan70','filter70','tree110','more110']
  function open(i){
   tab=i;tabs.forEach((id,j)=>{$(id).hidden=i!==j;$('tabs70').children[j].setAttribute('aria-pressed',String(j===i))})
+  if(c&&i===4)mapView()
+  if(c&&i===5)statView()
   if(i===2)cart()
   if(i===3)filter()
  }
- ;['Персонаж','Замена вещи','Покупки','Лутфильтр'].forEach((s,i)=>$('tabs70').append(button(s,()=>open(i))))
+ ;['Персонаж','Замена вещи','Покупки','Лутфильтр','Дерево','Статистика'].forEach((s,i)=>$('tabs70').append(button(s,()=>open(i))))
+ const guideKey='hb110.guide'
+ let guide=read10(guideKey,{}),treeLoad
+ function showGuide(){
+  const q=$('find110').value.toLowerCase()
+  $('notes110').textContent=(guide.body||'').split('\n').filter(s=>s.toLowerCase().includes(q)).join('\n')
+  $('find110').hidden=!guide.body
+  $('link110').hidden=!/^https:\/\/(www\.)?mobalytics\.gg\/poe-2\//i.test(guide.url||'')
+  if(!$('link110').hidden)$('link110').href=guide.url
+ }
+ $('find110').oninput=showGuide;showGuide()
+ $('clear110').onclick=()=>{guide={};localStorage.removeItem(guideKey);for(const k of ['paste','url','find','html'])$(k+'110').value='';$('status110').textContent='';showGuide()}
+ $('html110').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return
+  if(f.size>16000000){$('status110').textContent='Файл больше 16 МБ. Вставь текст.';return}
+  let body=await f.text()
+  if(/\.html?$/i.test(f.name)){
+   const t=document.createElement('template');t.innerHTML=body
+   const root=t.content
+   const url=root.querySelector('link[rel=canonical]')?.getAttribute('href')
+   if(url)$('url110').value=url
+   root.querySelectorAll('script,style,svg,noscript,nav,footer,iframe,template').forEach(n=>n.remove())
+   const main=root.querySelector('main,article')||root
+   main.querySelectorAll('br,p,div,li,section,h1,h2,h3,h4,button,tr').forEach(n=>{n.before('\n');n.after('\n')})
+   body=main.textContent
+  }
+  $('paste110').value=body.split('\n').map(s=>s.trim()).filter(Boolean).join('\n')
+  $('status110').textContent='Проверь текст и нажми «Сохранить гайд».'
+ }
+ $('keep110').onclick=()=>{
+  const body=$('paste110').value.trim(),url=$('url110').value.trim(),status=$('status110')
+  if(body.length<30||/^(Just a moment|Checking your browser)/i.test(body)||/^https?:\/\/\S+$/.test(body))return status.textContent='Скопируй содержимое открытого гайда.'
+  if(body.length>350000)return status.textContent='Скопируй только нужные разделы до 350 000 символов.'
+  if(url&&!/^https:\/\/(www\.)?mobalytics\.gg\/poe-2\//i.test(url))return status.textContent='Проверь ссылку Mobalytics.'
+  guide={body,url};$('paste110').value=$('find110').value='';showGuide()
+  try{localStorage.setItem(guideKey,JSON.stringify(guide));status.textContent='Гайд сохранён. Для дерева используй XML или код PoB автора.'}catch{status.textContent='Нет места. Гайд открыт до перезагрузки.'}
+  const code=body.match(/(?:^|\s)(eN[\w_-]{150,}={0,2})(?:\s|$)/)?.[1]
+  if(code){$('code70').value=code;$('import70').open=true;status.textContent='Найден возможный код PoB. Нажми «Импортировать» для проверки.'}
+ }
+ function statView(){
+  const box=$('more110')
+  box.innerHTML='<p>Снимок из PoB при экспорте. Смена умения, дерева или предмета здесь не пересчитывает показатели.</p><div class=line45><input id=q110 placeholder="Например, крит или Mana"><label><input type=checkbox id=zeros110> Показать нулевые</label></div><div id=grid110></div>'
+  const sections={
+   'Урон':{CombinedDPS:'Суммарный DPS',FullDPS:'Полный DPS',TotalDPS:'DPS ударов',AverageDamage:'Средний урон',CritChance:'Крит, %',HitChance:'Попадание, %',Speed:'Скорость, раз/с',CritMultiplier:'Множитель крита',TotalDotDPS:'Периодический DPS'},
+   'Выживаемость':{TotalEHP:'Эффективное здоровье',Life:'Здоровье',EnergyShield:'Энергощит',Armour:'Броня',Evasion:'Уклонение',EvadeChance:'Шанс уклонения, %',EffectiveBlockChance:'Блок, %',PhysicalDamageReduction:'Снижение физ. урона, %'},
+   'Максимальный удар':{PhysicalMaximumHitTaken:'Физический',FireMaximumHitTaken:'Огонь',ColdMaximumHitTaken:'Холод',LightningMaximumHitTaken:'Молния',ChaosMaximumHitTaken:'Хаос'},
+   'Ресурсы':{Mana:'Мана',ManaCost:'Цена умения в мане',ManaUnreserved:'Свободная мана',ManaRegenRecovery:'Мана в секунду',LifeRegenRecovery:'Здоровье в секунду',Spirit:'Дух',SpiritUnreserved:'Свободный дух'},
+   'Характеристики':{Str:'Сила',Dex:'Ловкость',Int:'Интеллект',ReqStr:'Нужно силы',ReqDex:'Нужно ловкости',ReqInt:'Нужно интеллекта'},
+   'Сопротивления':Object.fromEntries(keys.map((k,i)=>[k+'Resist',resist[i]+', %']))
+  }
+  const known=new Set(Object.values(sections).flatMap(Object.keys))
+  sections['Другие значения PoB']=Object.fromEntries(Object.keys(c.stats).filter(k=>!known.has(k)).sort().map(k=>[k,k]))
+  function draw(){
+   const grid=$('grid110'),q=$('q110').value.toLowerCase();grid.replaceChildren()
+   for(const [name,fields] of Object.entries(sections)){
+    const card=el('div','');card.className='box45';card.append(el('h3',name))
+    for(const [key,title] of Object.entries(fields)){
+     const v=c.stats[key]
+     if(!Number.isFinite(v)||(!q&&!v&&!$('zeros110').checked)||!(name+title+key).toLowerCase().includes(q))continue
+     line(card,title,num(v));card.lastChild.title=key+' · '+v
+    }
+    if(card.children.length>1)grid.append(card)
+   }
+   if(!grid.children.length)grid.textContent='Нет подходящих показателей.'
+  }
+  $('q110').oninput=$('zeros110').onchange=draw;draw()
+ }
+ async function mapView(){
+  const box=$('tree110'),build=c
+  box.textContent='Загрузка дерева…'
+  if(!c.specs?.length){box.textContent='Дерево отсутствует. Повтори импорт из PoB 2 с сохранённым деревом.';return}
+  if(!treeLoad)treeLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/js/ui/tree110.js?v=110';s.onload=ok;s.onerror=no;document.head.append(s)})
+  try{await treeLoad}catch{treeLoad=null;box.textContent='Не удалось загрузить карту. Открой вкладку ещё раз.';return}
+  if(c!==build||box.hidden)return
+  box.innerHTML='<div class=line45><select id=spec110 aria-label="Дерево"></select><input class=grow id=search110 placeholder="Узел, бонус или ID"><button id=minus110>−</button><button id=plus110>+</button><button id=asc110>Восхождение</button><button id=reset110>Вписать</button></div><p id=count110></p><div id=hits110></div><canvas id=map110></canvas><div id=detail110></div>'
+  const cvs=$('map110'),ctx=cvs.getContext('2d'),db=window.tree110
+  let z,x,y,w,h,active,selectedId,drag,spec
+  function paint(){
+   ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cvs.width,cvs.height)
+   ctx.setTransform(2*z,0,0,2*z,w-2*x*z,h-2*y*z)
+   for(const on of [false,true]){
+    ctx.strokeStyle=on?'#e4b972':'#363a45';ctx.lineWidth=(on?2.6:1)/z;ctx.beginPath()
+    for(const [k,n] of Object.entries(db))for(const id of n[4]){
+     if(!db[id]||(active.has(+k)&&active.has(id))!==on)continue
+     ctx.moveTo(n[0],n[1]);ctx.lineTo(db[id][0],db[id][1])
+    }
+    ctx.stroke()
+    for(const [k,n] of Object.entries(db)){
+     if(active.has(+k)!==on||Math.abs(n[0]-x)*z>w/2+14||Math.abs(n[1]-y)*z>h/2+14)continue
+     ctx.fillStyle=+k===selectedId?'#7dede2':on?'#ffdb93':'#606677'
+     ctx.beginPath();ctx.arc(n[0],n[1],(Math.min(7,Math.max(on?3:1.6,36*z))+n[5]*1.6)/z,0,Math.PI*2);ctx.fill()
+    }
+   }
+  }
+  function fit(asc=false){
+   w=cvs.clientWidth;h=cvs.clientHeight;cvs.width=w*2;cvs.height=h*2
+   const a=[...active].map(id=>db[id]).filter(n=>asc!==true||n[6]),range=i=>{const v=a.map(n=>n[i]);return [Math.min(...v),Math.max(...v)]}
+   const [l,r]=range(0),[t,b]=range(1);x=(l+r)/2;y=(t+b)/2;z=Math.min(w/(r-l+900),h/(b-t+900),.25);paint()
+  }
+  function info(id){return ({dex:'+5 ловкости',str:'+5 силы',int:'+5 интеллекта'})[spec.changes[id]]||db[id][3]}
+  function select(id,focus){
+   selectedId=id;const n=db[id]
+   if(focus){x=n[0];y=n[1];z=Math.max(z,.22)}
+   $('detail110').textContent=n[2]+' · '+id+' · '+(active.has(id)?'Взято':'Вне билда')+'  '+info(id);paint()
+  }
+  function zoom(f,a=w/2,b=h/2){const old=z;z=Math.min(.8,Math.max(.006,z*f));x+=(a-w/2)*(1/old-1/z);y+=(b-h/2)*(1/old-1/z);paint()}
+  $('plus110').onclick=()=>zoom(1.5);$('minus110').onclick=()=>zoom(1/1.5);$('reset110').onclick=fit
+  cvs.onwheel=e=>{e.preventDefault();zoom(e.deltaY>0?.82:1.22,e.offsetX,e.offsetY)}
+  cvs.onpointerdown=e=>{cvs.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,x,y]}
+  cvs.onpointermove=e=>{if(drag){x=drag[2]-(e.offsetX-drag[0])/z;y=drag[3]-(e.offsetY-drag[1])/z;paint()}}
+  cvs.onpointercancel=()=>drag=null
+  cvs.onpointerup=e=>{
+   if(!drag)return
+   const dist=Math.hypot(drag[0]-e.offsetX,drag[1]-e.offsetY);drag=null;if(dist>5)return
+   let best=16,id
+   for(const [k,n] of Object.entries(db)){const d=Math.hypot((n[0]-x)*z+w/2-e.offsetX,(n[1]-y)*z+h/2-e.offsetY);if(d<best){best=d;id=+k}}
+   if(id)select(id,false)
+  }
+  $('search110').oninput=e=>{
+   const q=e.target.value.toLowerCase().trim(),hits=$('hits110');hits.replaceChildren();if(!q)return
+   for(const id of new Set([...active,...Object.keys(db).map(Number)])){
+    if((db[id][2]+' '+info(id)+' '+id).toLowerCase().includes(q))hits.append(button((active.has(id)?'◆ ':'')+db[id][2]+' · '+id,()=>select(id,true)))
+    if(hits.children.length===18)break
+   }
+   if(!hits.children.length)hits.textContent='Нет совпадений. Попробуй английское название.'
+  }
+  function change(i){
+   spec=c.specs[i];selectedId=null;active=new Set(spec.ids.filter(id=>db[id]))
+   $('hits110').replaceChildren();$('search110').value='';$('detail110').textContent=''
+   const valid=spec.version==='1_0'&&active.size>0
+   for(const a of [cvs,$('search110'),$('plus110'),$('minus110'),$('reset110')])a.hidden=!valid
+   cvs.style.display=valid?'block':'none'
+   $('count110').textContent=valid?'1.0  ·  Показано '+active.size+' из '+spec.ids.length+' узлов билда. Перетаскивай карту, нажми узел для описания.':'Для дерева '+(spec.version||'без версии')+' нет совместимой карты или узлов. Поддерживается 1.0.'
+   $('asc110').hidden=!valid||![...active].some(id=>db[id][6])
+   $('asc110').onclick=()=>fit(true)
+   if(valid)fit()
+  }
+  const i=c.specs[c.activeSpec-1]?c.activeSpec-1:0
+  options('spec110',c.specs.map((s,j)=>s.title||'Дерево '+(j+1)),i,change);change(i)
+  const resize=new ResizeObserver(()=>{if(cvs.clientWidth&&cvs.clientWidth!==w)fit()});resize.observe(cvs)
+  box.cleanup?.();box.cleanup=()=>resize.disconnect()
+ }
+
  function options(id,labels,value,fn){
   const sel=$(id);sel.replaceChildren(...labels.map((s,i)=>new Option(s,i)));sel.value=value;sel.onchange=()=>fn(+sel.value);sel.hidden=!labels.length
  }
@@ -144,7 +304,7 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   line(box,'База → с выбранными бонусами',g.level+' → '+baseLevel())
  }
  function render(){
-  c=data.list[data.pos];$('body70').hidden=$('delete70').hidden=!c
+  c=data.list[data.pos];$('export110').hidden=!originals.has(c);$('body70').hidden=$('delete70').hidden=!c
   options('who70',data.list.map((x,i)=>(i+1)+' · '+x.name+' · '+x.level),data.pos,i=>{data.pos=i;save();tab=0;render()})
   if(!c){$('import70').open=true;return}
   $('import70').open=false
