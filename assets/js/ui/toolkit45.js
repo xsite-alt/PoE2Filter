@@ -2,12 +2,12 @@
 const ex=exchange42,root=el('section',''),nav=el('button','Инструменты')
 root.id='tools45';root.hidden=true;$('home30').after(root)
 nav.id='show45';nav.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>');$('community').after(nav)
-const titles=['Рынок','Фарм','Анализатор','Кампания','Калькуляторы','Билды','Убежища'],buttons=(tag)=>titles.map((t,i)=>'<button data-'+tag+'="'+(i+42)+'">'+t+'</button>').join('')
+const titles=['Рынок','Фарм','Анализатор','Кампания','Калькуляторы','Билды','Убежища','Персонаж PoB'],buttons=(tag)=>titles.map((t,i)=>'<button data-'+tag+'="'+(i+42)+'">'+t+'</button>').join('')
 $('beta40').querySelector('span').outerHTML='<div class="line45 grow">'+buttons('go45')+'</div>'
 $('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>47–49 · Билды, убежища и сообщество</h3><p>Настрой памятку для персонажа, загрузи .hideout и делись своими работами. Для публикаций и комментариев нужен SQL v49.</p><h3>46 · Калькуляторы</h3><p>Десять расчётов в одном разделе. Подставляй цены с рынка, результаты фарма и параметры оружия из анализатора.</p><h3>42–45 · Инструменты</h3><p>Цены по лигам, журнал фарма, сравнение предметов и маршрут по шести актам. Сохраняй копию журнала и персонажей через «Данные».</p>')
 root.innerHTML=`<div class="line45 head45"><div class="line45 grow" id=tabs45>${buttons('go45')}</div><button id=data45>Данные</button></div>
 <div id=backup45 hidden class="box45 line45"><span class=grow>Локальная копия журнала, персонажей и отслеживания цен. Цены и фильтры хранятся отдельно.</span><button id=export45>Скачать JSON</button><button id=import45>Восстановить</button><input hidden id=file45 type=file accept=".json"></div>
-<p id=error45 role=status></p><div id=page42></div><div id=page43></div><div id=page44></div><div id=page45></div><div id=page46></div><div id=page47></div><div id=page48></div>`
+<p id=error45 role=status></p><div id=page42></div><div id=page43></div><div id=page44></div><div id=page45></div><div id=page46></div><div id=page47></div><div id=page48></div><div id=page49></div>`
 const key='hb.toolkit45',blank=()=>({version:45,stars:[],alerts:[],runs:[],live:null,chars:[],who:0,league:''})
 let db=read10(key,null)||blank(),current=42
 const fmt=n=>Number.isFinite(n)?n.toLocaleString('ru',{maximumFractionDigits:5}):'—',date=t=>new Date(t).toLocaleString('ru',{dateStyle:'short',timeStyle:'short'}),num=x=>Number(String(x).replace(',','.')),positive=x=>Number.isFinite(x)&&x>0&&x<=1e12
@@ -33,8 +33,8 @@ const rate=(s,u)=>u==='ex'?1:s?.rows[u==='div'?'divine':'item5']
 const currency='<option>ex</option><option>chaos</option><option>div</option>'
 $('page42').innerHTML=`<div class="line45"><h2 class=grow>Рынок</h2><select id=league42></select><button id=refresh42>Обновить</button><button id=json42>Импорт JSON</button><input id=file42 type=file accept=".json" hidden><button id=filter42>Тиры фильтра ↗</button></div>
 <p id=source42></p><div class="split45"><div class=box45><div class=line45><input id=find42 class=grow type=search placeholder="Название предмета"><select id=sort42><option>Дорогие</option><option>Рост</option><option>Падение</option><option>Избранное</option><option>По алфавиту</option></select><select id=unit42>${currency}</select></div><div id=list42 class=list45></div></div>
-<div class=box45><div class=line45><h3 id=name42 class=grow></h3><select id=span42><option value=24>24 часа</option><option value=168>7 дней</option></select></div>
-<div class=stats45 id=quote42></div><div id=trend55></div><div id=chart42></div><small id=legend42></small>
+<div class=box45><div class=line45><h3 id=name42 class=grow></h3><select id=span42><option value=24>24 часа</option><option value=168>7 дней</option><option value=720>30 дней</option></select></div>
+<div class=stats45 id=quote42></div><div id=trend55></div><div id=chart42></div><small id=legend42></small><details id=history70><summary>История цены</summary><div id=quotes70></div></details>
 <h3>Конвертер</h3><div class=line45><input id=qty42 type=number value=1 min=0 step=any><select id=from42>${currency}</select> → <select id=to42>${currency}</select><strong id=out42></strong></div>
 <h3>Следить за ценой</h3><div class=line45><select id=dir42><option value=up>От</option><option value=down>До</option></select><input id=limit42 type=number min=0 placeholder="Цена в ex"><button id=track42>Добавить</button></div><p>Проверка при загрузке снимка на сайте.</p><div id=alerts42></div></div></div>`
 let selected='divine'
@@ -114,6 +114,26 @@ function market(reset=true){
  $('list42').classList.toggle('history55',hist.length>1)
  $('chart42').innerHTML=points.length>1?'<svg viewBox="0 0 480 145"><path stroke="currentColor" stroke-opacity=".15" d="M0 20H480 M0 72H480 M0 125H480"/><polyline fill="none" stroke="currentColor" stroke-width="2.5" points="'+points.map(([t,v])=>[5+470*(t-start)/age,hi===lo?72:125-105*(v-lo)/(hi-lo)].join(',')).join(' ')+'"/></svg>':'Для графика нужны два замера. Выбери период длиннее или обнови цены позже.'
  $('legend42').textContent=points.length===1?'Первый замер · '+date(points[0][0])+'. Диапазон появится после следующего замера.':(points.length?date(points[0][0])+' → '+date(points.at(-1)[0])+' · Замеров за период — '+points.length:'Нет данных')
+ const quotes=$('quotes70')
+ quotes.replaceChildren();$('history70').hidden=!points.length
+ for(let i=points.length-1;i>=0;i--){
+ const [stamp,value]=points[i],prev=points[i-1]?.[1],delta=prev?(value/prev-1)*100:NaN
+ const row=el('div',''),change=el('span',pct55(delta))
+ change.className=delta>0?'up45':delta<0?'down45':''
+ row.append(el('small',date(stamp)),el('b',price55(value)+' '+u),change)
+ quotes.append(row)
+ }
+ const chart=$('chart42'),legend=$('legend42'),original=legend.textContent
+ chart.onpointermove=e=>{
+ const svg=chart.querySelector('svg');if(!svg||points.length<2)return
+ const rect=svg.getBoundingClientRect(),target=start+age*((e.clientX-rect.left)*480/rect.width-5)/470
+ const [t,v]=points.reduce((a,b)=>Math.abs(a[0]-target)<Math.abs(b[0]-target)?a:b)
+ legend.textContent=date(t)+' · '+fmt(v)+' '+u
+ let marker=svg.querySelector('circle')
+ if(!marker){marker=document.createElementNS(svg.namespaceURI,'circle');marker.setAttribute('r','5');marker.setAttribute('fill','currentColor');svg.append(marker)}
+ marker.setAttribute('cx',5+470*(t-start)/age);marker.setAttribute('cy',hi===lo?72:125-105*(v-lo)/(hi-lo))
+ }
+ chart.onpointerleave=()=>{legend.textContent=original;chart.querySelector('circle')?.remove()}
  converter();alerts()
 }
 async function history42(){
@@ -453,17 +473,19 @@ function home(){
 $('beta40').insertAdjacentHTML('afterend','<div class=line45 id=status45 hidden></div>')
 const calc46=setup46({changeLeague:league=>{db.league=league;save()},snapshot,rate,go45,date,parse44,runs:()=>[db.live,...db.runs].filter(Boolean),elapsed,total,net})
 const extra49=setup49({go45,db:()=>db,steps,net,total,dur,fmt,date,save})
+const lab70=setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze})
 function go45(n,k){
  if(window.help51)window.help51(n)
  if($('picker50'))$('picker50').value=n
  current=n;write10('hb60.last',String(n));page41('tools45')
  for(const b of $('tabs45').children)b.classList.toggle('on45',+b.dataset.go45===n)
- for(let i=42;i<=48;i++)$('page'+i).hidden=i!==n
+ for(let i=42;i<=49;i++)$('page'+i).hidden=i!==n
  if(n===42){window.checkPrices61?.();if(k){selected=k;$('find42').value='';$('sort42').selectedIndex=0}market();history42()}
  if(n===43)farm()
  if(n===44)analyze()
  if(n===45)campaign()
  if(n===46)calc46()
+ if(n===49)lab70()
  if(n===47||n===48)extra49.show(n)
 }
 window.go45=go45;nav.onclick=()=>go45(current)

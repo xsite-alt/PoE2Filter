@@ -46,9 +46,10 @@
  const home=$('beta40'),grid=home.querySelector('.line45')
  home.querySelector('b').textContent='Инструменты'
  const paths=['M3 20h18M4 14l5-6 5 4 7-9M15 3h6v6','M12 3v18M5 8l7-5 7 5-7 5zM5 13l7 5 7-5','M16 16l6 6M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M10 6v8M6 10h8','M3 5l6-3 6 3 6-3v17l-6 3-6-3-6 3zM9 2v17M15 5v17','M3 7h7M6.5 3.5v7M14 7h7M4 15l5 5M4 20l5-5M14 16h7M14 19h7','M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 11l3 3 5-6','M2 11l10-9 10 9M5 9v12h14V9M10 21v-7h4v7']
+ paths.push('M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2Z')
  ;[...grid.children].forEach((b,i)=>{
   b.insertAdjacentHTML('afterbegin','<svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.5" fill="none" aria-hidden="true"><path d="'+paths[i]+'"/></svg>')
-  b.append(el('small',['Цены и динамика','Доход за час','Сравнение вещей','Маршрут по актам','DPS и защита','План персонажа','Галерея домов'][i]))
+  b.append(el('small',['Цены и динамика','Доход за час','Сравнение вещей','Маршрут по актам','DPS и защита','План персонажа','Галерея домов','Импорт и сравнение'][i]))
  })
  const quick=el('details','');quick.id='quick50';quick.append(el('summary','Быстрый доступ и настройки'))
  home.after(quick);quick.append(...home.querySelectorAll(':scope > button'),$('widgets41'),$('links30'))

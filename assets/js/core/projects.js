@@ -140,7 +140,7 @@ $('managerBtn').onclick=()=>{window.page41('manager');manager()}
 $('newP').onclick=()=>change(initial,$('projName').value.trim()||'Новый проект')
 $('cloneP').onclick=()=>change(snapshot(),$('projName').value.trim()||name+' · копия')
 $('renameP').onclick=async()=>{let v=$('projName').value.trim();if(!v)return $('projName').focus();name=v;buttons();await save();manager()}
-$('project').onclick=()=>dl('HB60-'+name.replace(/[^\p{L}\d -]/gu,'_')+'.json',new Blob([JSON.stringify({...snapshot(),name})],{type:'application/json'}))
+$('project').onclick=()=>dl('HB70-'+name.replace(/[^\p{L}\d -]/gu,'_')+'.json',new Blob([JSON.stringify({...snapshot(),name})],{type:'application/json'}))
 $('load').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());await change(valid(j),String(j.name||'Импорт').slice(0,64)+' · JSON')}catch{alert('Не удалось открыть JSON. Активный проект сохранён.')}finally{e.target.value=''}}
 window.vault35={id:()=>id,base:()=>structuredClone(initial),async create(s,title){
  const copy=valid(s)

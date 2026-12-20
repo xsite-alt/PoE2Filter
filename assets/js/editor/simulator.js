@@ -45,6 +45,14 @@ function repair181(text){
 function strictName181(p){
  return nine.base?'Import':levels14[levelIndex14(loot13[p]?.strict)][1].replaceAll(' ','-')
 }
+window.exportGear70=async rules=>{
+ if(nine.base)throw Error('Для персональной копии выбери встроенный профиль.')
+ const p=$('profile').value,{s,files,warnings}=compile(p,true)
+ if(warnings.length&&!confirm(warnings.join('\n')+'\nПродолжить?'))return
+ for(const path of Object.keys(files))files[path]=await file12(files[path])
+ files['HB70-'+p+'-Gear.filter']=E.encode(rules.replace(/\n/g,'\r\n')+'\r\n\r\n'+s)
+ dl('HB70-'+p+'-Gear.zip',zip(files))
+}
 function compile(p,pack=false){
  const files={},warnings=new Set()
  if(nine.safe&&nine.base&&/^\s*CustomAlertSound/m.test(nine.base))warnings.add('Внимание! Во внешнем фильтре есть собственные звуки вне режима эфира.')
@@ -55,7 +63,7 @@ function compile(p,pack=false){
  const ids=(pool||(fallback?[fallback]:c.a)).filter(allowed)
  if(!ids.length)return ''
  if(ids.length>8||!Number.isInteger(c.v)||c.v<1||c.v>300)throw Error('Проверь громкость и число записей')
- const paths=ids.map(x=>{if(!D.a[x]||!/^\w+$/.test(x))throw Error('Не найден MP3');let path='HB60/'+x+'.mp3';if(pack)files[path]??=D.a[x];return path})
+ const paths=ids.map(x=>{if(!D.a[x]||!/^\w+$/.test(x))throw Error('Не найден MP3');let path='HB70/'+x+'.mp3';if(pack)files[path]??=D.a[x];return path})
  return 'CustomAlertSoundOptional "'+paths.join(';')+'" '+c.v
  }
  let s
@@ -78,7 +86,7 @@ function compile(p,pack=false){
  const vis=loot13[p]?.vis||{}
  const hidden=Object.keys(vis).filter(k=>vis[k]==='hide'&&(cfg[k].a.length||cfg[k].limits?.length))
  if(hidden.length)warnings.add('Скрыты предметы с назначенными звуками ('+hidden.length+'). Например, '+hidden.slice(0,3).map(name).join(', ')+'. Их сигналы пропущены.')
- s=s.replace(/@(item\d+)@/g,(m,k)=>vis[k]?'':m).replace(/HELLBOUND  +4\.0/g,'HELLBOUND v2.0')
+ s=s.replace(/@(item\d+)@/g,(m,k)=>vis[k]?'':m).replace(/HELLBOUND  +4\.0/g,'HELLBOUND v2.1')
  s=lootRules13(p,s,sound).replace(/@(\w+)@/g,(_,k)=>sound(k)).replace(/\n/g,'\r\n')
  }else{
  const nl=nine.base.includes('\r\n')?'\r\n':'\n'
@@ -102,10 +110,10 @@ function compile(p,pack=false){
  }else if(!nine.over.length)warnings.add('Внешняя база без назначенных правок. Будет выгружен исходный фильтр.')
  }
  if(!nine.base){
- const refs=new Set([...s.matchAll(/HB60\/\w+\.mp3/g)].map(x=>x[0]))
+ const refs=new Set([...s.matchAll(/HB70\/\w+\.mp3/g)].map(x=>x[0]))
  for(const path of Object.keys(files))if(!refs.has(path))delete files[path]
  if(pack)for(const path of refs)if(!files[path])throw Error('Нет файла '+path)
- const unused=keys.filter(k=>!loot13[p]?.vis?.[k]&&!cfg[k].mute&&[...cfg[k].a,...(cfg[k].limits||[]).map(x=>x.id)].some(id=>!refs.has('HB60/'+id+'.mp3')))
+ const unused=keys.filter(k=>!loot13[p]?.vis?.[k]&&!cfg[k].mute&&[...cfg[k].a,...(cfg[k].limits||[]).map(x=>x.id)].some(id=>!refs.has('HB70/'+id+'.mp3')))
  if(unused.length)warnings.add('Есть назначения без экспортируемого звука ('+unused.length+'). Проверь профиль, корзину и режим эфира. '+unused.slice(0,3).map(name).join(', '))
  }
  if(!s.trim()||!/^Show\b/m.test(s))throw Error('Нет правил Show')
@@ -347,7 +355,7 @@ function report31(){
  if(!filtered.length)box.append(el('p',list.length?'Нет совпадений':'Замечаний по этим проверкам нет.'))
  }
  $('find31').value='';$('find31').oninput=draw;sel.onchange=()=>{active=-1;draw()};draw()
- $('export31').onclick=()=>dl('HELLBOUND-Check-60.txt',new Blob([$('total31').textContent+'\n'+list.map(x=>[levels[advice(x)[0]],x.type,x.line||'-',x.text,advice(x)[1]].join(' · ')).join('\n')],{type:'text/plain;charset=utf-8'}))
+ $('export31').onclick=()=>dl('HELLBOUND-Check-70.txt',new Blob([$('total31').textContent+'\n'+list.map(x=>[levels[advice(x)[0]],x.type,x.line||'-',x.text,advice(x)[1]].join(' · ')).join('\n')],{type:'text/plain;charset=utf-8'}))
  $('audit31').showModal()
 }
 let run40=0
@@ -375,7 +383,7 @@ $('scan40').onclick=async()=>{
  await new Promise(r=>setTimeout(r,0))
  }
  if(run!==run40)return
- $('log40').disabled=false;$('log40').onclick=()=>dl('HELLBOUND-60.txt',new Blob([log.join('\n\n')],{type:'text/plain;charset=utf-8'}))
+ $('log40').disabled=false;$('log40').onclick=()=>dl('HELLBOUND-70.txt',new Blob([log.join('\n\n')],{type:'text/plain;charset=utf-8'}))
 }
 $('check15').onclick=report31
 $('get31').onclick=()=>{$('audit31').close();$('save').click()}
@@ -388,7 +396,7 @@ $('save').onclick=async()=>{
  const backup35=window.autoBackup35?.()
  const entries=Object.entries(files)
  for(let i=0;i<entries.length;i+=4)await Promise.all(entries.slice(i,i+4).map(async ([path,src])=>{files[path]=await file12(src)}))
- const stem='HB60-'+(nine.base?'Import':p+'-'+strictName181(p))
+ const stem='HB70-'+(nine.base?'Import':p+'-'+strictName181(p))
  files[stem+'.filter']=E.encode(s);dl(stem+'.zip',zip(files));await backup35
  }catch(e){alert(e.message)}finally{$('save').disabled=false;$('save').removeAttribute('aria-busy')}
 }
@@ -433,7 +441,7 @@ window.inspect17=k=>{
 function explain15(b){
  if(!b)return 'Нет точного совпадения для этих условий'
  const fields=b.split(/\r?\n/).map(v=>v.trim()).filter(l=>/^(StackSize|AreaLevel|ItemLevel|Rarity)\b/.test(l))
- const type=/^\w+ # HB60 (?:weapons|offhand|armour|abyss|breach|ritual|delirium|expedition|souls|runes|gems|essence|catalyst|currency|misc)\b/.test(b)?'категория':b.includes('HB60 stack')?'правило стопки':b.includes('HB60 market')?'цена стопки':b.includes('HB13 visibility')?'ручное правило':b.includes('HB14 strict')?'строгость профиля':'правило базы'
+ const type=/^\w+ # HB70 (?:weapons|offhand|armour|abyss|breach|ritual|delirium|expedition|souls|runes|gems|essence|catalyst|currency|misc)\b/.test(b)?'категория':b.includes('HB70 stack')?'правило стопки':b.includes('HB70 market')?'цена стопки':b.includes('HB13 visibility')?'ручное правило':b.includes('HB14 strict')?'строгость профиля':'правило базы'
  return [b.startsWith('Hide')?'Скрыто':'Показано',type,...fields].join(' · ')
 }
 $('zone15').onchange=()=>{if($('zone15').value){$('area14').value=$('ilvl15').value=$('zone15').value;preview12()}}
@@ -513,7 +521,7 @@ function run(items,preview=false){
  b.append(icon10(k),el('span',(stack>1?stack+' × ':'')+label10(k)))
  Object.assign(b.style,{color:rgba('SetTextColor','#fff'),background:rgba('SetBackgroundColor','#151515'),borderColor:rgba('SetBorderColor','#655'),fontSize:(+(block.match(/SetFontSize\s+(\d+)/)?.[1]||32)*.55)+'px'})
  b.onclick=()=>{dialog.close();$('editor').click();$('kind').value='all';$('itemQ').value=name(k);cur=k;window.clearQuick10?.();chosen10=new Set([k]);render();$('groups').querySelector('.on')?.scrollIntoView({block:'nearest'})}
- const a=block.match(/^[ \t]*CustomAlertSound(?:Optional)?[ \t]+"([^"]+)"(?:[ \t]+(\d+))?/m),pool=(a?.[1]||'').split(';').map(x=>x.match(/^HB60\/(\w+)\.mp3$/)?.[1]).filter(x=>x&&D.m[x]&&allowed(x))
+ const a=block.match(/^[ \t]*CustomAlertSound(?:Optional)?[ \t]+"([^"]+)"(?:[ \t]+(\d+))?/m),pool=(a?.[1]||'').split(';').map(x=>x.match(/^HB70\/(\w+)\.mp3$/)?.[1]).filter(x=>x&&D.m[x]&&allowed(x))
  const id=pool[Math.floor(Math.random()*pool.length)]
  b.title=name(k)
  if(id){alerts++;if(busy.some(end=>end>t))overlap++;busy.push(t+D.m[id][2]*1000);b.title+=' · '+label9(id)}

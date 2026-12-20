@@ -1,0 +1,30 @@
+#tools45 #page49{max-width:1200px;margin:auto}
+#page49 summary{cursor:pointer;color:var(--gold);font-weight:500;line-height:1.6}
+#page49 textarea,#page49 pre{display:block;box-sizing:border-box;width:100%;padding:14px;margin:12px 0;background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;font:13px/1.55 monospace;overflow-wrap:anywhere;white-space:pre-wrap;resize:vertical}
+#item70,#old70{height:235px;overflow:auto}
+#rules70{max-height:270px;overflow:auto}
+#stats70,#gear70,#bases70{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;margin:16px 0}
+#gear70,#bases70{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#stats70>div,#page49 #gear70 button,#bases70 label{background:var(--panel);border:1px solid var(--line);border-radius:12px;text-align:left;padding:16px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#stats70 strong,#gear70 strong{display:block;color:var(--gold);margin:7px 0;font:600 22px var(--digits51);font-variant-numeric:tabular-nums}
+#gear70 strong{font-size:16px}
+#tabs70{margin:24px 0 16px;scroll-margin-top:95px}
+#tabs70 button{flex:1}
+#page49 button[aria-pressed=true],#page49 #gear70 button:hover,#bases70 label:has(:checked){border-color:var(--gold);background:var(--wash);color:var(--gold)}
+#page49 .row70,#page49 .buy70,#gems70 details{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#page49 .row70 b{font-family:var(--digits51);text-align:right;font-variant-numeric:tabular-nums}
+#page49 #gems70 details{display:block;background:none;margin:0}
+#gems70{max-height:330px;overflow:auto}
+#tag70 button{margin:0 6px 6px 0}
+#page49 #msg70:not(:empty),#tip70,#total70{color:var(--gold)}
+#page49 input[type=checkbox]{vertical-align:middle;accent-color:var(--gold);margin-right:9px}
+#page49 details[open] summary{margin-bottom:8px}
+#page49 .split45>*{min-width:0}
+#page49 .line45>*{max-width:100%}
+@media(max-width:620px){#stats70,#tabs70{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#stats70>div{padding:10px}#stats70 strong{font-size:18px}#page49 select{width:100%}#page49 .buy70 label{flex-basis:100%}}
+#levels70 .line45{margin-top:12px}#levels70 .row70:last-child{color:var(--gold);border:none;font-size:17px}#levels70 .row70 b{min-width:75px;text-align:right}
+#history70{margin:14px 0}
+#history70 summary{cursor:pointer;color:var(--gold)}
+#quotes70{max-height:225px;overflow:auto}
+#quotes70>div{display:grid;grid-template-columns:1.25fr 1fr .8fr;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#quotes70 span{text-align:right}

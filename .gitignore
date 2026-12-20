@@ -1,0 +1,14 @@
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+node_modules/
+_site/
+.jekyll-cache/
+.sass-cache/
