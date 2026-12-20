@@ -238,7 +238,7 @@ function compile(p,pack=false){
  dlg.onclose=()=>{tables=[];grid.replaceChildren()}
 })()
 
-window.previewFilter11=()=>compile($('profile').value).s;
+window.compile80=compile;window.previewFilter11=()=>compile($('profile').value).s;
 window.profilePreview28=p=>compile(p).s
 const known31=new Set(Object.keys(catalog13))
 for(const source of Object.values(D.files))for(const line of source.match(/^[ \t]*BaseType\b[^#\r\n]*/gm)||[])for(const [,item] of line.matchAll(/"([^"]+)"/g))known31.add(item)
