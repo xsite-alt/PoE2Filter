@@ -100,7 +100,7 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   msg('Читаю экспорт…')
   try{
    const character=await decode(text)
-   data.list.push(character);data.pos=data.list.length-1;msg('');save()
+   data.list.push(character);window.dispatchEvent(new Event('hb120-ready'));data.pos=data.list.length-1;msg('');save()
    $('code70').value=$('name70').value='';$('import70').open=false;tab=0;render()
   }catch(e){msg(e.message)}
  }
@@ -121,6 +121,7 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   if(i===3)filter()
  }
  ;['Персонаж','Замена вещи','Покупки','Лутфильтр','Дерево','Статистика'].forEach((s,i)=>$('tabs70').append(button(s,()=>open(i))))
+ let syncPage=0,localPic=null
  const synced=document.createElement('details')
  synced.className='box45';synced.id='sync120'
  synced.innerHTML='<summary>HELLBOUND Sync · Mobalytics</summary><div></div>'
@@ -133,25 +134,87 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   if(e.origin!==location.origin||e.source!==window||e.data?.kind!=='hb120')return
   const h=e.data.hero
   if(!h){
+   localPic=null;panel.querySelector('#tree121')?.cleanup?.()
    synced.firstChild.textContent='HELLBOUND Sync · нет привязки'
    panel.textContent='Открой персонажа на Mobalytics, нажми значок расширения и выбери «Привязать и синхронизировать».'
    return
   }
   if(typeof h.name!=='string'||!Number.isInteger(h.level)||typeof h.path!=='string'||!/^\/poe-2\/profile\/[^/?#]+\/characters\/[^/?#]+$/.test(h.path)||![h.gear,h.stats,h.gems].every(Array.isArray))return
   synced.firstChild.textContent='Sync　·　'+h.name.slice(0,80)+'　/　ур. '+h.level
-  panel.replaceChildren()
+  panel.querySelector('#tree121')?.cleanup?.();panel.replaceChildren()
   const link=el('a','Открыть персонажа ↗');link.href='https://mobalytics.gg'+h.path;link.target='_blank';link.rel='noopener noreferrer'
   panel.append(el('p','Снимок Mobalytics · '+(h.snapshot||'дата неизвестна')+'　/　Считано '+new Date(h.time).toLocaleString('ru')),link)
   panel.append(el('p','На странице персонажа нажми Refresh. Держи обе вкладки открытыми. Здесь показаны только распознанные данные текущего режима.'))
-  for(const row of h.stats.slice(0,40)){
-   if(!Array.isArray(row)||typeof row[1]!=='string')continue
-   const i=en120.indexOf(row[0]);if(i>=0)line(panel,ru120[i],row[1].slice(0,40))
+  const bar=el('div',''),area=el('div',''),source=document.createElement('select')
+  bar.className='line45';bar.style.margin='16px 0';panel.append(bar,area)
+  source.add(new Option('Mobalytics','-1'))
+  data.list.forEach((v,i)=>source.add(new Option('PoB · '+v.name+' · ур. '+v.level,String(i))))
+  source.setAttribute('aria-label','Источник билда')
+  bar.append(source)
+  function draw(i){
+   syncPage=i
+   const old=area.querySelector('#tree121');old?.cleanup?.()
+   area.replaceChildren()
+   const pob=data.list[+source.value]
+   Array.from(bar.querySelectorAll('button')).forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+   source.hidden=i===3
+   if(i===3){
+    for(const row of h.stats.slice(0,40)){
+     if(!Array.isArray(row)||typeof row[1]!=='string')continue
+     const j=en120.indexOf(row[0]);if(j>=0)line(area,ru120[j],row[1].slice(0,40))
+    }
+    if(!h.stats.length)area.append(el('p','Открой Stats на странице персонажа.'))
+    return
+   }
+   if(pob)area.append(el('p','Отдельный снимок PoB · '+pob.name+' · ур. '+pob.level+' · Без автообновления'))
+   if(i===0){
+    const ids=Array.isArray(h.ids)?h.ids.filter(Number.isInteger).slice(0,300):[]
+    if(pob||ids.length){
+     if(!pob)area.append(el('p','Узлы со страницы · карта 1.0 · выбор может быть неполным'))
+     const box=el('div','');box.id='tree121';area.append(box)
+     mapView(pob||{specs:[{version:'1_0',ids,changes:{}}],activeSpec:1},box)
+    }
+    if(pob)return
+    if(!ids.length)area.append(el('p','Mobalytics не передал номера узлов. Для интерактивной карты выбери сохранённый PoB в списке источников.'))
+    area.append(el('p','Для изображения открой Passive Tree на Mobalytics и нажми «Снять видимую карту дерева» в расширении. Или выдели карту через Win + Shift + S и вставь сюда.'))
+    const paste=el('button','Нажми здесь и вставь картинку · Ctrl+V'),viewer=el('div','')
+    viewer.style.cssText='overflow:auto;max-height:60vh;margin-top:12px;background:#101115'
+    area.append(paste,viewer)
+    function picture(src,title){
+     const img=new Image();img.src=src;img.alt=title;img.style.cssText='width:100%;max-width:none;cursor:zoom-in'
+     img.onclick=()=>{img.style.width=img.style.width==='100%'?'200%':'100%'}
+     viewer.replaceChildren(el('small',title+' · нажми для масштаба'),img)
+    }
+    paste.onpaste=e=>{
+     const f=e.clipboardData.files[0]
+     if(!f||!f.type.startsWith('image/')||f.size>12000000)return
+     e.preventDefault();const r=new FileReader();r.onload=()=>{localPic={key:h.path+h.snapshot+h.level,url:r.result};picture(r.result,'Вставлено вручную · до обновления страницы')};r.readAsDataURL(f)
+    }
+    if(localPic?.key===h.path+h.snapshot+h.level)picture(localPic.url,'Локальная картинка до обновления страницы')
+    else if(typeof h.picture==='string'&&h.picture.startsWith('data:image/webp;base64,'))picture(h.picture,'Снимок · '+new Date(h.picTime).toLocaleString('ru'))
+    return
+   }
+   if(pob){
+    if(i===1)for(const g of pob.groups)line(area,g.gems[0].name+' · '+g.gems[0].level,g.gems.slice(1).map(v=>v.name+' '+v.level).join(' · ')||'—')
+    else for(const item of pob.sets[pob.set].gear){
+     const d=document.createElement('details');d.append(el('summary',label(item.slot)+' · '+item.title));const t=el('p',item.raw);t.style.whiteSpace='pre-wrap';d.append(t);area.append(d)
+    }
+    return
+   }
+   const key=i===1?'gems':'gear'
+   const icons=el('div','');icons.className='line45';area.append(icons)
+   for(const src of (Array.isArray(h.images?.[key])?h.images[key]:[]).slice(0,42)){
+    if(typeof src!=='string'||!/^https:\/\/([\w-]+\.)*(mobalytics\.gg|mobalytics\.lol|pathofexile\.com)\//i.test(src))continue
+    const img=new Image();img.referrerPolicy='no-referrer';img.width=54;img.height=54;img.style.objectFit='contain';img.onerror=()=>img.remove();img.src=src;icons.append(img)
+   }
+   area.append(el('p',h[key].length?'Распознанные подписи · возможны пропуски':'Подписи недоступны. Прокрути до нужного раздела в Mobalytics или выбери PoB.'))
+   const list=el('div','');list.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:8px'
+   for(const v of h[key].slice(0,65))if(typeof v==='string'){const cell=el('div',v.slice(0,90));cell.className='box45';list.append(cell)}
+   area.append(list)
   }
-  if(!h.stats.length)panel.append(el('p','Числовые показатели не найдены. Открой Stats и повтори привязку.'))
-  for(const [label,list] of [['Предметы',h.gear],['Камни',h.gems]]){
-   panel.append(el('h3',label),el('p',list.filter(x=>typeof x==='string').slice(0,40).join(' · ')||'Названия недоступны на странице'))
-  }
-  panel.append(el('small','Дерево, свойства вещей и расчёты PoB в этот снимок не входят. Персонажи PoB хранятся отдельно.'))
+  ;['Дерево','Умения и поддержки','Экипировка','Статистика'].forEach((v,i)=>bar.append(button(v,()=>draw(i))))
+  source.onchange=()=>draw(syncPage)
+  draw(syncPage)
  })
  window.dispatchEvent(new Event('hb120-ready'))
  const guideKey='hb110.guide'
@@ -220,14 +283,16 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
   }
   $('q110').oninput=$('zeros110').onchange=draw;draw()
  }
- async function mapView(){
-  const box=$('tree110'),build=c
+ async function mapView(cArg,boxArg){
+  const box=boxArg||document.getElementById('tree110'),build=cArg||c
+  const $=id=>box.querySelector('#'+id.replace('110',boxArg?'121':'110'))
   box.textContent='Загрузка дерева…'
-  if(!c.specs?.length){box.textContent='Дерево отсутствует. Повтори импорт из PoB 2 с сохранённым деревом.';return}
+  if(!build.specs?.length){box.textContent='Дерево отсутствует. Повтори импорт из PoB 2 с сохранённым деревом.';return}
   if(!treeLoad)treeLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/js/ui/tree110.js?v=110';s.onload=ok;s.onerror=no;document.head.append(s)})
   try{await treeLoad}catch{treeLoad=null;box.textContent='Не удалось загрузить карту. Открой вкладку ещё раз.';return}
-  if(c!==build||box.hidden)return
+  if((!boxArg&&c!==build)||!box.isConnected||box.hidden)return
   box.innerHTML='<div class=line45><select id=spec110 aria-label="Дерево"></select><input class=grow id=search110 placeholder="Узел, бонус или ID"><button id=minus110>−</button><button id=plus110>+</button><button id=asc110>Восхождение</button><button id=reset110>Вписать</button></div><p id=count110></p><div id=hits110></div><canvas id=map110></canvas><div id=detail110></div>'
+  if(boxArg)box.innerHTML=box.innerHTML.replaceAll('110','121')
   const cvs=$('map110'),ctx=cvs.getContext('2d'),db=window.tree110
   let z,x,y,w,h,active,selectedId,drag,spec
   function paint(){
@@ -248,7 +313,7 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
    }
   }
   function fit(asc=false){
-   w=cvs.clientWidth;h=cvs.clientHeight;cvs.width=w*2;cvs.height=h*2
+   if(!cvs.clientWidth)return;w=cvs.clientWidth;h=cvs.clientHeight;cvs.width=w*2;cvs.height=h*2
    const a=[...active].map(id=>db[id]).filter(n=>asc!==true||n[6]),range=i=>{const v=a.map(n=>n[i]);return [Math.min(...v),Math.max(...v)]}
    const [l,r]=range(0),[t,b]=range(1);x=(l+r)/2;y=(t+b)/2;z=Math.min(w/(r-l+900),h/(b-t+900),.25);paint()
   }
@@ -280,7 +345,7 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
    if(!hits.children.length)hits.textContent='Нет совпадений. Попробуй английское название.'
   }
   function change(i){
-   spec=c.specs[i];selectedId=null;active=new Set(spec.ids.filter(id=>db[id]))
+   spec=build.specs[i];selectedId=null;active=new Set(spec.ids.filter(id=>db[id]))
    $('hits110').replaceChildren();$('search110').value='';$('detail110').textContent=''
    const valid=spec.version==='1_0'&&active.size>0
    for(const a of [cvs,$('search110'),$('plus110'),$('minus110'),$('reset110')])a.hidden=!valid
@@ -290,8 +355,8 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
    $('asc110').onclick=()=>fit(true)
    if(valid)fit()
   }
-  const i=c.specs[c.activeSpec-1]?c.activeSpec-1:0
-  options('spec110',c.specs.map((s,j)=>s.title||'Дерево '+(j+1)),i,change);change(i)
+  const i=build.specs[build.activeSpec-1]?build.activeSpec-1:0
+  options(boxArg?'spec121':'spec110',build.specs.map((s,j)=>s.title||'Дерево '+(j+1)),i,change);change(i)
   const resize=new ResizeObserver(()=>{if(cvs.clientWidth&&cvs.clientWidth!==w)fit()});resize.observe(cvs)
   box.cleanup?.();box.cleanup=()=>resize.disconnect()
  }
