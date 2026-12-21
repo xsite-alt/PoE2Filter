@@ -1,0 +1,35 @@
+html[data-scene]{background:#090a10}
+html[data-scene] body{background:transparent!important;isolation:isolate}
+#sky31{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden;opacity:var(--light31)}
+#sky31 canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sky31 i{position:absolute;top:-10%;width:4px;height:4px;border-radius:100%;background:var(--accent31);box-shadow:0 0 9px var(--accent31);animation:fall31 16s infinite linear}
+[data-scene=Sakura] #sky31 i{width:7px;height:12px;border-radius:90% 0}
+[data-scene=Inferno] #sky31 i,[data-scene=Verdant] #sky31 i{animation-direction:reverse}
+@keyframes fall31{0%{transform:translate(0,0)}55%{transform:translate(4vw,69vh) rotate(210deg)}100%{transform:translate(-2vw,120vh) rotate(510deg)}}
+html[data-scene] #hb3,html[data-scene] #portal3{--honey:var(--accent31);--rose:var(--accent31)}
+html[data-scene] #hb3 .hero3{background:linear-gradient(100deg,#0b0d15fa 0%,#0d0c16e0 28%,#08091544 65%,#05061024),linear-gradient(0deg,#080811bb,transparent 55%);border-color:color-mix(in srgb,var(--accent31) 36%,transparent)}
+html[data-scene] #hb3 .hbTree canvas{filter:hue-rotate(var(--hue31))}
+html[data-scene=Monochrome] :is(#hb3 .hbTree,#sky31){filter:grayscale(1)}
+html[data-scene] #hb3 .hbTree i{background:var(--accent31)}
+html[data-scene] #hb3 .grid3 button,html[data-scene] #hb3 .bottom3>div{background:linear-gradient(130deg,color-mix(in srgb,var(--sky31) 52%,#171820),#101018ed)}
+html[data-scene] #hb3 .grid3 button:hover{border-color:var(--accent31)}
+html[data-scene] #hb3 .heading3{background:#0b0b13ce;padding:9px 16px;border-radius:12px}
+html[data-scene] #hb3 .foot3{justify-content:center}
+html.pause31 #sky31 i,html.pause31 #hb3 *,html.pause31 #hb3 *::after{animation-play-state:paused!important}
+html[data-effects=Potato] #hb3 *{animation:none!important;transition:none!important}
+html[data-effects=Potato] #hb3 .hbTree i{display:none}
+#skins{max-height:90dvh;overflow:auto}
+#scenes31 h3{margin:16px 0 10px}
+#tiles31{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(122px,100%),1fr));gap:8px;margin-bottom:16px}
+#tiles31 button{display:grid;gap:6px;padding:4px 4px 8px;height:auto;font-size:13px;background:#14151c;color:#eee;white-space:normal}
+#tiles31 canvas{width:100%;border-radius:5px}
+#tiles31 button[aria-pressed=true]{border-color:var(--accent31);box-shadow:inset 0 0 0 1px var(--accent31);color:var(--accent31)}
+#scenes31 .row{flex-wrap:wrap;gap:14px;margin-bottom:8px}
+#scenes31 label{display:flex;gap:7px;align-items:center}
+#light31{max-width:120px}
+@media(max-width:780px){html[data-scene] #hb3 .hero3{background:linear-gradient(#0a0b13f5 28%,#0b0d1666 70%,#0a0a14a6)}#sky31 canvas{object-position:72% center}#tiles31{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){#sky31 i{display:none}}
+html[data-scene] body header{background:#0a0c14dc!important}
+html[data-scene] body #hb3 .hero3 .primary3{background:var(--accent31)!important;color:#110e19!important}
+html[data-scene] body #hb3 .hero3 h2 em{color:var(--accent31)!important}
+html[data-scene]:not([data-effects=Ultra]) #sky{display:none!important}

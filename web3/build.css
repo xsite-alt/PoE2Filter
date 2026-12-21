@@ -1,0 +1,22 @@
+#page49 .path34{background:linear-gradient(115deg,color-mix(in srgb,var(--sky31) 38%,#15151a),#131318f7);border:1px solid #ffffff24;border-radius:16px;padding:clamp(14px,2vw,26px);margin:14px 0}
+#page49 .path34>small:first-child{color:var(--accent31);letter-spacing:.14em;font-weight:650}
+#page49 .path34 h3{margin:12px 0;font-size:clamp(20px,2vw,27px)}
+#page49 :is(#smart34,#ninja34){background:var(--accent31);color:#121217;font-weight:650}
+#page49 :is(.line45,.links34){display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:9px 0}
+#page49 :is(input,button,select,.line45>*,.box45){max-width:100%;min-width:0;overflow-wrap:anywhere}
+#page49 :is(#result34,#why34,#pins34 p){color:var(--accent31);font-size:14px}
+#page49 :is(#result34,#delta34):empty{display:none}
+#page49 #delta34{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin-top:16px;align-items:start}
+#page49 :is(#delta34,#gems70) details{border:1px solid #ffffff20;background:#080a1255;padding:13px;border-radius:12px;overflow-wrap:anywhere;margin:0 0 7px}
+#page49 summary{cursor:pointer;font-weight:600}
+#page49 #delta34 p{font:14px/1.5 system-ui;font-variant-numeric:tabular-nums;border-top:1px solid #ffffff16;padding-top:8px}
+#page49 .links34 span{border-radius:6px;color:#dbdcea;background:#ffffff0c;padding:6px 9px;font:13px system-ui}
+#page49 #gems70 summary{color:var(--accent31)}
+#page49 :is(#notes110,#pins34){white-space:pre-wrap;overflow-wrap:anywhere;max-height:55vh;overflow:auto}
+#page49 #pins34 button{margin-right:10px}
+#page49 #stats70 strong{font-family:system-ui;font-variant-numeric:tabular-nums}
+#page49 #gear70 button:is(:hover,:focus-visible){border-color:var(--accent31)}
+@media(max-width:650px){#page49 .path34 h3{flex-basis:100%}#page49 .path34 button{flex:1 1 auto}#page49 #target34{width:100%}}
+#gearTip34{pointer-events:none;position:fixed;z-index:10000;white-space:pre-wrap;background:#0e0e16fa;color:#e3e3ed;border:1px solid var(--accent31);border-radius:12px;padding:15px;width:min(375px,93vw);max-height:88vh;overflow:hidden;overflow-wrap:anywhere;font:14px/1.45 system-ui;box-shadow:0 10px 40px #0009}
+#gearTip34::first-line{color:var(--accent31);font-weight:bold}
+@media(hover:none){#gearTip34{display:none}}

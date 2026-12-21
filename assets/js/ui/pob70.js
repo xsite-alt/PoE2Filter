@@ -3,8 +3,8 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
  const button=(title,fn)=>{const b=el('button',title);b.onclick=fn;return b}
  const start=button('Импорт PoB',()=>go45(49))
  $('intro30').querySelector('.row').append(start)
- $('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>Персонаж PoB</h3><p>Импортируй своего персонажа, сравни вещи, собери список покупок и скачай персональную копию фильтра.</p>')
- page.innerHTML=`<div class=line45><h2 class=grow>Персонаж PoB</h2><select id=who70 aria-label="Сохранённые персонажи"></select><button id=export110 hidden>Скачать исходный XML</button><button id=delete70>Удалить</button></div>
+ $('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>Персонаж 2.0</h3><p>Импортируй своего персонажа, сравни вещи, собери список покупок и скачай персональную копию фильтра.</p>')
+ page.innerHTML=`<div class=line45><h2 class=grow>Персонаж 2.0</h2><select id=who70 aria-label="Сохранённые персонажи"></select><button id=export110 hidden>Скачать исходный XML</button><button id=delete70>Удалить</button></div>
  <details class=box45 id=import70 open><summary>Импорт из Path of Building 2</summary><p>Выбери XML или вставь длинный код экспорта из PoB. Для гайда Mobalytics открой раздел ниже. Сохранённые персонажи остаются в этом браузере.</p>
  <textarea id=code70 rows=3 placeholder="Код экспорта или XML" aria-label="Код PoB" maxlength=3000000></textarea>
  <div class=line45><input class=grow id=name70 maxlength=48 placeholder="Название персонажа (необязательно)"><button id=file70>Выбрать XML</button><input type=file hidden accept=".xml,.txt" id=xml70><button class=main id=read70>Импортировать</button></div></details>
@@ -65,7 +65,9 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
    if(names.length)all.set(attr(t,'id'),{raw,title:names[0],base:names.at(-1)})
   }
   const sets=[]
-  for(const set of items?.querySelectorAll('ItemSet')||[]){
+  const itemSets=Array.from(items?.querySelectorAll('ItemSet')||[])
+  if(!itemSets.length&&items?.querySelector('Slot'))itemSets.push(items)
+  for(const set of itemSets){
    const gear=[]
    for(const slot of set.querySelectorAll('Slot')){
     const item=all.get(attr(slot,'itemId')),name=attr(slot,'name')
@@ -96,13 +98,17 @@ function setup70({go45,parse44,tags61,fmt,rate,snapshot,chosen61,analyze}){
  function save(){
   try{localStorage.setItem(store,JSON.stringify(data))}catch{msg('Локальное хранилище заполнено. Эта сессия не сохранится после перезагрузки.')}
  }
- async function load(text){
+ async function load(text,meta34){
   msg('Читаю экспорт…')
   try{
    const character=await decode(text)
+   Object.assign(character,{saved34:Date.now(),uid34:crypto.randomUUID()},meta34)
+   const prev=meta34&&data.list.slice().reverse().find(v=>v.source===meta34.source)
+   if(prev){character.cart=prev.cart.filter(it=>character.sets[it.set]?.gear.some(g=>g.slot===it.slot));character.wallet=prev.wallet;character.goal=prev.goal}
    data.list.push(character);window.dispatchEvent(new Event('hb120-ready'));data.pos=data.list.length-1;msg('');save()
    $('code70').value=$('name70').value='';$('import70').open=false;tab=0;render()
-  }catch(e){msg(e.message)}
+   if(meta34)status34('Снимок добавлен · '+character.groups.length+' связок · '+gear.length+' вещей. Время передачи может отличаться от обновления в игре.')
+  }catch(e){msg(e.message);if(meta34)status34(e.message)}
  }
  $('file70').onclick=()=>$('xml70').click()
  $('xml70').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>3000000)return msg('Файл больше 3 МБ.');await load(await f.text())}
@@ -267,16 +273,17 @@ const gem122=(()=>{
  })
  window.dispatchEvent(new Event('hb120-ready'))
  const guideKey='hb110.guide'
+ let translated=false
  let guide=read10(guideKey,{}),treeLoad
  function showGuide(){
   const q=$('find110').value.toLowerCase()
-  $('notes110').textContent=(guide.body||'').split('\n').filter(s=>s.toLowerCase().includes(q)).join('\n')
+  const tr=$('translate34');if(tr){tr.hidden=!guide.body;tr.textContent=translated?'Оригинал':guide.ru?'Русский':'Перевести на русский'}
+  $('notes110').textContent=((translated&&guide.ru)||guide.body||'').split('\n').filter(s=>s.toLowerCase().includes(q)).join('\n')
   $('find110').hidden=!guide.body
   $('link110').hidden=!/^https:\/\/(www\.)?mobalytics\.gg\/poe-2\//i.test(guide.url||'')
   if(!$('link110').hidden)$('link110').href=guide.url
  }
  $('find110').oninput=showGuide;showGuide()
- $('clear110').onclick=()=>{guide={};localStorage.removeItem(guideKey);for(const k of ['paste','url','find','html'])$(k+'110').value='';$('status110').textContent='';showGuide()}
  $('html110').onchange=async e=>{
   const f=e.target.files[0];if(!f)return
   if(f.size>16000000){$('status110').textContent='Файл больше 16 МБ. Вставь текст.';return}
@@ -299,11 +306,176 @@ const gem122=(()=>{
   if(body.length<30||/^(Just a moment|Checking your browser)/i.test(body)||/^https?:\/\/\S+$/.test(body))return status.textContent='Скопируй содержимое открытого гайда.'
   if(body.length>350000)return status.textContent='Скопируй только нужные разделы до 350 000 символов.'
   if(url&&!/^https:\/\/(www\.)?mobalytics\.gg\/poe-2\//i.test(url))return status.textContent='Проверь ссылку Mobalytics.'
-  guide={body,url};$('paste110').value=$('find110').value='';showGuide()
-  try{localStorage.setItem(guideKey,JSON.stringify(guide));status.textContent='Гайд сохранён. Для дерева используй XML или код PoB автора.'}catch{status.textContent='Нет места. Гайд открыт до перезагрузки.'}
+  translated=false;guide={body,url,title:$('variant34').value.trim()||body.split('\n')[0].slice(0,65)||'Гайд',pins:[]};book.push(guide);saveBook();$('paste110').value=$('find110').value='';showGuide()
+
   const code=body.match(/(?:^|\s)(eN[\w_-]{150,}={0,2})(?:\s|$)/)?.[1]
   if(code){$('code70').value=code;$('import70').open=true;status.textContent='Найден возможный код PoB. Нажми «Импортировать» для проверки.'}
  }
+ const tipBox=el('aside','')
+ tipBox.id='gearTip34';tipBox.hidden=true;document.body.append(tipBox)
+ function tip34(btn,raw){
+  tipBox.textContent=raw;tipBox.hidden=false
+  const r=btn.getBoundingClientRect(),w=tipBox.offsetWidth
+  tipBox.style.left=Math.max(8,r.right+w+16<innerWidth?r.right+8:r.left-w-8)+'px'
+  tipBox.style.top=Math.max(8,Math.min(innerHeight-tipBox.offsetHeight-8,r.top))+'px'
+ }
+ window.addEventListener('scroll',()=>tipBox.hidden=true,true)
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')tipBox.hidden=true})
+ const panel34=el('section','');panel34.className='box45 path34'
+ panel34.innerHTML=`<small>HELLBOUND　/　SYNC 1.0</small><div class=line45><h3 class=grow>Импорт и обновление</h3><button id=ninja34>Из poe.ninja</button><button id=guide34>Гайд Mobalytics</button><button id=manual34>Код PoB</button></div>
+ <small>Открой героя на poe.ninja или вариант гайда на Mobalytics. В расширении нажми «Передать в HELLBOUND», затем выбери источник здесь. Каждый новый импорт сохраняется отдельно.</small>
+ <p role=status id=result34></p><div id=source34></div>`
+ $('import70').before(panel34)
+ $('manual34').onclick=()=>{$('import70').open=true;$('code70').focus()}
+ const status34=t=>$('result34').textContent=t
+ let awaiting='',timer34
+ for(const type of ['ninja','guide'])$(type+'34').onclick=()=>{
+  awaiting=type;clearTimeout(timer34);status34('Проверяю Sync…')
+  timer34=setTimeout(()=>{awaiting='';status34('Нет ответа. Установи Sync 1.0 и обнови обе вкладки. Также можно вставить код PoB или текст гайда вручную.')},1800)
+  window.dispatchEvent(new Event('hb34-'+type))
+ }
+ window.addEventListener('message',async e=>{
+  if(e.source!==window||e.origin!==location.origin||e.data?.kind!=='hb34'||!awaiting||e.data.type!==awaiting)return
+  const type=awaiting,p=e.data.pack;awaiting='';clearTimeout(timer34)
+  if(!p||typeof p.url!=='string'||!Number.isFinite(p.time))return status34('Сначала передай данные из расширения со страницы источника.')
+  if(type==='guide'&&/^https:\/\/mobalytics\.gg\/poe-2\/builds\//.test(p.url)&&typeof p.body==='string'&&p.body.length<=350000){
+   $('guide110').open=true;$('paste110').value=p.body;$('url110').value=p.url
+   $('variant34').value=String(p.name||'').slice(0,80);status34('Текст получен. Проверь вариант и нажми «Сохранить гайд».')
+   $('guide110').scrollIntoView({block:'start'});return
+  }
+  if(type!=='ninja'||!/^https:\/\/poe\.ninja\/poe2\/profile\/[^/]+\/[^/]+\/character\//.test(p.url)||typeof p.code!=='string'||p.code.length>3000000)return status34('Проверь источник данных.')
+  const known=data.list.findIndex(x=>x.source===p.url&&x.captured===p.time)
+  if(known>=0){data.pos=known;save();tab=0;render();return status34('Снимок уже импортирован. Для нового обнови профиль и повтори передачу.')}
+  status34('Читаю PoB…')
+  await load(p.code,{source:p.url,captured:p.time,name:String(p.name||'poe.ninja').slice(0,60)})
+ })
+ const book=read10('hb34.library',[])
+ if(guide.body&&!book.length)book.push({...guide,title:'Мой гайд',pins:[]})
+ const shelf=el('div','')
+ shelf.innerHTML=`<div class=line45><select id=library34 aria-label="Сохранённые гайды"></select><input id=variant34 maxlength=80 placeholder="Название или этап"><button id=pin34>Закрепить выделение</button></div><div id=pins34></div><small>Для закрепления выдели текст в сохранённом гайде. Копии хранятся в этом браузере. Для перевода используй перевод страницы в браузере.</small>`
+ $('guide110').querySelector('summary').after(shelf)
+ const translate=button('Перевести на русский',async()=>{
+  const item=guide
+  if(!item.body)return
+  if(item.ru){translated=!translated;showGuide();return}
+  if(!window.Translator)return $('status110').textContent='Локальный перевод недоступен. Можно использовать перевод страницы в браузере.'
+  translate.disabled=true
+  let engine
+  try{
+   $('status110').textContent='Подготовка перевода EN → RU. Браузер может загрузить языковую модель.'
+   engine=await window.Translator.create({sourceLanguage:'en',targetLanguage:'ru'})
+   const chunks=item.body.match(/[\s\S]{1,1600}(?:\n|$)|[\s\S]{1,1600}/g),out=[]
+   for(const chunk of chunks){
+    if(item!==guide)return
+    out.push(await engine.translate(chunk))
+    $('status110').textContent='Перевод · '+out.length+' / '+chunks.length
+   }
+   if(item!==guide)return
+   item.ru=out.join('\n');translated=true;saveBook()
+  }catch{$('status110').textContent='Перевод недоступен для этого браузера или языка. Оригинал сохранён.'}
+  finally{engine?.destroy();translate.disabled=false}
+ })
+ const difference=el('details','')
+ shelf.firstElementChild.append(translate);shelf.append(difference)
+ function guideChanges(){
+  difference.hidden=true
+  if(!guide.url)return
+  const prev=book.slice(0,book.indexOf(guide)).reverse().find(v=>v.url===guide.url)
+  if(!prev)return
+  const lines=v=>new Set(v.body.split('\n').map(t=>t.trim()).filter(Boolean))
+  const a=lines(prev),b=lines(guide),changes=[...[...b].filter(t=>!a.has(t)).map(t=>'+ '+t),...[...a].filter(t=>!b.has(t)).map(t=>'− '+t)]
+  difference.hidden=false;difference.replaceChildren(el('summary','Изменения строк по тому же адресу · '+changes.length),el('small','Сравнение видимого текста с предыдущей копией. Развёрнутые разделы тоже влияют на результат.'))
+  for(const t of changes.slice(0,60))difference.append(el('p',t))
+ }
+ translate.id='translate34'
+ function library(){
+  guideChanges()
+  const menu=$('library34');menu.replaceChildren()
+  book.forEach((v,i)=>menu.add(new Option((i+1)+' · '+v.title,i)))
+  menu.hidden=!book.length
+  menu.value=book.indexOf(guide)
+  $('pins34').replaceChildren()
+  for(const [i,t] of (guide.pins||[]).entries()){
+   const b=button('×',()=>{guide.pins.splice(i,1);saveBook()});b.setAttribute('aria-label','Убрать закрепление')
+   const row=el('p',t);row.prepend(b);$('pins34').append(row)
+  }
+ }
+ function saveBook(){
+  library();showGuide()
+  try{localStorage.setItem('hb34.library',JSON.stringify(book));localStorage.setItem(guideKey,JSON.stringify(guide));$('status110').textContent='Сохранено на устройстве.'}
+  catch{$('status110').textContent='Не хватает места в браузере. Изменения могут не сохраниться.'}
+ }
+ guide=book.find(v=>v.body===guide.body)||book[0]||{}
+ library();showGuide()
+ $('library34').onchange=e=>{translated=false;guide=book[+e.target.value];$('find110').value='';$('url110').value=guide.url;$('variant34').value=guide.title;saveBook()}
+ $('pin34').onmousedown=e=>e.preventDefault()
+ $('pin34').onclick=()=>{
+  const s=getSelection(),t=s.toString().trim()
+  if(!t||!$('notes110').contains(s.anchorNode)||!$('notes110').contains(s.focusNode))return $('status110').textContent='Выдели часть текста сохранённого гайда.'
+  guide.pins.push(t.slice(0,2000));saveBook()
+ }
+ $('clear110').onclick=()=>{
+  if(!book.length||!confirm('Удалить выбранную копию гайда?'))return
+  translated=false;book.splice(book.indexOf(guide),1);guide=book[0]||{}
+  for(const k of ['paste110','url110','find110','html110','variant34'])$(k).value=''
+  saveBook()
+ }
+ const comparePanel=el('div','');comparePanel.className='box45 path34'
+ comparePanel.innerHTML=`<div class=line45><h3 class=grow>Помощник по билду</h3><select id=target34 aria-label="С чем сравниваем"></select><button id=smart34>Подобрать лут</button></div>
+ <small>Слева текущий снимок, справа цель. Для сравнения импортируй ещё один код PoB героя или автора. Данные DPS зависят от настроек PoB.</small><div id=delta34></div>`
+ $('tabs70').before(comparePanel)
+ const target=()=>data.list.find(x=>x.uid34===$('target34').value&&x!==c)
+ const items34=x=>x?.sets[x.set]?.gear||[]
+ function assistant(){
+  const menu=$('target34');menu.replaceChildren(new Option('Только мой герой',''))
+  data.list.forEach((v,i)=>{if(v!==c)menu.add(new Option((i+1)+' · '+v.name+' · '+v.level,i===data.pos?'':v.uid34))})
+  menu.value=c.target34||'';if(menu.selectedIndex<0)menu.selectedIndex=0
+  $('source34').replaceChildren()
+  if(c.saved34)$('source34').append(el('small',(c.source?'poe.ninja · передано ':'PoB · импортировано ')+new Date(c.captured||c.saved34).toLocaleString('ru')))
+  if(/^https:\/\/poe\.ninja\/poe2\/profile\//.test(c.source||'')){
+   const a=el('a',' Открыть профиль ↗');a.href=c.source;a.target='_blank';a.rel='noopener noreferrer';$('source34').append(a)
+  }
+  compare34()
+ }
+ function compare34(){
+  const dest=$('delta34'),other=target();dest.replaceChildren()
+  if(!other)return
+  function block(title,rows){
+   const d=el('details','');d.append(el('summary',title+' · '+rows.length))
+   for(const r of rows)d.append(el('p',r))
+   if(rows.length&&dest.children.length<2)d.open=true
+   dest.append(d)
+  }
+  const lines=[]
+  for(const group of other.groups){
+   const [main,...supports]=group.gems
+   const own=c.groups.filter(g=>g.gems[0].name===main.name).sort((a,b)=>supports.filter(x=>b.gems.some(y=>x.name===y.name)).length-supports.filter(x=>a.gems.some(y=>x.name===y.name)).length)[0]
+   const missing=supports.filter(g=>!own?.gems.slice(1).some(x=>x.name===g.name))
+   if(!own||missing.length)lines.push(main.name+(!own?' · нет умения':'')+(missing.length?' → '+missing.map(g=>g.name).join(' · '):''))
+  }
+  block('Недостающие связки',lines)
+  const stats=[['level','Уровень'],...attrStats,...keys.map((k,i)=>[k+'Resist',resist[i]])]
+  block('Разница до цели',stats.flatMap(([k,name])=>{
+   const a=k==='level'?c.level:c.stats[k],b=k==='level'?other.level:other.stats[k]
+   return Number.isFinite(a)&&Number.isFinite(b)&&a!==b?[name+'　'+num(a)+' → '+num(b)+'　('+signed(b-a)+')']:[]
+  }))
+  block('Отличия экипировки',items34(other).flatMap(it=>{
+   const old=gear.find(v=>v.slot===it.slot)
+   return old?.raw===it.raw?[]:[label(it.slot)+' · '+(old?.title||'—')+' → '+it.title+(old?.title===it.title?' · свойства отличаются':'')]
+  }))
+  const a=c.specs?.[c.activeSpec-1],b=other.specs?.[other.activeSpec-1]
+  if(a&&b&&a.version===b.version){
+   if(!treeLoad&&a.version==='1_0'){
+    treeLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='assets/js/ui/tree110.js?v=110';s.onload=ok;s.onerror=no;document.head.append(s)})
+    treeLoad.then(()=>{if(c&&target()===other)compare34()},()=>{treeLoad=null})
+   }
+   const diff=(x,y)=>x.ids.filter(n=>!y.ids.includes(n)).map(n=>(a.version==='1_0'&&window.tree110?.[n]?.[2])||'#'+n)
+   block('Узлы только у цели',diff(b,a));block('Только у героя',diff(a,b))
+  }else dest.append(el('small','Для сравнения нужны два дерева одной версии.'))
+ }
+ $('target34').onchange=e=>{c.target34=e.target.value;save();compare34();if(tab===3)filter()}
+ $('smart34').onclick=()=>{open(3);$('suggest34').click();$('filter70').scrollIntoView({block:'start'})}
+
  function statView(){
   const box=$('more110')
   box.innerHTML='<p>Снимок из PoB при экспорте. Смена умения, дерева или предмета здесь не пересчитывает показатели.</p><div class=line45><input id=q110 placeholder="Например, крит или Mana"><label><input type=checkbox id=zeros110> Показать нулевые</label></div><div id=grid110></div>'
@@ -451,11 +623,11 @@ const gem122=(()=>{
   line(box,'База → с выбранными бонусами',g.level+' → '+baseLevel())
  }
  function render(){
-  c=data.list[data.pos];$('export110').hidden=!originals.has(c);$('body70').hidden=$('delete70').hidden=!c
+  $('why34').textContent='';$('stage34').value='auto';c=data.list[data.pos];$('export110').hidden=!originals.has(c);$('body70').hidden=$('delete70').hidden=!c
   options('who70',data.list.map((x,i)=>(i+1)+' · '+x.name+' · '+x.level),data.pos,i=>{data.pos=i;save();tab=0;render()})
-  if(!c){$('import70').open=true;return}
+  $('source34').replaceChildren();if(!c){$('import70').open=true;return}
   $('import70').open=false
-  const set=c.sets[c.set];gear=set.gear
+  const set=c.sets[c.set];gear=set.gear;for(const v of data.list)v.uid34||=crypto.randomUUID();assistant()
   options('set70',c.sets.map(x=>x.title+(x.active?' · PoB':'')),c.set,i=>{c.set=i;save();render()})
   options('skill70',c.groups.map(g=>g.gems[0].name+' · ур. '+g.gems[0].level),c.skill,i=>{c.skill=i;save();levels();compare()})
   $('class70').textContent=c.title+' · ур. '+c.level
@@ -466,11 +638,19 @@ const gem122=(()=>{
   $('gems70').replaceChildren()
   for(const g of c.groups){
    const row=el('details',''),head=el('summary',g.gems[0].name+' · '+g.gems[0].level+' ур.'+(g.main?' · основная группа':''))
-   row.append(head,el('p',g.gems.map(x=>x.name+' ('+x.level+')').join('  /  ')),el('small','Комплекты оружия · '+(g.sets.join(', ')||'не указаны')));$('gems70').append(row)
+   const support=el('div','');support.className='links34'
+   row.open=true
+   for(const x of g.gems.slice(1)){
+    const chip=el('span',x.name+(x.level?' · '+x.level:''));chip.title='Поддержка для '+g.gems[0].name;support.append(chip)
+   }
+   if(!support.children.length)support.append(el('small','Нет указанных поддержек'))
+   row.append(head,support,el('small','Комплекты оружия · '+(g.sets.join(', ')||'не указаны')));$('gems70').append(row)
   }
   $('gear70').replaceChildren()
   gear.forEach((g,i)=>{
-   const b=button('',()=>{choose(i);open(1);$('tabs70').scrollIntoView({block:'start'})})
+   const b=button('',()=>{tipBox.hidden=true;choose(i);open(1);$('tabs70').scrollIntoView({block:'start'})})
+   b.onmouseenter=b.onfocus=()=>tip34(b,g.raw)
+   b.onmouseleave=b.onblur=()=>tipBox.hidden=true
    b.append(el('small',label(g.slot)),el('strong',g.title),el('span',g.base===g.title?'Сравнить →':g.base+' →'));$('gear70').append(b)
   })
   if(!gear.length)$('gear70').textContent='В этом комплекте нет предметов.'
@@ -597,20 +777,43 @@ const gem122=(()=>{
    input.onchange=()=>{c.targets=c.targets.filter(x=>x!==key);if(input.checked)c.targets.push(key);save();preview()}
    l.append(input,el('span',title));box.append(l)
   }
-  for(const item of gear){
+  const goal=target()
+  $('filterHint34').textContent='Основа · '+(goal||c).name+' · ур. '+(goal||c).level+' • '+(goal?'выбранная цель':'текущий комплект')
+  for(const item of [...items34(goal),...gear]){
    const k=catalog.find(n=>item.base===n||item.base==='Runeforged '+n)
    if(k)option('b'+k,'База · '+k,'BaseType == "'+k+'"')
    const type=cls[item.slot]||(item.slot.startsWith('Weapon')&&weaponTypes[item.base.split(' ').at(-1)])
    if(type)option('c'+type,'Класс · '+type,'Class == "'+type+'"')
   }
+  for(const [id,name] of extras34)option('x'+id,name,'BaseType == "'+id+'"')
   preview()
  }
+ const extras34=[['Divine Orb','Божественная сфера'],['Exalted Orb','Сфера возвышения'],['Chaos Orb','Сфера хаоса'],['Emerald','Изумруд'],['Ruby','Рубин'],['Sapphire','Сапфир']]
+ const smart=el('div','')
+ smart.innerHTML='<div class=line45><button id=suggest34>Подобрать по билду</button><select id=stage34 aria-label="Этап"><option value="auto">По уровню героя</option><option value="1">Кампания</option><option value="65">Карты</option><option value="75">Эндгейм</option></select><span id=filterHint34></span></div><p id=why34></p>'
+ $('bases70').before(smart)
+ $('stage34').onchange=()=>$('suggest34').click()
+ $('suggest34').onclick=()=>{
+  const src=target()||c,keys=new Set()
+  for(const item of items34(src)){
+   if(['Emerald','Ruby','Sapphire'].includes(item.base)){keys.add('x'+item.base);continue}
+   const base='b'+item.base.replace(/^Runeforged /,'')
+   const type='c'+(cls[item.slot]||weaponTypes[item.base.split(' ').at(-1)])
+   if(allowed.has(base))keys.add(base)
+   else if(allowed.has(type))keys.add(type)
+  }
+  if(!keys.size)return $('why34').textContent='Базы не распознаны. Отметь предметы вручную.'
+  c.targets=[...keys];c.ilvl=+$('stage34').value||(c.level>=80?75:c.level>=65?65:1)
+  $('ilvl70').value=c.ilvl
+  save();filter()
+  $('why34').textContent='Выбрано '+keys.size+' баз и классов. Сначала ищем точную базу, затем класс слота. Порог '+c.ilvl+' применяется к редкой экипировке. Совпадающие самоцветы отмечаются автоматически. Дополнительные правила включаются вручную и могут заменить звуки профиля.'
+ }
  function preview(){
-  const rules=c.targets.filter(k=>allowed.has(k)).sort((a,b)=>a[0].localeCompare(b[0])).map(k=>'Show # HB70 gear\n\t'+allowed.get(k)+'\n\tRarity Rare\n\tItemLevel >= '+c.ilvl+'\n\tSetFontSize 42\n\tSetBorderColor 125 224 211 255\n\tSetTextColor 230 255 247 255\n\tSetBackgroundColor 9 31 32 230').join('\n\n')
+  const rules=c.targets.filter(k=>allowed.has(k)).sort((a,b)=>a[0].localeCompare(b[0])).map(k=>k[0]==='x'?'Show # HB34 extra\n\t'+allowed.get(k)+'\n\tSetFontSize 44\n\tSetBorderColor 253 203 136 255\n\tSetTextColor 255 225 181 255':'Show # HB70 gear\n\t'+allowed.get(k)+'\n\tRarity Rare\n\tItemLevel >= '+c.ilvl+'\n\tSetFontSize 42\n\tSetBorderColor 125 224 211 255\n\tSetTextColor 230 255 247 255\n\tSetBackgroundColor 9 31 32 230').join('\n\n')
   $('rules70').textContent=rules||'Выбери базу или класс из комплекта. Для неизвестных баз доступен только распознанный класс.'
   $('export70').disabled=!rules;return rules
  }
- $('reset70').onclick=()=>{c.targets=[];save();filter()}
+ $('reset70').onclick=()=>{c.targets=[];$('why34').textContent='';save();filter()}
  $('ilvl70').onchange=e=>{c.ilvl=Math.min(100,Math.max(1,Math.trunc(+e.target.value)));e.target.value=c.ilvl;save();preview()}
  $('export70').onclick=async e=>{
   const b=e.currentTarget,rules=preview();b.disabled=true

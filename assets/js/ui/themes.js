@@ -52,7 +52,7 @@ function animate(now){
 }
 function refresh(){
  cancelAnimationFrame(frame);const ratio=Math.min(1,1600/innerWidth);w=canvas.width=Math.round(innerWidth*ratio);h=canvas.height=Math.round(innerHeight*ratio)
- if(input.checked&&!document.hidden)frame=requestAnimationFrame(animate)
+ if((!document.documentElement.dataset.effects||document.documentElement.dataset.effects==='Ultra')&&input.checked&&!document.hidden)frame=requestAnimationFrame(animate)
 }
 input.checked=!matchMedia('(prefers-reduced-motion: reduce)').matches
 try{input.checked=JSON.parse(localStorage.getItem('hb.motion'))??input.checked}catch{}
@@ -60,5 +60,5 @@ input.onchange=()=>{refresh();try{localStorage.setItem('hb.motion',input.checked
 $('light12').value=read10('light12',65)
 $('light12').oninput=()=>write10('light12',$('light12').value)
 window.changeScene=i=>{mode=i;refresh()}
-addEventListener('resize',refresh);document.addEventListener('visibilitychange',refresh)
+addEventListener('effects31',refresh);addEventListener('resize',refresh);document.addEventListener('visibilitychange',refresh)
 })()

@@ -4,7 +4,7 @@ import {createRoot} from 'react-dom/client'
 const portal=document.createElement('div');portal.id='portal3';document.body.append(portal)
 const get=id=>document.getElementById(id)
 const tools=[
-[49,'Персонаж','Импорт PoB, дерево и связки камней','sync mobalytics поб билд','M12 3a4 4 0 1 0 .01 0M4 21v-2q0-5 8-5t8 5v2'],
+[49,'Персонаж','Сравнение PoB, гайды и умный лутфильтр','sync poe.ninja mobalytics поб билд','M12 3a4 4 0 1 0 .01 0M4 21v-2q0-5 8-5t8 5v2'],
 [44,'Анализатор','Сравни свойства двух предметов','вещи снаряжение бонусы','M3 5h18M12 2v19m-5 0h10M6 5l-4 9h8L6 5m12 0-4 9h8Z'],
 [42,'Рынок','Проверь цены и историю курса','цена валюты валюта обмен div','M3 3v18h18M6 15l5-6 4 3 6-7'],
 [46,'Калькуляторы','Рассчитай обмен и раздел добычи','кальк курс фарм','M5 2h14v20H5ZM8 6h8M8 11h2m4 0h2M8 15h2m4 0h2M8 18h2m4 0h2'],
@@ -28,7 +28,7 @@ const stages=[
  [330,357,'01','Лутфильтры','Готово','Начало проекта. Выбирай строгость фильтра, меняй правила и проверяй их в симуляторе.','editor'],
  [155,238,'2.0','Звуки и рынок','Готово','Собери личный набор звуков и следи за ценами на валюту и предметы.','board'],
  [256,140,'2.5','Персонаж PoB','Готово','Загрузи код или XML из Path of Building 2, чтобы открыть дерево талантов и посмотреть характеристики.',49],
- [400,87,'3.0','Новая главная','Готово','Появились быстрый поиск по инструментам, настройки движения и это дерево обновлений. Выбирай узлы, чтобы узнать подробности.','search'],
+ [400,87,'3.4','Путь персонажа','Готово','Импортируй героя, сохрани гайд и сравни связки с целевым PoB. Подбери правила лута под экипировку.',49],
  [533,175,'Sync','Расширение','В разработке','Тестируем перенос данных персонажа с Mobalytics. Полнота снимка зависит от доступных данных на странице.',49],
  [601,252,'PC','Desktop и Overlay','В планах','Приложение для Windows с горячими клавишами и облегчённым режимом Potato. Установщик пока не выпущен.','desktop']]
 function paint(c){
@@ -93,8 +93,8 @@ function App(){
  }
  useEffect(()=>{
  home.classList.add('live3');get('motion').addEventListener('change',e=>toggle(e.target.checked))
- get('new40').querySelector('h2').textContent='HELLBOUND v3.0'
- get('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>3.0 · Путь HELLBOUND</h3><p>На главной выбери цветок на дереве, чтобы открыть историю обновлений. Нажми Ctrl K для поиска инструмента. В редакторе это сочетание открывает поиск предметов.</p>')
+ get('new40').querySelector('h2').textContent='HELLBOUND v3.4'
+ get('new40').firstElementChild.insertAdjacentHTML('afterend','<h3>3.4 · Путь персонажа</h3><p>Открой «Персонаж». Импортируй PoB, выбери второй снимок для сравнения и нажми «Подобрать лут».</p><h3>3.1 · Пейзажи</h3><p>Выбери одну из десяти тем на главной. Настрой яркость и движение. Аккаунт теперь сохраняется между запусками браузера.</p><h3>3.0 · Путь HELLBOUND</h3><p>На главной выбери цветок на дереве, чтобы открыть историю обновлений. Нажми Ctrl K для поиска инструмента. В редакторе это сочетание открывает поиск предметов.</p>')
  const s=get('status30'),obs=new MutationObserver(()=>profile(s.textContent))
  const caption=get('current30').querySelector('b');new MutationObserver(()=>setHero(caption.textContent)).observe(caption,{childList:true});obs.observe(s,{subtree:true,childList:true,characterData:true})
  const key=e=>{if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'&&get('desk').hidden&&!document.querySelector('dialog[open]')){e.preventDefault();e.stopImmediatePropagation();open('search')}}
@@ -109,12 +109,12 @@ function App(){
  return <div className={motion?'motion3':'still3'}>
  <div className="hero3">
  <Tree choose={i=>{select(i);open('road')}}/>
- <div className="copy3"><div className="label3">PATH OF EXILE 2　 /　 TOOLKIT 3.0</div>
+ <div className="copy3"><div className="label3">PATH OF EXILE 2　 /　 TOOLKIT 3.4</div>
  <h2>Твой путь<br/><em>в Рэкласте</em></h2>
  <p>Настрой лутфильтр, проверь экипировку и спланируй развитие персонажа.</p>
  <div className="actions3"><button className="primary3" onClick={()=>open('editor')}>Открыть редактор　↗</button><button onClick={()=>open('search')}>Поиск　<kbd>Ctrl K</kbd></button></div>
  <button className="text3" onClick={()=>open('wizard28')}>Собрать фильтр с мастером　→</button></div>
- <div className="foot3"><button onClick={()=>open('road')}>✧　Путь HELLBOUND　→</button><button aria-pressed={motion} onClick={()=>{get('motion').click()}}>Анимация {motion?'●':'○'}</button></div></div>
+ <div className="foot3"><button onClick={()=>get('skins').showModal()}>◐　Темы</button><button onClick={()=>open('road')}>✧　Путь HELLBOUND　→</button><button aria-pressed={motion} onClick={()=>{get('motion').click()}}>Анимация {motion?'●':'○'}</button></div></div>
  <div className="heading3"><h3>Быстрый доступ</h3><button className="text3" onClick={()=>open('search')}>Все инструменты　→</button></div>
  <div className="grid3">{tools.slice(0,4).map(([id,t,d,,path])=><button key={id} onClick={()=>open(id)}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={path}/></svg><strong>{t}　↗</strong><span>{d}</span></button>)}</div>
  <div className="bottom3"><div><small>{hero.toUpperCase()}</small><strong>{status||'Мой фильтр'}</strong><button onClick={()=>open('projects17')}>Мои проекты</button> <button onClick={()=>open('learn55')}>Обучение</button></div>
@@ -122,7 +122,7 @@ function App(){
  <div className="heading3"><label><input type="checkbox" defaultChecked={get('landing30').checked} onChange={()=>get('landing30').click()}/> Открывать главную при запуске</label><button className="text3" onClick={()=>open('kits39')}>Звуковые наборы ↗</button></div>
  {createPortal(<dialog ref={dialog} id="hbDialog" onClose={()=>set('')}><button className="x3" aria-label="Закрыть" onClick={()=>dialog.current.close()}>×</button>
  {modal==='search'?<><h3>Поиск по инструментам</h3><input ref={input} placeholder="Например, цена, PoB или звук" aria-label="Поиск" value={query} onChange={e=>type(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&results.length)open(results[0][0])}}/><div className="results3">{results.map(([id,t,d])=><button key={id} onClick={()=>open(id)}><b>{t}</b><span>{d}</span></button>)}{!results.length&&<p>Совпадений нет. Попробуй другое название.</p>}</div></>:modal==='road'?<>
- <div className="label3">ПУТЬ HELLBOUND</div><h3>{title}</h3><small>{version}　·　{state}</small><p>{desc}</p><div className="milestones3">{stages.map((s,i)=><button key={i} aria-pressed={i===pick} onClick={()=>select(i)}>{s[3]}<span>{s[4]}</span></button>)}</div><button className="primary3" onClick={()=>open(target)}>{target==='desktop'?'О приложении':'Перейти　→'}</button>
+ <div className="label3">ПУТЬ HELLBOUND</div><h3>{title}</h3><small>{version}　·　{state}</small><p>{desc}</p><div className="milestones3">{stages.map((s,i)=><button key={i} aria-pressed={i===pick} onClick={()=>select(i)}>{s[3]}<span>{s[4]}</span></button>)}</div><button className="primary3" onClick={()=>{if(target==="skins"){set("");get("skins").showModal()}else open(target)}}>{target==='desktop'?'О приложении':'Перейти　→'}</button>
  </>:modal==='desktop'?<><div className="label3">WINDOWS　 /　 В ПЛАНАХ</div><h3>HELLBOUND Desktop</h3><p>Планируем быстрый анализ предметов поверх игры, закреплённые подсказки по билду и режим Potato для слабых ПК.</p><p>Установщика пока нет. Ссылка на скачивание появится здесь после выпуска первой сборки.</p><button onClick={()=>{select(5);open('road')}}>Планы разработки</button></>:null}
  </dialog>,portal)}</div>
 }

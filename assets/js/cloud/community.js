@@ -4,24 +4,80 @@ const configured=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(root)&&/^sb_publish
 const cloud=$('cloud10'),status=t=>$( $('publish18').open?'publishStatus18':!$('user18').hidden?'userStatus18':'status10').textContent=t
 let mode='feed',who='',post='',session=null,offset=0,seq=0
 const sid='hb10:'+root
-try{session=JSON.parse(sessionStorage.getItem(sid));if(!session?.refresh_token&&session?.expires_at<Date.now()/1000)session=null}catch{}
-function sessionSet(s){
- session=s;try{if(s)sessionStorage.setItem(sid,JSON.stringify(s));else sessionStorage.removeItem(sid)}catch{}
+let persistent=true
+function readSession(){
+ try{return JSON.parse((persistent?localStorage:sessionStorage).getItem(sid))}
+ catch{return session}
 }
+function sessionSet(s){
+ session=s
+ try{
+  if(persistent){
+   if(s)localStorage.setItem(sid,JSON.stringify(s))
+   else localStorage.removeItem(sid)
+   sessionStorage.removeItem(sid)
+   return
+  }
+ }catch{persistent=false}
+ try{if(s)sessionStorage.setItem(sid,JSON.stringify(s));else sessionStorage.removeItem(sid)}catch{}
+}
+try{localStorage.getItem(sid)}catch{persistent=false}
+session=readSession()
+try{
+ const old=JSON.parse(sessionStorage.getItem(sid))
+ if(!session&&old?.refresh_token)sessionSet(old)
+ else if(persistent)sessionStorage.removeItem(sid)
+}catch{}
+if(!session?.user?.id||!session.access_token||(!session.refresh_token&&session.expires_at<Date.now()/1000))session=null
+function reconcile(){
+ const next=readSession()
+ if(next?.access_token===session?.access_token)return
+ const changed=next?.user?.id!==session?.user?.id
+ session=next
+ if(changed){seq++;$('posts10').replaceChildren();header()}
+}
+window.addEventListener('storage',e=>{if(persistent&&(e.key===sid||e.key===null))reconcile()})
 let refreshPending
 function normalize(s){return {access_token:s.access_token,refresh_token:s.refresh_token,user:{id:s.user.id,email:s.user.email},expires_at:s.expires_at||Date.now()/1000+s.expires_in}}
-async function refresh(){
- if(!session||session.expires_at>Date.now()/1000+60)return
- if(!refreshPending)refreshPending=(async()=>{
-  const token=session?.refresh_token
-  if(!token){sessionSet(null);header();return}
-  try{const next=await api('auth/v1/token?grant_type=refresh_token','POST',{refresh_token:token});if(session?.refresh_token===token)sessionSet(normalize(next))}
-  catch(e){if(session?.refresh_token===token&&/HTTP 400|HTTP 401|refresh token|Invalid Refresh Token/i.test(e.message)){sessionSet(null);header()}throw e}
- })().finally(()=>refreshPending=null)
+async function refresh(failed){
+ if(!session||(!failed&&session.expires_at>Date.now()/1000+60))return
+ if(!refreshPending){
+  const run=async()=>{
+   reconcile()
+   if(!session||(failed?session.access_token!==failed:session.expires_at>Date.now()/1000+60))return
+   const token=session.refresh_token
+   if(!token){sessionSet(null);header();return}
+   try{
+    const next=await api('auth/v1/token?grant_type=refresh_token','POST',{refresh_token:token})
+    reconcile()
+    if(session?.refresh_token===token)sessionSet(normalize(next))
+   }catch(e){
+    reconcile()
+    if(session?.refresh_token!==token)return
+    if(e.invalidSession){sessionSet(null);header()}
+    throw e
+   }
+  }
+  refreshPending=(navigator.locks?navigator.locks.request(sid,run):run()).finally(()=>refreshPending=null)
+ }
  return refreshPending
 }
-async function api(path,method='GET',body,authToken){
- if(path.startsWith('rest/'))await refresh()
+function resume(){
+ if(document.hidden||!configured)return
+ reconcile()
+ refresh().catch(()=>{})
+}
+window.addEventListener('pageshow',resume)
+window.addEventListener('online',resume)
+document.addEventListener('visibilitychange',resume)
+setInterval(resume,45000)
+async function api(path,method='GET',body,authToken,retried=false){
+ const uid=session?.user.id
+ if(path.startsWith('rest/')){
+  await refresh()
+  if(uid!==session?.user.id)throw Error('Аккаунт изменился. Повтори запрос.')
+ }
+ const used=session?.access_token
 
  const headers={apikey:key,'Content-Type':'application/json'}
  if(authToken)headers.Authorization='Bearer '+authToken;else if(session&&path.startsWith('rest/'))headers.Authorization='Bearer '+session.access_token
@@ -29,9 +85,15 @@ async function api(path,method='GET',body,authToken){
  const t=await res.text();let result
  try{result=JSON.parse(t)}catch{}
  if(!res.ok){
- if(res.status===401&&path.startsWith('rest/')){sessionSet(null);header()}
- throw Error('HTTP '+res.status+' · '+(result?.msg||result?.message||result?.error_description||'Ошибка запроса'))
+ if(res.status===401&&path.startsWith('rest/')&&!retried&&used&&session?.user.id===uid){
+  await refresh(used)
+  if(session?.user.id===uid&&session.access_token!==used)return api(path,method,body,authToken,true)
  }
+ const error=Error('HTTP '+res.status+' · '+(result?.msg||result?.message||result?.error_description||'Ошибка запроса'))
+ error.invalidSession=[400,401,403].includes(res.status)&&(/^(refresh_token_not_found|refresh_token_already_used|session_not_found|session_expired|user_banned|user_not_found)$/.test(result?.error_code)||/invalid refresh token|refresh token (not found|expired|revoked)/i.test(error.message))
+ throw error
+ }
+ if(path.startsWith('rest/')&&uid!==session?.user.id)throw Error('Аккаунт изменился.')
  return result
 }
 const rest=(p,m,b)=>api('rest/v1/'+p,m,b)
