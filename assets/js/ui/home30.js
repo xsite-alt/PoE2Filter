@@ -14,7 +14,7 @@ for(const b of nav.querySelectorAll('button')){
 home.id='home30';home.hidden=true;$('bar11').after(home)
 let rings=''
 for(let i=0;i<96;i++)rings+='<path d="M200 16v'+(i%8===0?18:i%2?5:9)+'" transform="rotate('+i*3.75+' 200 200)"/>'
-home.innerHTML=`<div id="hero30"><div id="intro30"><small>HELLBOUND v2.5</small>
+home.innerHTML=`<div id="hero30"><div id="intro30"><small>HELLBOUND v3.0</small>
 <h2>Инструменты для <em>Path of Exile 2</em></h2><p>Настрой лутфильтр, сравни экипировку или спланируй маршрут по актам.</p>
 <div class="row"><button class="main" data-to="editor">Открыть редактор</button><button data-to="wizard28">Настроить с мастером</button></div></div>
 <div id="orbit30" aria-hidden="true"><svg viewBox="0 0 400 400" fill="none" stroke="currentColor"><g opacity=".72">${rings}</g>
@@ -34,7 +34,7 @@ function toggle(on){home.hidden=!on;tab.classList.toggle('active',on);if(on){$('
 tab.onclick=()=>{$('editor').click();toggle(true)}
 for(const id of ['editor','board'])$(id).addEventListener('click',()=>toggle(false))
 home.onclick=e=>{const id=e.target.closest('[data-to]')?.dataset.to;if(id)$(id).click()}
-$('landing30').checked=read10('landing30',!readActive30())
+$('landing30').checked=read10('landing30',true)
 $('landing30').onchange=()=>write10('landing30',$('landing30').checked)
 document.addEventListener('close',()=>{if(!home.hidden)update()},true)
 new MutationObserver(()=>{if(!home.hidden)update()}).observe($('groups'),{childList:true})

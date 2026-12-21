@@ -86,7 +86,7 @@ function compile(p,pack=false){
  const vis=loot13[p]?.vis||{}
  const hidden=Object.keys(vis).filter(k=>vis[k]==='hide'&&(cfg[k].a.length||cfg[k].limits?.length))
  if(hidden.length)warnings.add('Скрыты предметы с назначенными звуками ('+hidden.length+'). Например, '+hidden.slice(0,3).map(name).join(', ')+'. Их сигналы пропущены.')
- s=s.replace(/@(item\d+)@/g,(m,k)=>vis[k]?'':m).replace(/HELLBOUND  +4\.0/g,'HELLBOUND v2.5')
+ s=s.replace(/@(item\d+)@/g,(m,k)=>vis[k]?'':m).replace(/HELLBOUND  +4\.0/g,'HELLBOUND v3.0')
  s=lootRules13(p,s,sound).replace(/@(\w+)@/g,(_,k)=>sound(k)).replace(/\n/g,'\r\n')
  }else{
  const nl=nine.base.includes('\r\n')?'\r\n':'\n'
